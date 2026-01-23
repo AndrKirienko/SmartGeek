@@ -14,6 +14,7 @@ module.exports = {
         created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
+        UNIQUE KEY uq_courses_title (title),
         KEY fk_courses_creator (creator_user_id),
         KEY fk_courses_owner (owner_user_id),
         KEY fk_courses_category (category_id),
