@@ -10,7 +10,7 @@ module.exports = {
         first_name varchar(100) NOT NULL,
         last_name varchar(100) NOT NULL,
         avatar varchar(255) DEFAULT NULL,
-        role enum('guest','student','mentor','admin') NOT NULL DEFAULT 'guest',
+        role enum('student','mentor','admin') NOT NULL,
         created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
