@@ -2,6 +2,15 @@ import { Model, DataTypes, Sequelize } from "sequelize";
 
 export default (sequelize: Sequelize) => {
   class UserLesson extends Model {
+    declare id: number;
+    declare lesson_id: number;
+    declare user_id: number;
+    declare status: "in_progress" | "completed";
+    declare completed_at: Date | null;
+
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       UserLesson.belongsTo(models.Lesson, {
         foreignKey: "lesson_id",
@@ -48,6 +57,12 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [
+        {
+          unique: true,
+          fields: ["lesson_id", "user_id"],
+        },
+      ],
     }
   );
 

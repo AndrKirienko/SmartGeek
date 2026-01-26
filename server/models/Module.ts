@@ -2,6 +2,16 @@ import { Model, DataTypes, Sequelize } from "sequelize";
 
 export default (sequelize: Sequelize) => {
   class Module extends Model {
+    declare id: number;
+    declare title: string;
+    declare description: string;
+    declare cover_image: string;
+    declare module_order: number;
+    declare course_id: number;
+
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       Module.belongsTo(models.Course, {
         foreignKey: "course_id",
@@ -51,6 +61,7 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [{ fields: ["course_id"] }],
     }
   );
 

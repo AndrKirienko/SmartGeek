@@ -1,5 +1,5 @@
 import { Sequelize } from "sequelize";
-import sequelize from "../../db_connection";
+import sequelize from "../db_connection";
 
 import UserModel from "./User";
 import CategoryModel from "./Category";

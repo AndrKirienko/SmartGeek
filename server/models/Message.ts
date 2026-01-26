@@ -2,6 +2,14 @@ import { Model, DataTypes, Sequelize } from "sequelize";
 
 export default (sequelize: Sequelize) => {
   class Message extends Model {
+    declare id: number;
+    declare message: string;
+    declare sender_user_id: number | null;
+    declare user_course_id: number | null;
+
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       Message.belongsTo(models.User, {
         foreignKey: "sender_user_id",
@@ -43,6 +51,7 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [{ fields: ["sender_user_id"] }, { fields: ["user_course_id"] }],
     }
   );
 

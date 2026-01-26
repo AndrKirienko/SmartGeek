@@ -6,6 +6,9 @@ export default (sequelize: Sequelize) => {
     declare title: string;
     declare cover_image: string | null;
 
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       Category.hasMany(models.Course, {
         foreignKey: "category_id",
@@ -38,6 +41,12 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [
+        {
+          unique: true,
+          fields: ["title"],
+        },
+      ],
     }
   );
 

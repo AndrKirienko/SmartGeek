@@ -9,6 +9,10 @@ export default (sequelize: Sequelize) => {
     declare last_name: string;
     declare avatar: string | null;
     declare role: "student" | "mentor" | "admin";
+
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       User.hasMany(models.Course, {
         foreignKey: "creator_user_id",
@@ -79,6 +83,12 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [
+        {
+          unique: true,
+          fields: ["email"],
+        },
+      ],
     }
   );
 

@@ -2,6 +2,14 @@ import { Model, DataTypes, Sequelize } from "sequelize";
 
 export default (sequelize: Sequelize) => {
   class Resource extends Model {
+    declare id: number;
+    declare lesson_id: number;
+    declare link: string;
+    declare resource_type: "video" | "doc" | "text";
+
+    declare created_at: Date;
+    declare updated_at: Date;
+
     static associate(models: any) {
       Resource.belongsTo(models.Lesson, {
         foreignKey: "lesson_id",
@@ -37,6 +45,7 @@ export default (sequelize: Sequelize) => {
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
+      indexes: [{ fields: ["lesson_id"] }],
     }
   );
 
