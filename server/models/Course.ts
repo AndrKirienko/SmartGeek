@@ -4,6 +4,7 @@ export default (sequelize: Sequelize) => {
   class Course extends Model {
     declare id: number;
     declare title: string;
+    declare description: string;
     declare creator_user_id: number | null;
     declare owner_user_id: number | null;
     declare category_id: number | null;
@@ -57,6 +58,10 @@ export default (sequelize: Sequelize) => {
         type: DataTypes.STRING(255),
         allowNull: false,
         unique: true,
+      },
+      description: {
+        type: DataTypes.TEXT,
+        allowNull: false,
       },
       creator_user_id: {
         type: DataTypes.INTEGER.UNSIGNED,

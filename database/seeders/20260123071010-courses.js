@@ -23,6 +23,7 @@ module.exports = {
 
       courses.push({
         title: faker.lorem.words(3),
+        description: faker.lorem.paragraph(),
         creator_user_id: faker.helpers.arrayElement(users).id,
         owner_user_id: faker.helpers.arrayElement(users).id,
         cover_image: faker.image.url(),

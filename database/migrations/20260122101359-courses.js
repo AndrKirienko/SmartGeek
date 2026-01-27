@@ -6,6 +6,7 @@ module.exports = {
       CREATE TABLE IF NOT EXISTS courses (
         id int unsigned NOT NULL AUTO_INCREMENT,
         title varchar(255) NOT NULL,
+        description text NOT NULL,
         creator_user_id int unsigned DEFAULT NULL,
         owner_user_id int unsigned DEFAULT NULL,
         cover_image varchar(255) DEFAULT NULL,
