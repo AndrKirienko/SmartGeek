@@ -1,9 +1,8 @@
 import { GetServerSideProps } from "next";
-import { getAllLessons } from "../server/services/lesson.service";
+import { LessonService } from "../server/services/lesson.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const lessons = await getAllLessons();
-  console.log("lesson", lessons);
+  const lessons = await LessonService.getAll();
   return {
     props: { lessons },
   };
@@ -27,6 +26,7 @@ export default function LessonsPage({ lessons }: any) {
               <span className="font-semibold">Order: {l.lesson_order}</span>
             </span>
             <p className="mt-3">{l.description}</p>
+            <span>{l.created_at}</span>
           </div>
         ))}
       </div>

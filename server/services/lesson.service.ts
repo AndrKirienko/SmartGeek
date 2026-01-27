@@ -1,0 +1,10 @@
+import db from "../models";
+import { serializeDates } from "../utils/serialize";
+
+
+export const LessonService = {
+  async getAll() {
+    const lessons = await db.Lesson.findAll({ raw: true });
+    return serializeDates(lessons);
+  },
+};

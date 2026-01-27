@@ -1,12 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import db from "../../../server/models";
+import { MessageService } from "../../../server/services/message.service";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   try {
-    const messages = await db.Message.findAll({ raw: true });
+    const messages = await MessageService.getAll();
     res.status(200).json(messages);
   } catch (e) {
     res.status(500).json({ error: "DB error" });

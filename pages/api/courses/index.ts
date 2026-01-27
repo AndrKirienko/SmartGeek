@@ -1,12 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import db from "../../../server/models";
+import { CourseService } from "../../../server/services/course.servise";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   try {
-    const courses = await db.Course.findAll({ raw: true });
+    const courses = await CourseService.getAll();
     res.status(200).json(courses);
   } catch (e) {
     res.status(500).json({ error: "DB error" });

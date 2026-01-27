@@ -1,16 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import db from "../../../server/models";
+import { UserService } from "../../../server/services/user.service";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   try {
-    const users = await db.User.findAll({
-      attributes: { exclude: ["password"] },
-      raw: true,
-    });
-
+    const users = await UserService.getAll();
     return res.status(200).json(users);
   } catch (e) {
     console.error(e);

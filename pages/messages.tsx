@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/messages");
-  const messages = await res.json();
+import { GetServerSideProps } from "next";
+import { MessageService } from "../server/services/message.service";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const messages = await MessageService.getAll();
   return { props: { messages } };
-}
+};
 
 const formatDate = (dateString: string) => {
   return new Intl.DateTimeFormat("uk-UA", {

@@ -1,5 +1,6 @@
-// pages/resources.tsx
 import { useState } from "react";
+import { GetServerSideProps } from "next";
+import { ResourceService } from "../server/services/resource.service";
 
 type Resource = {
   id: number;
@@ -10,11 +11,10 @@ type Resource = {
   updated_at: string;
 };
 
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/resources");
-  const resources: Resource[] = await res.json();
+export const getServerSideProps: GetServerSideProps = async () => {
+  const resources: Resource[] = await ResourceService.getAll();
   return { props: { resources } };
-}
+};
 
 function ResourceIcon({ type }: { type: Resource["resource_type"] }) {
   if (type === "video") return <span className="text-blue-500">🎬</span>;

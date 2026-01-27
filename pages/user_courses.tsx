@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/user_courses");
-  const userCourses = await res.json();
+import { GetServerSideProps } from "next";
+import { UserCourseService } from "../server/services/userCourse.service";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const userCourses = await UserCourseService.getAll();
   return { props: { userCourses } };
-}
+};
 
 export default function UserCoursesPage({ userCourses }: any) {
   return (
@@ -21,6 +23,7 @@ export default function UserCoursesPage({ userCourses }: any) {
               {uc.id}. course_id: {uc.course_id} — student: {uc.student_user_id}{" "}
               <span className="font-semibold">{uc.status}</span>
             </span>
+            <p>{uc.started_at}</p>
           </div>
         ))}
       </div>

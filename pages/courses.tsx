@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/courses");
-  const courses = await res.json();
+import { GetServerSideProps } from "next";
+import { CourseService } from "../server/services/course.servise";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const courses = await CourseService.getAll();
   return { props: { courses } };
-}
+};
 
 export default function CoursesPage({ courses }: any) {
   return (
@@ -21,17 +23,16 @@ export default function CoursesPage({ courses }: any) {
             className="p-2 border rounded mb-2 flex flex-col gap-2"
           >
             <div className="flex items-center gap-2">
-
-            <img
-              src={c.cover_image}
-              alt={c.cover_image}
-              className="h-12 w-12 rounded-full object-cover"
+              <img
+                src={c.cover_image}
+                alt={c.cover_image}
+                className="h-12 w-12 rounded-full object-cover"
               />
-            <span>
-              {c.id}. {c.title}
-            </span>
-            <span className="font-semibold">Status: {c.status}</span>
-              </div>
+              <span>
+                {c.id}. {c.title}
+              </span>
+              <span className="font-semibold">Status: {c.status}</span>
+            </div>
             <p>{c.description}</p>
           </div>
         ))}

@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/modules");
-  const modules = await res.json();
+import { GetServerSideProps } from "next";
+import { ModuleService } from "../server/services/module.service";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const modules = await ModuleService.getAll();
   return { props: { modules } };
-}
+};
 
 export default function ModulesPage({ modules }: any) {
   return (
@@ -27,8 +29,7 @@ export default function ModulesPage({ modules }: any) {
                 className="h-12 w-12 rounded-full object-cover"
               />
               <p>
-                {m.id}. {m.title}{" "}
-                <span className="font-semibold">Course: {m.Course.title}</span>
+                {m.id}. {m.title}
               </p>
             </div>
             <p>{m.description}</p>

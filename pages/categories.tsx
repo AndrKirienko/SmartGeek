@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/categories");
-  const categories = await res.json();
+import { GetServerSideProps } from "next";
+import { CategoryService } from "../server/services/category.service";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const categories = await CategoryService.getAll();
   return { props: { categories } };
-}
+};
 
 export default function CategoriesPage({ categories }: any) {
   return (
@@ -28,6 +30,7 @@ export default function CategoriesPage({ categories }: any) {
             <span>
               {c.id}. {c.title}
             </span>
+            <p>{c.created_at}</p>
           </div>
         ))}
       </div>

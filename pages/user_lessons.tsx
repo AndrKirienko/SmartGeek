@@ -1,8 +1,10 @@
-export async function getServerSideProps() {
-  const res = await fetch("http://localhost:3000/api/user_lessons");
-  const userLessons = await res.json();
+import { GetServerSideProps } from "next";
+import { UserLessonService } from "../server/services/userLesson.service";
+
+export const getServerSideProps: GetServerSideProps = async () => {
+  const userLessons = await UserLessonService.getAll();
   return { props: { userLessons } };
-}
+};
 
 export default function UserLessonsPage({ userLessons }: any) {
   return (

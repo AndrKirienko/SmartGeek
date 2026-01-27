@@ -1,12 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getAllLessons } from "../../../server/services/lesson.service";
+import { LessonService } from "../../../server/services/lesson.service";
+
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   try {
-    const lessons = await getAllLessons();
+    const lessons = await LessonService.getAll();
     res.status(200).json(lessons);
   } catch (e) {
     console.error(e);

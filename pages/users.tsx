@@ -1,12 +1,8 @@
 import { GetServerSideProps } from "next";
+import { UserService } from "../server/services/user.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const res = await fetch("http://localhost:3000/api/users");
-  if (!res.ok) {
-    return { props: { users: [] } };
-  }
-
-  const users = await res.json();
+  const users = await UserService.getAll();
   return { props: { users } };
 };
 
