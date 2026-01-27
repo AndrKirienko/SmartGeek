@@ -1,16 +1,11 @@
-import type { NextApiRequest, NextApiResponse } from "next";
 import { LessonService } from "../../../server/services/lesson.service";
+import { createDefaultRouter, routerOptions } from "../router";
 
+const router = createDefaultRouter();
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
-  try {
-    const lessons = await LessonService.getAll();
-    res.status(200).json(lessons);
-  } catch (e) {
-    console.error(e);
-    res.status(500).json({ error: "DB error" });
-  }
-}
+router.get(async (req, res) => {
+  const lessons = await LessonService.getAll();
+  res.status(200).json(lessons);
+});
+
+export default router.handler(routerOptions);

@@ -1,14 +1,11 @@
-import type { NextApiRequest, NextApiResponse } from "next";
 import { ResourceService } from "../../../server/services/resource.service";
+import { createDefaultRouter, routerOptions } from "../router";
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
-  try {
-    const resources = await ResourceService.getAll();
-    res.status(200).json(resources);
-  } catch (e) {
-    res.status(500).json({ error: "DB error" });
-  }
-}
+const router = createDefaultRouter();
+
+router.get(async (req, res) => {
+  const resources = await ResourceService.getAll();
+  res.status(200).json(resources);
+});
+
+export default router.handler(routerOptions);
