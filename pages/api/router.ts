@@ -6,7 +6,7 @@ export function createDefaultRouter() {
 }
 
 export const routerOptions = {
-  onError: (err: any, req, res: NextApiResponse) => {
+  onError: (err: any, req: NextApiRequest, res: NextApiResponse) => {
     console.error(err);
     res.status(500).json({ error: "Server error" });
   },
