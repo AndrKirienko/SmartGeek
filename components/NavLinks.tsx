@@ -112,7 +112,7 @@ export function NavLinks() {
             href={link.href}
             onClick={close}
             className={clsx(
-              "block px-3 py-1 text-gray-800 sm:text-white sm:rounded hover:bg-indigo-400 hover:text-white sm:text-sm",
+              "block px-3 py-1 text-gray-800 sm:text-white sm:rounded hover:bg-indigo-400 hover:text-white sm:text-sm flex sm:items-center sm:justify-center",
               {
                 "text-indigo-500  sm:text-indigo-300":
                   router.pathname === link.href,
@@ -127,7 +127,7 @@ export function NavLinks() {
         <Link
           key={"login"}
           href={"/login"}
-          className="block border-t border-gray-300 sm:border-none text-gray-800 text-start sm:bg-indigo-500 sm:text-white w-full sm:rounded-lg px-3 py-1 hover:bg-indigo-400 hover:text-white sm:inline-block sm:w-auto "
+          className="block border-t border-gray-300 sm:border-none text-gray-800 text-start sm:bg-indigo-500 sm:text-white w-full sm:rounded-lg px-3 py-1 hover:bg-indigo-400 hover:text-white sm:inline-block sm:w-auto flex sm:items-center sm:justify-center"
         >
           Login
         </Link>
