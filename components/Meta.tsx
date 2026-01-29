@@ -15,6 +15,7 @@ const Meta = ({ title, description }: MetaProps) => {
   return (
     <Head>
       <title>{fullTitle}</title>
+      <link rel="icon" href="/iconLogo.png" type="image/svg+xml" />
       <meta name="description" content={description || defaultDesc} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
     </Head>

@@ -11,7 +11,7 @@ export default function SiteHeader() {
         <div className="container py-3 flex justify-between items-center relative">
           <Link href="/">
             <Image
-              src="/logo.svg"
+              src="/titleLogo.svg"
               alt="Logo"
               width={191}
               height={32}
