@@ -1,4 +1,4 @@
-import { CourseService } from "../../../server/services/course.servise";
+import { CourseService } from "../../../server/services/course.service";
 import { createDefaultRouter, routerOptions } from "../router";
 
 const router = createDefaultRouter();

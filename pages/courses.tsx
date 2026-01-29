@@ -1,34 +1,86 @@
+import { useState, useMemo } from "react";
 import { GetServerSideProps } from "next";
-import Head from "next/head";
-import { CourseService } from "../server/services/course.servise";
+import { CourseService } from "../server/services/course.service";
 import Meta from "../components/Meta";
-import Link from "next/link";
 import CourseCard from "../components/CourseCard";
+import { CategoryService } from "../server/services/category.service";
+import CategoryCard from "../components/CategoryCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const courses = await CourseService.getAllPublished();
-  return { props: { courses } };
+  const courses = await CourseService.getAll();
+  const category = await CategoryService.getAll();
+  return { props: { courses, category } };
 };
+export default function CoursesPage({ courses, category }: any) {
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
 
-export default function CoursesPage({ courses }: any) {
+  const toggleCategory = (id: number) => {
+    setSelectedCategoryIds(
+      (prev) =>
+        prev.includes(id)
+          ? prev.filter((catId) => catId !== id) 
+          : [...prev, id] 
+    );
+  };
+
+  const resetFilters = () => setSelectedCategoryIds([]);
+  const filteredCourses = useMemo(() => {
+    if (selectedCategoryIds.length === 0) return courses;
+    return courses.filter((course: any) =>
+      selectedCategoryIds.includes(course.category_id)
+    );
+  }, [selectedCategoryIds, courses]);
+
   return (
     <>
-      <Meta
-        title="Courses"
-        description="Explore the catalog of educational programs on SmartGeek. Learn under the guidance of experienced mentors and gain relevant knowledge in a convenient format."
-      />
-      <div className="container">
-        <h2 className="text-2xl font-bold mb-4">Courses</h2>
-        <p className="w-full md:w-1/2 mt-4">
-          Explore the catalog of educational programs on SmartGeek. Learn under
-          the guidance of experienced mentors and gain relevant knowledge in a
-          convenient format.
-        </p>
-        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
-          {courses.map((c: any) => (
-            <CourseCard key={c.id} course={c} />
-          ))}
-        </div>
+      <Meta title="Courses" description="..." />
+      <div className="container mx-auto px-4">
+        <h1 className="text-3xl font-bold mt-8">Courses</h1>
+
+        <section className="mb-12">
+          <h2 className="text-xl font-bold text-gray-900 mt-10 mb-6">
+            Popular Categories
+          </h2>
+
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+            <div onClick={resetFilters}>
+              <CategoryCard
+                category={{ id: 0, title: "All Courses", cover_image: null }}
+                isActive={selectedCategoryIds.length === 0}
+              />
+            </div>
+
+            {category &&
+              category.map((cat: any) => (
+                <div key={cat.id} onClick={() => toggleCategory(cat.id)}>
+                  <CategoryCard
+                    category={cat}
+                    isActive={selectedCategoryIds.includes(cat.id)}
+                  />
+                </div>
+              ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-lg font-medium">
+              Found {filteredCourses.length} courses
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
+            {filteredCourses.map((c: any) => (
+              <CourseCard key={c.id} course={c} />
+            ))}
+          </div>
+
+          {filteredCourses.length === 0 && (
+            <div className="text-center py-20 text-gray-500">
+              No courses found in selected categories.
+            </div>
+          )}
+        </section>
       </div>
     </>
   );
