@@ -13,6 +13,7 @@
     "seed:undo:all": "dotenv -- sequelize-cli db:seed:undo:all"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
     "mysql2": "^3.16.1",
     "next": "latest",
     "next-connect": "^1.0.0-next.4",
