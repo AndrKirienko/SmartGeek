@@ -3,7 +3,16 @@ import { serializeDates } from "../utils/serialize";
 
 export const CourseService = {
   async getAll() {
-    const courses = await db.Course.findAll({ raw: true });
+    const courses = await db.Course.findAll({
+      include: [
+        {
+          model: db.Category,
+          attributes: ["id", "title"],
+        },
+      ],
+      raw: true,
+      nest: true,
+    });
     return serializeDates(courses);
   },
   async getAllPublished() {
@@ -11,7 +20,14 @@ export const CourseService = {
       where: {
         status: "published",
       },
+      include: [
+        {
+          model: db.Category,
+          attributes: ["id", "title"],
+        },
+      ],
       raw: true,
+      nest: true,
     });
     return serializeDates(courses);
   },

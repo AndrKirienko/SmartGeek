@@ -48,7 +48,7 @@ export default function CourseCard({ course }: CourseCardProps) {
       </div>
 
       <div className=" pt-4 p-4 text-xs text-gray-400">
-        ID курса: {course.id}
+        Category: {course.Category.title}
       </div>
     </Link>
   );
