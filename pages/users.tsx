@@ -1,5 +1,7 @@
 import { GetServerSideProps } from "next";
 import { UserService } from "../server/services/user.service";
+import Meta from "../components/Meta";
+import UserCard from "../components/UserCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const users = await UserService.getAll();
@@ -8,29 +10,24 @@ export const getServerSideProps: GetServerSideProps = async () => {
 
 export default function UsersPage({ users }: { users: any[] }) {
   return (
-    <div className="p-6">
-      <h2 className="font-bold text-4xl mb-5">Users</h2>
-      <a
-        href={`/`}
-        className="p-3 border inline-block rounded hover:bg-gray-100"
-      >
-        Go to Dashboard
-      </a>
-      <div className="flex flex-col gap-3 mt-4">
-        {users.map((u) => (
-          <div key={u.id} className="flex gap-2 items-center">
-            <img
-              src={u.avatar}
-              alt={u.avatar}
-              className="h-12 w-12 rounded-full object-cover"
-            />
-            <span className="text-lg">
-              {u.first_name} {u.last_name} — {u.email}.{" "}
-              <span className="font-semibold">Role: {u.role}</span>
-            </span>
-          </div>
-        ))}
+    <>
+      <Meta
+        title="Our Mentors"
+        description="Meet the experts at SmartGeek. Get personalized guidance and professional insights from our experienced mentors."
+      />
+      <div className="container">
+        <h2 className="font-bold text-2xl mb-4">Our Mentors</h2>
+        <p className="w-full md:w-1/2 mt-4">
+          Meet the experts at SmartGeek. Get personalized guidance and
+          professional insights from our experienced mentors.
+        </p>
+
+        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-6">
+          {users.map((u) => (
+            <UserCard key={u.id} user={u} />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

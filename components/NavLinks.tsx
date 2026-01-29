@@ -8,7 +8,7 @@ import clsx from "clsx";
 const links = [
   { name: "Home", href: "/" },
   { name: "Courses", href: "/courses" },
-  { name: "Users", href: "/users" },
+  { name: "Mentors", href: "/users" },
 ];
 
 export function NavLinks() {
