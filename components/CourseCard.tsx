@@ -1,0 +1,55 @@
+import Link from "next/link";
+
+interface Course {
+  id: number | string;
+  title: string;
+  description: string;
+  cover_image: string;
+  status: string;
+}
+
+interface CourseCardProps {
+  course: Course;
+}
+
+export default function CourseCard({ course }: CourseCardProps) {
+  return (
+    <Link
+      key={course.id}
+      href={`course/${course.id}`}
+      className="overflow-hidden border rounded-xl bg-white shadow-sm flex flex-col justify-between gap-3 hover:shadow-md transition-shadow cursor-pointer"
+    >
+      <div className="flex flex-col gap-4 p-4 relative group">
+        <img
+          src={course.cover_image}
+          alt={course.title}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-transform duration-300 group-hover:scale-110" />
+
+        <div className="relative z-2 flex flex-col gap-2 text-white">
+          <span className="font-bold text-xl leading-tight">
+            {course.title}
+          </span>
+          <span
+            className={`text-xs font-medium uppercase px-2 py-1 rounded-full w-fit mt-1 ${
+              course.status === "published"
+                ? "bg-green-100 text-green-700"
+                : "bg-gray-100 text-gray-600"
+            }`}
+          >
+            {course.status}
+          </span>
+          <p className="text-gray-200 text-sm line-clamp-5 opacity-90">
+            {course.description}
+          </p>
+        </div>
+      </div>
+
+      <div className=" pt-4 p-4 text-xs text-gray-400">
+        ID курса: {course.id}
+      </div>
+    </Link>
+  );
+}

@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <div className="max-w-7xl mx-auto my-10 px-3 sm:px-7">
+    <div className="container">
       <h1 className="text-3xl font-bold">
         Learn. Practice. Grow with SmartGeek.
       </h1>
