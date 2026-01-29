@@ -4,7 +4,7 @@ import Meta from "../components/Meta";
 import UserCard from "../components/UserCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const users = await UserService.getAll();
+  const users = await UserService.getAllMentors();
   return { props: { users } };
 };
 

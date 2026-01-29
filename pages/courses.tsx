@@ -6,7 +6,7 @@ import Link from "next/link";
 import CourseCard from "../components/CourseCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const courses = await CourseService.getAll();
+  const courses = await CourseService.getAllPublished();
   return { props: { courses } };
 };
 

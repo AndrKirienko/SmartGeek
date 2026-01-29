@@ -9,4 +9,14 @@ export const UserService = {
     });
     return serializeDates(users);
   },
+  async getAllMentors() {
+    const users = await db.User.findAll({
+      attributes: { exclude: ["password"] },
+      where: {
+        role: "mentor",
+      },
+      raw: true,
+    });
+    return serializeDates(users);
+  },
 };
