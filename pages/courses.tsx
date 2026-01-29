@@ -24,7 +24,7 @@ export default function CoursesPage({ courses }: any) {
           the guidance of experienced mentors and gain relevant knowledge in a
           convenient format.
         </p>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
           {courses.map((c: any) => (
             <CourseCard key={c.id} course={c} />
           ))}
