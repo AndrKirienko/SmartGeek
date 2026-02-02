@@ -1,5 +1,5 @@
-import { UserService } from "../../../server/services/user.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { UserService } from "@services/user.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

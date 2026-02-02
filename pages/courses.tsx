@@ -1,10 +1,10 @@
 import { useState, useMemo } from "react";
 import { GetServerSideProps } from "next";
-import { CourseService } from "../server/services/course.service";
-import Meta from "../components/Meta";
-import CourseCard from "../components/CourseCard";
-import { CategoryService } from "../server/services/category.service";
-import CategoryCard from "../components/CategoryCard";
+import { CourseService } from "@services/course.service";
+import Meta from "@components/Meta";
+import CourseCard from "@components/CourseCard";
+import { CategoryService } from "@services/category.service";
+import CategoryCard from "@components/CategoryCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const courses = await CourseService.getAll();
@@ -15,11 +15,8 @@ export default function CoursesPage({ courses, category }: any) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
 
   const toggleCategory = (id: number) => {
-    setSelectedCategoryIds(
-      (prev) =>
-        prev.includes(id)
-          ? prev.filter((catId) => catId !== id) 
-          : [...prev, id] 
+    setSelectedCategoryIds((prev) =>
+      prev.includes(id) ? prev.filter((catId) => catId !== id) : [...prev, id]
     );
   };
 

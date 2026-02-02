@@ -1,5 +1,5 @@
 import { GetServerSideProps } from "next";
-import { CategoryService } from "../server/services/category.service";
+import { CategoryService } from "@services/category.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const categories = await CategoryService.getAll();

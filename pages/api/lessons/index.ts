@@ -1,5 +1,5 @@
-import { LessonService } from "../../../server/services/lesson.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { LessonService } from "@services/lesson.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

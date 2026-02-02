@@ -1,5 +1,5 @@
 import { GetServerSideProps } from "next";
-import { ModuleService } from "../server/services/module.service";
+import { ModuleService } from "@services/module.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const modules = await ModuleService.getAll();

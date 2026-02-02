@@ -1,7 +1,7 @@
 import { GetServerSideProps } from "next";
-import { UserService } from "../server/services/user.service";
-import Meta from "../components/Meta";
-import UserCard from "../components/UserCard";
+import { UserService } from "@services/user.service";
+import Meta from "@components/Meta";
+import UserCard from "@components/UserCard";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const users = await UserService.getAllMentors();

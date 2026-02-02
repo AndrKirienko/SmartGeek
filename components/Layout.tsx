@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
-import SiteHeader from "./SiteHeader";
-import Meta from "./Meta";
+import SiteHeader from "@components/SiteHeader";
+import Meta from "@components/Meta";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

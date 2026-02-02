@@ -1,5 +1,5 @@
 import { GetServerSideProps } from "next";
-import { MessageService } from "../server/services/message.service";
+import { MessageService } from "@services/message.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const messages = await MessageService.getAll();

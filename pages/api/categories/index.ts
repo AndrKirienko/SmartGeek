@@ -1,5 +1,5 @@
-import { CategoryService } from "../../../server/services/category.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { CategoryService } from "@services/category.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

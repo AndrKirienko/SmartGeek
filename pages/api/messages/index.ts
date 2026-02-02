@@ -1,5 +1,5 @@
-import { MessageService } from "../../../server/services/message.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { MessageService } from "@services/message.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

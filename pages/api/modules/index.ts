@@ -1,5 +1,5 @@
-import { ModuleService } from "../../../server/services/module.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { ModuleService } from "@services/module.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

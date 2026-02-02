@@ -1,5 +1,5 @@
 import { GetServerSideProps } from "next";
-import { UserCourseService } from "../server/services/userCourse.service";
+import { UserCourseService } from "@services/userCourse.service";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const userCourses = await UserCourseService.getAll();

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { NavLinks } from "./NavLinks";
+import { NavLinks } from "@components/NavLinks";
 
 export default function SiteHeader() {
   return (

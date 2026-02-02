@@ -1,5 +1,5 @@
-import { ResourceService } from "../../../server/services/resource.service";
-import { createDefaultRouter, routerOptions } from "../router";
+import { ResourceService } from "@services/resource.service";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
 

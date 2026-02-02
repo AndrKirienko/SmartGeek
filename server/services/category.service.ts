@@ -1,5 +1,5 @@
-import db from "../models";
-import { serializeDates } from "../utils/serialize";
+import db from "@server/models";
+import { serializeDates } from "@server/utils/serialize";
 
 export const CategoryService = {
   async getAll() {

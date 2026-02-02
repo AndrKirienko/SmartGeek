@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { GetServerSideProps } from "next";
-import { ResourceService } from "../server/services/resource.service";
+import { ResourceService } from "@services/resource.service";
 
 type Resource = {
   id: number;
