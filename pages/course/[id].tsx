@@ -5,7 +5,13 @@ import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
 
 export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-  const course = await CourseService.getById(Number(params?.id));
+  const id = Number(params?.id);
+
+  if (isNaN(id)) {
+    return { notFound: true };
+  }
+
+  const course = await CourseService.getById(id);
 
   if (!course) {
     return { notFound: true };
