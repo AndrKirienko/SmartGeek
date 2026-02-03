@@ -47,6 +47,10 @@ export default (sequelize: Sequelize) => {
         type: DataTypes.TEXT,
         allowNull: false,
       },
+      cover_image: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
       lesson_order: {
         type: DataTypes.INTEGER,
         allowNull: false,

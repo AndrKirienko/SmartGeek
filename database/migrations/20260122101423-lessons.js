@@ -7,6 +7,7 @@ module.exports = {
         id int unsigned NOT NULL AUTO_INCREMENT,
         title varchar(255) NOT NULL,
         description text NOT NULL,
+        cover_image varchar(255) DEFAULT NULL,
         lesson_order int NOT NULL,
         module_id int unsigned NOT NULL,
         created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
