@@ -1,0 +1,83 @@
+import { GetServerSideProps } from "next";
+import { CourseService } from "@services/course.service";
+import Link from "next/link";
+import ModuleAccordion from "@components/ModuleAccordion";
+import Meta from "@components/Meta";
+
+export const getServerSideProps: GetServerSideProps = async ({ params }) => {
+  const course = await CourseService.getById(Number(params?.id));
+
+  if (!course) {
+    return { notFound: true };
+  }
+
+  return { props: { course } };
+};
+
+export default function CoursePage({ course }: any) {
+  return (
+    <>
+      <Meta title={`${course.title}`} description={`${course.description}`} />
+
+      <div className="container space-y-10">
+        <div className="relative h-[500] rounded-xl overflow-hidden ">
+          <img
+            src={course.cover_image}
+            alt={course.title}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+          <div className="absolute bottom-0 left-0 h-full right-0 p-4 text-white flex flex-col justify-between">
+            <div>
+              <Link
+                href="/courses"
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 36 24"
+                  className="h-4 w-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M36 10H7.66l7.17-7.17L12 0 0 12l12 12 2.83-2.83L7.66 14H36v-4Z" />
+                </svg>
+
+                <span>Back to courses</span>
+              </Link>
+            </div>
+            <Link
+              href="/"
+              className="self-center rounded-lg bg-indigo-600 px-6 py-4 text-xl text-center uppercase font-medium text-white transition hover:bg-indigo-700"
+            >
+              Register for the course
+            </Link>
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold">Course: {course.title}</h2>
+              <p className="text-sm text-white">{course.description}</p>
+
+              <div className="text-xs text-gray-300 space-y-1">
+                <div>
+                  <span className="text-white">Category:</span>{" "}
+                  {course.Category.title}
+                </div>
+
+                <div>
+                  <span className="text-white">Mentor:</span>{" "}
+                  {course.User.first_name} {course.User.last_name}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white">
+          {course.Modules.map((module: any) => (
+            <ModuleAccordion key={module.id} module={module} />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}

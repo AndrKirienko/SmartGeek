@@ -1,11 +1,20 @@
 import Link from "next/link";
 
 interface Course {
-  id: number | string;
+  id: number;
   title: string;
   description: string;
   cover_image: string;
   status: string;
+  modulesCount: number;
+  lessonsCount: number;
+  Category: {
+    title: string;
+  };
+  mentor: {
+    first_name: string;
+    last_name: string;
+  };
 }
 
 interface CourseCardProps {
@@ -47,8 +56,25 @@ export default function CourseCard({ course }: CourseCardProps) {
         </div>
       </div>
 
-      <div className=" pt-4 p-4 text-xs text-gray-400">
-        Category: {course.Category.title}
+      <div className="py-4 text-xs text-gray-600 space-y-2 divide-y divide-gray-200 [&>*+*]:pt-2">
+        <div className="px-4 flex justify-between items-center">
+          <span>Category:</span>
+          <span>{course.Category.title}</span>
+        </div>
+        <div className="px-4 flex justify-between items-center">
+          <span>Modules:</span>
+          <span>{course.modulesCount}</span>
+        </div>
+        <div className="px-4 flex justify-between items-center">
+          <span>Lessons:</span>
+          <span>{course.lessonsCount}</span>
+        </div>
+        <div className="px-4 flex justify-between items-center">
+          <span>Mentor:</span>
+          <span>
+            {course.User.first_name} {course.User.last_name}
+          </span>
+        </div>
       </div>
     </Link>
   );
