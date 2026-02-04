@@ -5,6 +5,7 @@ import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import { CategoryService } from "@services/category.service";
 import CategoryCard from "@components/CategoryCard";
+import { xGet } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const courses = await CourseService.getAll();
@@ -13,6 +14,22 @@ export const getServerSideProps: GetServerSideProps = async () => {
 };
 export default function CoursesPage({ courses, category }: any) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
+  const [coursesState, setCoursesState] = useState(courses);
+  const [loading, setLoading] = useState(false);
+
+  async function refreshCourses() {
+    setLoading(true);
+
+    const { data, error } = await xGet("/api/courses");
+
+    if (error) {
+      alert("Failed to refresh courses");
+    } else {
+      setCoursesState(data);
+    }
+
+    setLoading(false);
+  }
 
   const toggleCategory = (id: number) => {
     setSelectedCategoryIds((prev) =>
@@ -22,17 +39,27 @@ export default function CoursesPage({ courses, category }: any) {
 
   const resetFilters = () => setSelectedCategoryIds([]);
   const filteredCourses = useMemo(() => {
-    if (selectedCategoryIds.length === 0) return courses;
-    return courses.filter((course: any) =>
+    if (selectedCategoryIds.length === 0) return coursesState;
+
+    return coursesState.filter((course: any) =>
       selectedCategoryIds.includes(course.category_id)
     );
-  }, [selectedCategoryIds, courses]);
+  }, [selectedCategoryIds, coursesState]);
 
   return (
     <>
       <Meta title="Courses" description="..." />
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold mt-8">Courses</h1>
+        <div className="flex justify-between">
+          <h1 className="text-3xl font-bold">Courses</h1>
+          <button
+            onClick={refreshCourses}
+            disabled={loading}
+            className="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
+          >
+            {loading ? "Refreshing..." : "Refresh courses"}
+          </button>
+        </div>
 
         <section className="mb-12">
           <h2 className="text-xl font-bold text-gray-900 mt-10 mb-6">

@@ -114,8 +114,7 @@ export function NavLinks() {
             className={clsx(
               "block px-3 py-1 text-gray-800 sm:text-white sm:rounded hover:bg-indigo-400 hover:text-white sm:text-sm flex sm:items-center sm:justify-center",
               {
-                "text-indigo-500 sm:font-black":
-                  router.pathname === link.href,
+                "text-indigo-500 sm:font-black": router.pathname === link.href,
                 "": router.pathname !== link.href,
               }
             )}

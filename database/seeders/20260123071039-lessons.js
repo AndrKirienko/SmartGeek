@@ -21,6 +21,7 @@ module.exports = {
         lessons.push({
           title: faker.lorem.sentence(3),
           description: faker.lorem.paragraph(),
+          cover_image: faker.image.url(),
           lesson_order: i,
           module_id: module.id,
           created_at: createdAt,
