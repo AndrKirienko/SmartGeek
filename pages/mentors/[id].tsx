@@ -72,12 +72,12 @@ export default function MentorPage({ mentor }: MentorPageProps) {
                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
               </svg>
 
-              <a
+              <Link
                 href={`mailto:${mentor.email}`}
                 className="truncate transition-colors group-hover:text-indigo-400"
               >
                 {mentor.email}
-              </a>
+              </Link>
             </p>
 
             <p className="mt-6 max-w-lg text-gray-400">
