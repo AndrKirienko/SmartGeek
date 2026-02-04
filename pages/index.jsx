@@ -114,10 +114,9 @@ export default function Home() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m6-2a4 4 0 110-8 4 4 0 010 8zm-6 0a4 4 0 110-8 4 4 0 010 8z"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                 />
               </svg>
-
               <h3 className="font-bold mt-2 text-lg">Community & Support</h3>
               <p className="text-gray-500 mt-2 text-sm">
                 Join a vibrant community of learners. Ask questions, share
