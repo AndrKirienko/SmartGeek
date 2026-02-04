@@ -21,7 +21,8 @@
       "@api/*": ["pages/api/*"],
       "@server/*": ["server/*"],
       "@services/*": ["server/services/*"],
-      "@styles/*": ["styles/*"]
+      "@styles/*": ["styles/*"],
+      "@utils/*": ["utils/*"],
     }
   },
   "include": ["next-env.d.ts", "**/*.mts", "**/*.ts", "**/*.tsx"],
