@@ -1,6 +1,5 @@
 import db from "@server/models";
-import { serializeDates } from "@server/utils/serialize";
-
+import { serializeDates } from "@utils/serialize";
 
 export const LessonService = {
   async getAll() {
