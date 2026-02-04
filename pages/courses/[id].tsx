@@ -39,12 +39,12 @@ export default function CoursePage({ course }: any) {
             <div>
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 "
+                className="group inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 36 24"
-                  className="h-4 w-4 fill-current"
+                  className="h-4 w-4 fill-current transition-transform duration-200  group-hover:-translate-x-1"
                   aria-hidden="true"
                 >
                   <path d="M36 10H7.66l7.17-7.17L12 0 0 12l12 12 2.83-2.83L7.66 14H36v-4Z" />
