@@ -61,17 +61,24 @@ export default function CoursePage({ course }: any) {
             </Link>
             <div className="space-y-4">
               <h2 className="text-3xl font-bold">Course: {course.title}</h2>
-              <p className="text-sm text-white">{course.description}</p>
+              <p className="text-base text-white">{course.description}</p>
 
-              <div className="text-xs text-gray-300 space-y-1">
-                <div>
-                  <span className="text-white">Category:</span>{" "}
+              <div className="text-sm text-gray-300 space-y-1">
+                <div className="flex gap-2">
+                  <span className="text-white">Category:</span>
                   {course.Category.title}
                 </div>
 
-                <div>
-                  <span className="text-white">Mentor:</span>{" "}
-                  {course.User.first_name} {course.User.last_name}
+                <div className="flex gap-2">
+                  <span className="text-white">Mentor:</span>
+                  <Link
+                    href={`/mentors/${course.User.id}`}
+                    title={`View ${course.User.first_name} ${course.User.last_name}'s profile`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-1 font-black hover:underline"
+                  >
+                    {course.User.first_name} {course.User.last_name}
+                  </Link>
                 </div>
               </div>
             </div>

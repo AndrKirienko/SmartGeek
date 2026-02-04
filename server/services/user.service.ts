@@ -21,6 +21,32 @@ export const UserService = {
     return serializeDates(users);
   },
 
+  async getMentorWithCourses(id: number) {
+    const mentor = await db.User.findOne({
+      where: {
+        id,
+        role: "mentor",
+      },
+      attributes: ["id", "first_name", "last_name", "email", "avatar"],
+      include: [
+        {
+          model: db.Course,
+
+          attributes: ["id", "title"],
+          // where: {
+          //   status: "published",
+          // },
+          required: false,
+        },
+      ],
+    });
+
+    if (!mentor) {
+      throw new Error("Mentor not found");
+    }
+
+    return serializeDates(mentor);
+  },
   async createMentor({
     first_name,
     last_name,

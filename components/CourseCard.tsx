@@ -23,12 +23,15 @@ interface CourseCardProps {
 
 export default function CourseCard({ course }: CourseCardProps) {
   return (
-    <Link
+    <div
       key={course.id}
-      href={`course/${course.id}`}
       className="overflow-hidden border rounded-xl bg-white shadow-sm flex flex-col justify-between gap-3 hover:shadow-md transition-shadow cursor-pointer"
     >
-      <div className="flex flex-col gap-4 p-4 relative group">
+      <Link
+        href={`courses/${course.id}`}
+        title="View course details"
+        className="flex flex-col gap-4 p-4 relative group"
+      >
         <img
           src={course.cover_image}
           alt={course.title}
@@ -54,7 +57,7 @@ export default function CourseCard({ course }: CourseCardProps) {
             {course.description}
           </p>
         </div>
-      </div>
+      </Link>
 
       <div className="py-4 text-xs text-gray-600 space-y-2 divide-y divide-gray-200 [&>*+*]:pt-2">
         <div className="px-4 flex justify-between items-center">
@@ -71,11 +74,17 @@ export default function CourseCard({ course }: CourseCardProps) {
         </div>
         <div className="px-4 flex justify-between items-center">
           <span>Mentor:</span>
-          <span>
+
+          <Link
+            href={`/mentors/${course.User.id}`}
+            title={`View ${course.User.first_name} ${course.User.last_name}'s profile`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center gap-1 text-indigo-600 hover:text-indigo-800 hover:underline font-medium transition"
+          >
             {course.User.first_name} {course.User.last_name}
-          </span>
+          </Link>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

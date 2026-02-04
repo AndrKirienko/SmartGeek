@@ -4,6 +4,20 @@ import { UserService } from "@services/user.service";
 const router = createDefaultRouter();
 
 router
+  .get(async (req, res) => {
+    const id = Number(req.query.id);
+
+    if (!id) {
+      return res.status(400).json({ error: "Invalid id" });
+    }
+
+    try {
+      const mentor = await UserService.getMentorWithCourses(id);
+      res.status(200).json(mentor);
+    } catch (err: any) {
+      res.status(404).json({ error: err.message });
+    }
+  })
   .delete(async (req, res) => {
     const id = Number(req.query.id);
 

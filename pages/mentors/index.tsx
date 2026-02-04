@@ -3,6 +3,7 @@ import { useState } from "react";
 import { UserService } from "@services/user.service";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
+import { xGet, xUpdate, xAdd, xDelete } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const users = await UserService.getAllMentors();
@@ -21,61 +22,45 @@ export default function MentorsPage({ users }: { users: any[] }) {
   });
 
   async function refreshMentors() {
-    try {
-      setLoading(true);
-      const res = await fetch("/api/users/mentors");
-      const data = await res.json();
-      setMentors(data);
-    } catch (err) {
-      console.error(err);
+    setLoading(true);
+    const { data, error } = await xGet("/api/users/mentors");
+
+    if (error) {
       alert("Failed to refresh mentors");
-    } finally {
-      setLoading(false);
+    } else {
+      setMentors(data);
     }
+
+    setLoading(false);
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    try {
-      const method = editingMentor ? "PUT" : "POST";
-      const url = editingMentor
-        ? `/api/users/mentors/${editingMentor}`
-        : "/api/users/mentors";
+    const result = editingMentor
+      ? await xUpdate(`/api/users/mentors/${editingMentor}`, form)
+      : await xAdd("/api/users/mentors", form);
 
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!res.ok) throw new Error("Failed to save mentor");
-
-      //refresh
-      // setMentors((prev) => [...prev, newMentor]);
-      // await refreshMentors();
-      setForm({ first_name: "", last_name: "", email: "" });
-      setEditingMentor(null);
-    } catch (err) {
-      console.error(err);
+    if (result.error) {
       alert("Failed to save mentor");
+      return;
     }
+
+    setForm({ first_name: "", last_name: "", email: "" });
+    setEditingMentor(null);
+    // await refreshMentors();
   }
 
   async function deleteMentor(id: number | string) {
-    try {
-      const res = await fetch(`/api/users/mentors/${id}`, {
-        method: "DELETE",
-      });
+    const { error } = await xDelete(`/api/users/mentors/${id}`);
 
-      if (!res.ok) throw new Error("Failed to delete mentor");
-
-      //refresh
-      // await refreshMentors();
-    } catch (err) {
-      console.error(err);
+    if (error) {
+      console.error(error);
       alert("Failed to delete mentor");
+      return;
     }
+
+    // await refreshMentors();
   }
 
   function handleEdit(mentor: any) {
