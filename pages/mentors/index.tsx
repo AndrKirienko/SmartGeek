@@ -132,7 +132,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
           professional insights from our experienced mentors.
         </p>
 
-        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-6">
+        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
           {mentors.map((u) => (
             <UserCard
               key={u.id}
