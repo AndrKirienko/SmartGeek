@@ -1,7 +1,7 @@
 import { xRead } from "@utils/xFetch";
 
 export const CoursesAPI = {
-  getAll() {
+  readAll() {
     return xRead("/api/courses");
   },
 };

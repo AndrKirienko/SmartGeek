@@ -20,7 +20,7 @@ export default function CoursesPage({ courses, category }: any) {
   async function refreshCourses() {
     setLoading(true);
 
-    const { data, error } = await CoursesAPI.getAll();
+    const { data, error } = await CoursesAPI.readAll();
 
     if (error) {
       alert("Failed to refresh courses");

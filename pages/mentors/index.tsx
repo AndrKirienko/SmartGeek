@@ -23,7 +23,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
   async function refreshMentors() {
     setLoading(true);
-    const { data, error } = await MentorsAPI.getAll();
+    const { data, error } = await MentorsAPI.readAll();
 
     if (error) {
       alert("Failed to refresh mentors");

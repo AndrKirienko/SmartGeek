@@ -1,7 +1,7 @@
 import { xRead, xSave, xDelete } from "@utils/xFetch";
 
 export const MentorsAPI = {
-  getAll() {
+  readAll() {
     return xRead("/api/users/mentors");
   },
 
