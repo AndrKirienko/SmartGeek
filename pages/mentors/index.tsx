@@ -3,7 +3,7 @@ import { useState } from "react";
 import { UserService } from "@services/user.service";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
-import { xGet, xUpdate, xAdd, xDelete } from "@utils/xFetch";
+import { xRead, xUpdate, xSave, xDelete } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const users = await UserService.getAllMentors();
@@ -23,7 +23,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
   async function refreshMentors() {
     setLoading(true);
-    const { data, error } = await xGet("/api/users/mentors");
+    const { data, error } = await xRead("/api/users/mentors");
 
     if (error) {
       alert("Failed to refresh mentors");
@@ -39,7 +39,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
     const result = editingMentor
       ? await xUpdate(`/api/users/mentors/${editingMentor}`, form)
-      : await xAdd("/api/users/mentors", form);
+      : await xSave("/api/users/mentors", form);
 
     if (result.error) {
       alert("Failed to save mentor");

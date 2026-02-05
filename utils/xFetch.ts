@@ -39,14 +39,13 @@ export async function xFetch<TResponse = any, TBody = any>(
   }
 }
 
-
-export function xGet<T>(url: string) {
+export function xRead<T>(url: string) {
   return xFetch<T>(url, {
     method: "GET",
   });
 }
 
-export function xAdd<TResponse, TBody>(url: string, body: TBody) {
+export function xSave<TResponse, TBody>(url: string, body: TBody) {
   return xFetch<TResponse, TBody>(url, {
     method: "POST",
     body,
@@ -65,4 +64,3 @@ export function xDelete<T>(url: string) {
     method: "DELETE",
   });
 }
-
