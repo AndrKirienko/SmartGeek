@@ -5,7 +5,7 @@ import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import { CategoryService } from "@services/category.service";
 import CategoryCard from "@components/CategoryCard";
-import { xRead } from "@utils/xFetch";
+import { CoursesAPI } from "@utils/api/courses.api";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const courses = await CourseService.getAll();
@@ -20,7 +20,7 @@ export default function CoursesPage({ courses, category }: any) {
   async function refreshCourses() {
     setLoading(true);
 
-    const { data, error } = await xRead("/api/courses");
+    const { data, error } = await CoursesAPI.getAll();
 
     if (error) {
       alert("Failed to refresh courses");
