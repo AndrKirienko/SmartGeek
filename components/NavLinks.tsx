@@ -98,7 +98,7 @@ export function NavLinks() {
         id="main-menu"
         ref={menuRef}
         className={clsx(
-          "absolute mt-3 left-0 w-full rounded-b-lg overflow-hidden sm:overflow-visible bg-white shadow-lg sm:static sm:mt-0 sm:w-auto sm:bg-transparent sm:shadow-none",
+          "absolute mt-3 z-10 left-0 w-full rounded-b-lg overflow-hidden sm:overflow-visible bg-white shadow-lg sm:static sm:mt-0 sm:w-auto sm:bg-transparent sm:shadow-none",
           {
             hidden: !isOpen,
             block: isOpen,
