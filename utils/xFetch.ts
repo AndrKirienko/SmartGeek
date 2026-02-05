@@ -47,14 +47,7 @@ export function xRead<T>(url: string) {
 
 export function xSave<TResponse, TBody>(url: string, body: TBody) {
   return xFetch<TResponse, TBody>(url, {
-    method: "POST",
-    body,
-  });
-}
-
-export function xUpdate<TResponse, TBody>(url: string, body: TBody) {
-  return xFetch<TResponse, TBody>(url, {
-    method: "PUT",
+    method: body.id ? "PUT" : "POST",
     body,
   });
 }

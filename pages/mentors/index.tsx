@@ -3,7 +3,7 @@ import { useState } from "react";
 import { UserService } from "@services/user.service";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
-import { xRead, xUpdate, xSave, xDelete } from "@utils/xFetch";
+import { MentorsAPI } from "@utils/api/mentors.api";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const users = await UserService.getAllMentors();
@@ -23,7 +23,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
   async function refreshMentors() {
     setLoading(true);
-    const { data, error } = await xRead("/api/users/mentors");
+    const { data, error } = await MentorsAPI.getAll();
 
     if (error) {
       alert("Failed to refresh mentors");
@@ -37,11 +37,12 @@ export default function MentorsPage({ users }: { users: any[] }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const result = editingMentor
-      ? await xUpdate(`/api/users/mentors/${editingMentor}`, form)
-      : await xSave("/api/users/mentors", form);
+    const { error } = await MentorsAPI.save({
+      id: editingMentor ?? undefined,
+      ...form,
+    });
 
-    if (result.error) {
+    if (error) {
       alert("Failed to save mentor");
       return;
     }
@@ -52,7 +53,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const { error } = await xDelete(`/api/users/mentors/${id}`);
+    const { error } = await MentorsAPI.delete(id);
 
     if (error) {
       console.error(error);
