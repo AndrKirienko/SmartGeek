@@ -19,7 +19,7 @@ export default function Home() {
           Browse Courses
         </Link>
       </section>
-      <section className="mt-10 bg-gray-50 py-12">
+      <section className="mt-10 bg-white border-indigo-100 border-t py-12">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-10">
             Why Choose SmartGeek?
