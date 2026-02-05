@@ -3,5 +3,5 @@
 @tailwind utilities;
 
 .container {
-  @apply max-w-full mx-auto px-3 sm:px-7;
+  @apply max-w-7xl mx-auto px-3 sm:px-7;
 }
