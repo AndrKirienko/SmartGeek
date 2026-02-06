@@ -1,6 +1,6 @@
 import "dotenv/config";
 
-export class config {
+export class Config {
   public get dbOptions() {
     return {
       username: process.env.DB_USERNAME,

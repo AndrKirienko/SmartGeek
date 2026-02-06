@@ -1,5 +1,5 @@
 import { createContainer, asClass, InjectionMode } from "awilix";
-import { config } from "@database/config/config";
+import { Config } from "@database/config/config";
 import { Database } from "@server/db_connection";
 import { Models } from "@server/models/index";
 import { UserService } from "@services/user.service";
@@ -10,7 +10,7 @@ const container = createContainer({
 });
 
 container.register({
-  config: asClass(config).singleton(),
+  config: asClass(Config).singleton(),
   database: asClass(Database).singleton(),
   db: asClass(Models).singleton(),
   userService: asClass(UserService).singleton(),
