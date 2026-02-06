@@ -1,7 +1,8 @@
 import { GetServerSideProps } from "next";
-import Meta from "@components/Meta";
-import { UserService } from "@server/services/user.service";
 import Link from "next/link";
+import Meta from "@components/Meta";
+import { container } from "@server/di/container";
+
 
 interface MentorPageProps {
   mentor: {
@@ -20,7 +21,8 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
     return { notFound: true };
   }
 
-  const mentor = await UserService.getMentorWithCourses(id);
+  const userService = container.resolve('userService')
+  const mentor = await userService.getMentorWithCourses(id);
 
   return {
     props: { mentor },

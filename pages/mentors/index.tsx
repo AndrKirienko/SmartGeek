@@ -1,12 +1,13 @@
 import { GetServerSideProps } from "next";
 import { useState } from "react";
-import { UserService } from "@services/user.service";
+import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const users = await UserService.getAllMentors();
+  const userService = container.resolve("userService");
+  const users = await userService.getAllMentors();
   return { props: { users } };
 };
 
