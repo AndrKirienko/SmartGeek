@@ -1,6 +1,3 @@
-import { Sequelize } from "sequelize";
-import sequelize from "@server/db_connection";
-
 import UserModel from "@server/models/User";
 import CategoryModel from "@server/models/Category";
 import CourseModel from "@server/models/Course";
