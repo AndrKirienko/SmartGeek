@@ -9,7 +9,6 @@ const container = createContainer({
   injectionMode: InjectionMode.PROXY,
 });
 
-console.log("container");
 container.register({
   config: asClass(config).singleton(),
   database: asClass(Database).singleton(),
