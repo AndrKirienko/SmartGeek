@@ -1,15 +1,15 @@
 import { Sequelize } from "sequelize";
-import sequelize from "../db_connection";
+import sequelize from "@server/db_connection";
 
-import UserModel from "./User";
-import CategoryModel from "./Category";
-import CourseModel from "./Course";
-import ModuleModel from "./Module";
-import LessonModel from "./Lesson";
-import ResourceModel from "./Resource";
-import UserCourseModel from "./UserCourse";
-import UserLessonModel from "./UserLesson";
-import MessageModel from "./Message";
+import UserModel from "@server/models/User";
+import CategoryModel from "@server/models/Category";
+import CourseModel from "@server/models/Course";
+import ModuleModel from "@server/models/Module";
+import LessonModel from "@server/models/Lesson";
+import ResourceModel from "@server/models/Resource";
+import UserCourseModel from "@server/models/UserCourse";
+import UserLessonModel from "@server/models/UserLesson";
+import MessageModel from "@server/models/Message";
 
 const modelDefiners = [
   UserModel,
