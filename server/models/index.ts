@@ -11,32 +11,34 @@ import UserCourseModel from "@server/models/UserCourse";
 import UserLessonModel from "@server/models/UserLesson";
 import MessageModel from "@server/models/Message";
 
-const modelDefiners = [
-  UserModel,
-  CategoryModel,
-  CourseModel,
-  ModuleModel,
-  LessonModel,
-  ResourceModel,
-  UserCourseModel,
-  UserLessonModel,
-  MessageModel,
-];
+export class Models {
+  public models: any = {};
+  constructor({ database }: any) {
+    const sequelize = database.sequelize;
 
-const db: any = {};
+    const modelDefiners = [
+      UserModel,
+      CategoryModel,
+      CourseModel,
+      ModuleModel,
+      LessonModel,
+      ResourceModel,
+      UserCourseModel,
+      UserLessonModel,
+      MessageModel,
+    ];
 
-modelDefiners.forEach((definer) => {
-  const model = definer(sequelize);
-  db[model.name] = model;
-});
+    modelDefiners.forEach((definer) => {
+      const model = definer(sequelize);
+      this.models[model.name] = model;
+    });
 
-Object.values(db).forEach((model: any) => {
-  if (typeof model.associate === "function") {
-    model.associate(db);
+    Object.keys(this.models).forEach((modelName) => {
+      if (this.models[modelName].associate) {
+        this.models[modelName].associate(this.models);
+      }
+    });
+
+    this.models.sequelize = sequelize;
   }
-});
-
-db.sequelize = sequelize;
-db.Sequelize = Sequelize;
-
-export default db;
+}

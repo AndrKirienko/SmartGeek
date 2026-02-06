@@ -1,17 +1,14 @@
-import db from "@server/models";
 import { serializeDates } from "@utils/serialize";
 
-export const UserService = {
-  async getAll() {
-    const users = await db.User.findAll({
-      attributes: { exclude: ["password"] },
-      raw: true,
-    });
-    return serializeDates(users);
-  },
+export class UserService {
+  private db: any;
+
+  constructor({ db }: any) {
+    this.db = db.models;
+  }
 
   async getAllMentors() {
-    const users = await db.User.findAll({
+    const users = await this.db.User.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
@@ -19,10 +16,18 @@ export const UserService = {
       raw: true,
     });
     return serializeDates(users);
-  },
+  }
+
+  async getAll() {
+    const users = await this.db.User.findAll({
+      attributes: { exclude: ["password"] },
+      raw: true,
+    });
+    return serializeDates(users);
+  }
 
   async getMentorWithCourses(id: number) {
-    const mentor = await db.User.findOne({
+    const mentor = await this.db.User.findOne({
       where: {
         id,
         role: "mentor",
@@ -30,7 +35,7 @@ export const UserService = {
       attributes: ["id", "first_name", "last_name", "email", "avatar"],
       include: [
         {
-          model: db.Course,
+          model: this.db.Course,
 
           attributes: ["id", "title"],
           // where: {
@@ -46,7 +51,8 @@ export const UserService = {
     }
 
     return serializeDates(mentor);
-  },
+  }
+
   async createMentor({
     first_name,
     last_name,
@@ -56,7 +62,7 @@ export const UserService = {
     last_name: string;
     email: string;
   }) {
-    const user = await db.User.create({
+    const user = await this.db.User.create({
       first_name,
       last_name,
       email,
@@ -68,10 +74,10 @@ export const UserService = {
     const { password, ...safeUser } = user.get({ plain: true });
 
     return serializeDates(safeUser);
-  },
+  }
 
   async deleteMentor(id: number) {
-    const deleted = await db.User.destroy({
+    const deleted = await this.db.User.destroy({
       where: {
         id,
         role: "mentor",
@@ -83,13 +89,15 @@ export const UserService = {
     }
 
     return { success: true };
-  },
+  }
 
   async updateMentor(
     id: number,
     body: { first_name: string; last_name: string; email: string }
   ) {
-    const mentor = await db.User.findOne({ where: { id, role: "mentor" } });
+    const mentor = await this.db.User.findOne({
+      where: { id, role: "mentor" },
+    });
     if (!mentor) throw new Error("Mentor not found");
 
     await mentor.update({
@@ -100,5 +108,5 @@ export const UserService = {
 
     const { password, ...safeMentor } = mentor.get({ plain: true });
     return serializeDates(safeMentor);
-  },
-};
+  }
+}
