@@ -1,14 +1,13 @@
 import { serializeDates } from "@utils/serialize";
+import BaseContext from "@server/di/BaseContext";
 
-export class UserService {
-  private db: any;
-
-  constructor({ db }: any) {
-    this.db = db.models;
+export class UserService extends BaseContext {
+  constructor(opts: any) {
+    super(opts);
   }
 
   async getAllMentors() {
-    const users = await this.db.User.findAll({
+    const users = await this.di.UserModel.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
@@ -19,7 +18,7 @@ export class UserService {
   }
 
   async getAll() {
-    const users = await this.db.User.findAll({
+    const users = await this.di.UserModel.findAll({
       attributes: { exclude: ["password"] },
       raw: true,
     });
@@ -27,7 +26,7 @@ export class UserService {
   }
 
   async getMentorWithCourses(id: number) {
-    const mentor = await this.db.User.findOne({
+    const mentor = await this.di.UserModel.findOne({
       where: {
         id,
         role: "mentor",
@@ -35,7 +34,7 @@ export class UserService {
       attributes: ["id", "first_name", "last_name", "email", "avatar"],
       include: [
         {
-          model: this.db.Course,
+          model: this.di.CourseModel,
 
           attributes: ["id", "title"],
           // where: {
@@ -62,7 +61,7 @@ export class UserService {
     last_name: string;
     email: string;
   }) {
-    const user = await this.db.User.create({
+    const user = await this.di.UserModel.create({
       first_name,
       last_name,
       email,
@@ -77,7 +76,7 @@ export class UserService {
   }
 
   async deleteMentor(id: number) {
-    const deleted = await this.db.User.destroy({
+    const deleted = await this.di.UserModel.destroy({
       where: {
         id,
         role: "mentor",
@@ -95,7 +94,7 @@ export class UserService {
     id: number,
     body: { first_name: string; last_name: string; email: string }
   ) {
-    const mentor = await this.db.User.findOne({
+    const mentor = await this.di.UserModel.findOne({
       where: { id, role: "mentor" },
     });
     if (!mentor) throw new Error("Mentor not found");

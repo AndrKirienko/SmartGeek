@@ -1,16 +1,20 @@
-import db from "@server/models";
 import { serializeDates } from "@utils/serialize";
+import BaseContext from "@server/di/BaseContext";
 
-export const CategoryService = {
+export class CategoryService extends BaseContext {
+  constructor(opts: any) {
+    super(opts);
+  }
+
   async getAll() {
-    const categories = await db.Category.findAll({ raw: true });
+    const categories = await this.di.CategoryModel.findAll({ raw: true });
     return serializeDates(categories);
-  },
+  }
   async getActiveCategories() {
-    const categories = await db.Category.findAll({
+    const categories = await this.di.CategoryModel.findAll({
       include: [
         {
-          model: db.Course,
+          model: this.di.CourseModel,
           where: {
             status: "published",
           },
@@ -23,5 +27,5 @@ export const CategoryService = {
     });
 
     return serializeDates(categories);
-  },
-};
+  }
+}

@@ -1,25 +1,29 @@
-import { Sequelize } from "sequelize";
-import db from "@server/models";
 import { serializeDates } from "@utils/serialize";
+import BaseContext from "@server/di/BaseContext";
+import { Sequelize } from "sequelize";
 
-export const CourseService = {
+export class CourseService extends BaseContext {
+  constructor(opts: any) {
+    super(opts);
+  }
+
   async getAll() {
-    const courses = await db.Course.findAll({
+    const courses = await this.di.CourseModel.findAll({
       include: [
         {
-          model: db.Category,
+          model: this.di.CategoryModel,
           attributes: ["id", "title"],
         },
         {
-          model: db.User,
+          model: this.di.UserModel,
           attributes: ["id", "first_name", "last_name", "avatar"],
         },
         {
-          model: db.Module,
+          model: this.di.ModuleModel,
           attributes: [],
           include: [
             {
-              model: db.Lesson,
+              model: this.di.LessonModel,
               attributes: [],
             },
           ],
@@ -46,23 +50,23 @@ export const CourseService = {
     });
 
     return serializeDates(courses);
-  },
+  }
 
   async getById(id: number) {
-    const course = await db.Course.findByPk(id, {
+    const course = await this.di.CourseModel.findByPk(id, {
       include: [
-        { model: db.Category },
+        { model: this.di.CategoryModel },
         {
-          model: db.User,
+          model: this.di.UserModel,
           attributes: ["id", "first_name", "last_name", "avatar"],
         },
         {
-          model: db.Module,
+          model: this.di.ModuleModel,
           separate: true,
           order: [["module_order", "ASC"]],
           include: [
             {
-              model: db.Lesson,
+              model: this.di.LessonModel,
               separate: true,
               order: [["lesson_order", "ASC"]],
             },
@@ -74,5 +78,5 @@ export const CourseService = {
     if (!course) return null;
 
     return serializeDates(course);
-  },
-};
+  }
+}
