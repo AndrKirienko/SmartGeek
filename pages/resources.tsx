@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { GetServerSideProps } from "next";
-import { ResourceService } from "@services/resource.service";
+import { container } from "@server/di/container";
 
 type Resource = {
   id: number;
@@ -12,8 +12,13 @@ type Resource = {
 };
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const resources: Resource[] = await ResourceService.getAll();
-  return { props: { resources } };
+  const { ResourceService } = container.cradle;
+
+  return {
+    props: {
+      resources: await ResourceService.getAll(),
+    },
+  };
 };
 
 function ResourceIcon({ type }: { type: Resource["resource_type"] }) {

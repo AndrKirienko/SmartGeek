@@ -1,17 +1,22 @@
 import { useState, useMemo } from "react";
 import { GetServerSideProps } from "next";
-import { CourseService } from "@services/course.service";
+import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
-import { CategoryService } from "@services/category.service";
 import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const courses = await CourseService.getAll();
-  const category = await CategoryService.getAll();
-  return { props: { courses, category } };
+  const { CourseService, CategoryService } = container.cradle;
+
+  return {
+    props: {
+      courses: await CourseService.getAll(),
+      category: await CategoryService.getAll(),
+    },
+  };
 };
+
 export default function CoursesPage({ courses, category }: any) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   const [coursesState, setCoursesState] = useState(courses);

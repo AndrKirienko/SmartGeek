@@ -1,5 +1,5 @@
 import { GetServerSideProps } from "next";
-import { CourseService } from "@services/course.service";
+import { container } from "@server/di/container";
 import Link from "next/link";
 import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
@@ -7,17 +7,24 @@ import Meta from "@components/Meta";
 export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   const id = Number(params?.id);
 
-  if (isNaN(id)) {
+  if (!id || isNaN(id)) {
     return { notFound: true };
   }
 
-  const course = await CourseService.getById(id);
+  const { CourseService } = container.cradle;
 
-  if (!course) {
+  try {
+    const course = await CourseService.getById(id);
+
+    if (!course) {
+      return { notFound: true };
+    }
+
+    return { props: { course } };
+  } catch (error) {
+    console.error(error);
     return { notFound: true };
   }
-
-  return { props: { course } };
 };
 
 export default function CoursePage({ course }: any) {

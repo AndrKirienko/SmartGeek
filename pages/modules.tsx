@@ -1,9 +1,14 @@
 import { GetServerSideProps } from "next";
-import { ModuleService } from "@services/module.service";
+import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const modules = await ModuleService.getAll();
-  return { props: { modules } };
+  const { ModuleService } = container.cradle;
+
+  return {
+    props: {
+      modules: await ModuleService.getAll(),
+    },
+  };
 };
 
 export default function ModulesPage({ modules }: any) {

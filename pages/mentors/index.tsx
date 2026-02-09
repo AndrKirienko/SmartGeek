@@ -6,9 +6,12 @@ import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const userService = container.resolve("userService");
-  const users = await userService.getAllMentors();
-  return { props: { users } };
+  const { UserService } = container.cradle;
+  return {
+    props: {
+      users: await UserService.getAllMentors(),
+    },
+  };
 };
 
 export default function MentorsPage({ users }: { users: any[] }) {

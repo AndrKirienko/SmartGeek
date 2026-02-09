@@ -1,9 +1,14 @@
 import { GetServerSideProps } from "next";
-import { UserCourseService } from "@services/userCourse.service";
+import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const userCourses = await UserCourseService.getAll();
-  return { props: { userCourses } };
+  const { UserCourseService } = container.cradle;
+
+  return {
+    props: {
+      userCourses: await UserCourseService.getAll(),
+    },
+  };
 };
 
 export default function UserCoursesPage({ userCourses }: any) {

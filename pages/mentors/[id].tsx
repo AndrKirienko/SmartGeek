@@ -3,7 +3,6 @@ import Link from "next/link";
 import Meta from "@components/Meta";
 import { container } from "@server/di/container";
 
-
 interface MentorPageProps {
   mentor: {
     id: number;
@@ -17,15 +16,16 @@ interface MentorPageProps {
 export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   const id = Number(params?.id);
 
-  if (!id) {
+  if (!id || isNaN(id)) {
     return { notFound: true };
   }
 
-  const userService = container.resolve('userService')
-  const mentor = await userService.getMentorWithCourses(id);
+  const { UserService } = container.cradle;
 
   return {
-    props: { mentor },
+    props: {
+      mentor: await UserService.getMentorWithCourses(id),
+    },
   };
 };
 
@@ -37,9 +37,7 @@ export default function MentorPage({ mentor }: MentorPageProps) {
         description={`Courses by ${mentor.first_name} ${mentor.last_name}`}
       />
 
-      <section
-        className="bg-gradient-to-r from-gray-900 via-indigo-900 to-gray-900 bg-[length:200%_200%] animate-gradient text-white"
-      >
+      <section className="bg-gradient-to-r from-gray-900 via-indigo-900 to-gray-900 bg-[length:200%_200%] animate-gradient text-white">
         <div className="container py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div className="flex justify-center md:justify-start">
             <div className="w-80 h-72 sm:h-[500] mx-auto rounded-xl overflow-hidden shadow-2xl bg-gray-800">

@@ -1,9 +1,14 @@
 import { GetServerSideProps } from "next";
-import { MessageService } from "@services/message.service";
+import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const messages = await MessageService.getAll();
-  return { props: { messages } };
+  const { MessageService } = container.cradle;
+
+  return {
+    props: {
+      messages: await MessageService.getAll(),
+    },
+  };
 };
 
 const formatDate = (dateString: string) => {

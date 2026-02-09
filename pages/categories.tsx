@@ -1,9 +1,14 @@
 import { GetServerSideProps } from "next";
-import { CategoryService } from "@services/category.service";
+import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const categories = await CategoryService.getAll();
-  return { props: { categories } };
+  const { CategoryService } = container.cradle;
+
+  return {
+    props: {
+      categories: await CategoryService.getAll(),
+    },
+  };
 };
 
 export default function CategoriesPage({ categories }: any) {

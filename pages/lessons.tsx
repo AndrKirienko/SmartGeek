@@ -1,10 +1,13 @@
 import { GetServerSideProps } from "next";
-import { LessonService } from "@services/lesson.service";
+import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const lessons = await LessonService.getAll();
+  const { LessonService } = container.cradle;
+
   return {
-    props: { lessons },
+    props: {
+      lessons: await LessonService.getAll(),
+    },
   };
 };
 
