@@ -1,12 +1,13 @@
-import { createDefaultRouter, routerOptions } from "@api/router";
 import { container } from "@server/di/container";
+import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
-const userController = container.resolve("userController");
+
+const { UserController } = container.cradle;
 
 router
-  .get(userController.getMentorById)
-  .delete(userController.deleteMentor)
-  .put(userController.updateMentor);
+  .get(UserController.getMentorById)
+  .delete(UserController.deleteMentor)
+  .put(UserController.updateMentor);
 
 export default router.handler(routerOptions);

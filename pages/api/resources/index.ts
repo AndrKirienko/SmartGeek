@@ -1,11 +1,9 @@
-import { ResourceService } from "@services/resource.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { ResourceController } = container.cradle;
 
-router.get(async (req, res) => {
-  const resources = await ResourceService.getAll();
-  res.status(200).json(resources);
-});
+router.get(ResourceController.getAll);
 
 export default router.handler(routerOptions);

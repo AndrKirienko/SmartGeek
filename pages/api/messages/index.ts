@@ -1,11 +1,9 @@
-import { MessageService } from "@services/message.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { MessageController } = container.cradle;
 
-router.get(async (req, res) => {
-  const messages = await MessageService.getAll();
-  res.status(200).json(messages);
-});
+router.get(MessageController.getAll);
 
 export default router.handler(routerOptions);

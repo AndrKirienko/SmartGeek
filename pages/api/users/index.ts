@@ -1,11 +1,9 @@
-import { UserService } from "@services/user.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { UserController } = container.cradle;
 
-router.get(async (req, res) => {
-  const users = await UserService.getAll();
-  res.status(200).json(users);
-});
+router.get(UserController.getAll);
 
 export default router.handler(routerOptions);

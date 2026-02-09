@@ -1,11 +1,9 @@
-import { ModuleService } from "@services/module.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { ModuleController } = container.cradle;
 
-router.get(async (req, res) => {
-  const modules = await ModuleService.getAll();
-  res.status(200).json(modules);
-});
+router.get(ModuleController.getAll);
 
 export default router.handler(routerOptions);

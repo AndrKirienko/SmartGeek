@@ -1,11 +1,9 @@
-import { CategoryService } from "@services/category.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { CategoryController } = container.cradle;
 
-router.get(async (req, res) => {
-  const categories = await CategoryService.getAll();
-  res.status(200).json(categories);
-});
+router.get(CategoryController.getAll);
 
 export default router.handler(routerOptions);

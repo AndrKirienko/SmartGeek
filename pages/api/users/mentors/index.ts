@@ -2,8 +2,8 @@ import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
-const userController = container.resolve("userController");
+const { UserController } = container.cradle;
 
-router.get(userController.getMentors).post(userController.createMentor);
+router.get(UserController.getMentors).post(UserController.createMentor);
 
 export default router.handler(routerOptions);

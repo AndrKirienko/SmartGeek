@@ -1,11 +1,9 @@
-import { LessonService } from "@services/lesson.service";
+import { container } from "@server/di/container";
 import { createDefaultRouter, routerOptions } from "@api/router";
 
 const router = createDefaultRouter();
+const { LessonController } = container.cradle;
 
-router.get(async (req, res) => {
-  const lessons = await LessonService.getAll();
-  res.status(200).json(lessons);
-});
+router.get(LessonController.getAll);
 
 export default router.handler(routerOptions);
