@@ -1,23 +1,18 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class Category extends Model {
-    declare id: number;
-    declare title: string;
-    declare cover_image: string | null;
+export class Category extends Model {
+  declare id: number;
+  declare title: string;
+  declare cover_image: string | null;
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      Category.hasMany(models.Course, {
-        foreignKey: "category_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
+export type CategoryType = typeof Category;
 
+export default ({ database }: ICradle) => {
   Category.init(
     {
       id: {
@@ -37,18 +32,11 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "categories",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
-      indexes: [
-        {
-          unique: true,
-          fields: ["title"],
-        },
-      ],
     }
   );
-
   return Category;
 };

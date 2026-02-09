@@ -1,49 +1,22 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class User extends Model {
-    declare id: number;
-    declare email: string;
-    declare password: string;
-    declare first_name: string;
-    declare last_name: string;
-    declare avatar: string | null;
-    declare role: "student" | "mentor" | "admin";
+class User extends Model {
+  declare id: number;
+  declare email: string;
+  declare password: string;
+  declare first_name: string;
+  declare last_name: string;
+  declare avatar: string | null;
+  declare role: "student" | "mentor" | "admin";
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      User.hasMany(models.Course, {
-        foreignKey: "creator_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-      User.hasMany(models.Course, {
-        foreignKey: "owner_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
+export type UserType = typeof User;
 
-      User.hasMany(models.UserCourse, {
-        foreignKey: "student_user_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-      User.hasMany(models.UserLesson, {
-        foreignKey: "user_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-
-      User.hasMany(models.Message, {
-        foreignKey: "sender_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   User.init(
     {
       id: {
@@ -79,16 +52,10 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "users",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
-      indexes: [
-        {
-          unique: true,
-          fields: ["email"],
-        },
-      ],
     }
   );
 

@@ -1,38 +1,21 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class UserCourse extends Model {
-    declare id: number;
-    declare course_id: number | null;
-    declare student_user_id: number;
-    declare status: "in_progress" | "completed";
-    declare started_at: Date | null;
-    declare last_entered: Date | null;
+export class UserCourse extends Model {
+  declare id: number;
+  declare course_id: number | null;
+  declare student_user_id: number;
+  declare status: "in_progress" | "completed";
+  declare started_at: Date | null;
+  declare last_entered: Date | null;
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      UserCourse.belongsTo(models.Course, {
-        foreignKey: "course_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
+export type UserCourseType = typeof UserCourse;
 
-      UserCourse.belongsTo(models.User, {
-        foreignKey: "student_user_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-
-      UserCourse.hasMany(models.Message, {
-        foreignKey: "user_course_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   UserCourse.init(
     {
       id: {
@@ -64,7 +47,7 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "user_courses",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
@@ -76,6 +59,5 @@ export default (sequelize: Sequelize) => {
       ],
     }
   );
-
   return UserCourse;
 };

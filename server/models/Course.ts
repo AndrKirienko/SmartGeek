@@ -1,52 +1,23 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class Course extends Model {
-    declare id: number;
-    declare title: string;
-    declare description: string;
-    declare creator_user_id: number | null;
-    declare owner_user_id: number | null;
-    declare category_id: number | null;
-    declare cover_image: string | null;
-    declare status: "draft" | "published" | "closed";
+export class Course extends Model {
+  declare id: number;
+  declare title: string;
+  declare description: string;
+  declare creator_user_id: number | null;
+  declare owner_user_id: number | null;
+  declare category_id: number | null;
+  declare cover_image: string | null;
+  declare status: "draft" | "published" | "closed";
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      Course.belongsTo(models.Category, {
-        foreignKey: "category_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
+export type CourseType = typeof Course;
 
-      Course.belongsTo(models.User, {
-        foreignKey: "creator_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-
-      Course.belongsTo(models.User, {
-        foreignKey: "owner_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-
-      Course.hasMany(models.Module, {
-        foreignKey: "course_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-
-      Course.hasMany(models.UserCourse, {
-        foreignKey: "course_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   Course.init(
     {
       id: {
@@ -87,7 +58,7 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "courses",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
@@ -99,6 +70,5 @@ export default (sequelize: Sequelize) => {
       ],
     }
   );
-
   return Course;
 };

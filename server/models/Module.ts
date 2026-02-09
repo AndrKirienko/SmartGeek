@@ -1,32 +1,21 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class Module extends Model {
-    declare id: number;
-    declare title: string;
-    declare description: string;
-    declare cover_image: string;
-    declare module_order: number;
-    declare course_id: number;
+export class Module extends Model {
+  declare id: number;
+  declare title: string;
+  declare description: string;
+  declare cover_image: string;
+  declare module_order: number;
+  declare course_id: number;
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      Module.belongsTo(models.Course, {
-        foreignKey: "course_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
+export type ModuleType = typeof Module;
 
-      Module.hasMany(models.Lesson, {
-        foreignKey: "module_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   Module.init(
     {
       id: {
@@ -57,13 +46,12 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "modules",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
       indexes: [{ fields: ["course_id"] }],
     }
   );
-
   return Module;
 };

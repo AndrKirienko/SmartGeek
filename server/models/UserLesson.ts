@@ -1,31 +1,20 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class UserLesson extends Model {
-    declare id: number;
-    declare lesson_id: number;
-    declare user_id: number;
-    declare status: "in_progress" | "completed";
-    declare completed_at: Date | null;
+export class UserLesson extends Model {
+  declare id: number;
+  declare lesson_id: number;
+  declare user_id: number;
+  declare status: "in_progress" | "completed";
+  declare completed_at: Date | null;
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      UserLesson.belongsTo(models.Lesson, {
-        foreignKey: "lesson_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
+export type UserLessonType = typeof UserLesson;
 
-      UserLesson.belongsTo(models.User, {
-        foreignKey: "user_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   UserLesson.init(
     {
       id: {
@@ -53,7 +42,7 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "user_lessons",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
@@ -65,6 +54,5 @@ export default (sequelize: Sequelize) => {
       ],
     }
   );
-
   return UserLesson;
 };

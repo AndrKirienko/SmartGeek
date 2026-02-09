@@ -1,30 +1,19 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class Message extends Model {
-    declare id: number;
-    declare message: string;
-    declare sender_user_id: number | null;
-    declare user_course_id: number | null;
+export class Message extends Model {
+  declare id: number;
+  declare message: string;
+  declare sender_user_id: number | null;
+  declare user_course_id: number | null;
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      Message.belongsTo(models.User, {
-        foreignKey: "sender_user_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
+export type MessageType = typeof Message;
 
-      Message.belongsTo(models.UserCourse, {
-        foreignKey: "user_course_id",
-        onDelete: "SET NULL",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
-
+export default ({ database }: ICradle) => {
   Message.init(
     {
       id: {
@@ -47,13 +36,12 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "messages",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
       indexes: [{ fields: ["sender_user_id"] }, { fields: ["user_course_id"] }],
     }
   );
-
   return Message;
 };

@@ -1,24 +1,19 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "sequelize";
+import { ICradle } from "@server/di/container";
 
-export default (sequelize: Sequelize) => {
-  class Resource extends Model {
-    declare id: number;
-    declare lesson_id: number;
-    declare link: string;
-    declare resource_type: "video" | "doc" | "text";
+export class Resource extends Model {
+  declare id: number;
+  declare lesson_id: number;
+  declare link: string;
+  declare resource_type: "video" | "doc" | "text";
 
-    declare created_at: Date;
-    declare updated_at: Date;
+  declare created_at: Date;
+  declare updated_at: Date;
+}
 
-    static associate(models: any) {
-      Resource.belongsTo(models.Lesson, {
-        foreignKey: "lesson_id",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
-      });
-    }
-  }
+export type ResourceType = typeof Resource;
 
+export default ({ database }: ICradle) => {
   Resource.init(
     {
       id: {
@@ -41,13 +36,12 @@ export default (sequelize: Sequelize) => {
     },
     {
       tableName: "resources",
-      sequelize,
+      sequelize: database.sequelize,
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
       indexes: [{ fields: ["lesson_id"] }],
     }
   );
-
   return Resource;
 };
