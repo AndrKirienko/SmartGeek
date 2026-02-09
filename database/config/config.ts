@@ -1,28 +1,43 @@
-import "dotenv/config";
+import merge from "lodash/merge";
 
-export class Config {
-  public get dbOptions() {
-    return {
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
-      host: process.env.DB_HOST,
-      port: Number(process.env.DB_PORT),
-      dialect: "mysql",
-      logging: process.env.NODE_ENV === "development" ? console.log : false,
-      migrationStorageTableName: "migrations",
-      dialectOptions:
-        process.env.NODE_ENV === "production"
-          ? {
-              ssl: {
-                rejectUnauthorized: true,
-              },
-            }
-          : {},
-    };
-  }
+if (typeof window !== "undefined") {
+  throw new Error("Do not import config from inside the client-side code!");
+}
 
-  public get isProduction() {
-    return process.env.NODE_ENV === "production";
+const isDev = process.env.NODE_ENV !== "production";
+
+const prodConfig = {
+  dev: isDev,
+  environment: process.env.NODE_ENV,
+  baseUrl: process.env.BASE_URL,
+  dbOptions: {
+    username: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    dialect: "mysql",
+    logging: isDev ? console.log : false,
+    migrationStorageTableName: "migrations",
+    dialectOptions: !isDev
+      ? {
+          ssl: { rejectUnauthorized: true },
+        }
+      : {},
+  },
+};
+
+let localConfig = {};
+
+if (isDev) {
+  try {
+    localConfig =
+      require("./config.local").default || require("./config.local");
+  } catch (ex) {
+    console.log("config.local.ts does not exist, using process.env only.");
   }
 }
+const config = merge({}, prodConfig, localConfig);
+
+export type AppConfigType = typeof prodConfig;
+export default config;
