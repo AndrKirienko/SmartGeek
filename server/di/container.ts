@@ -1,20 +1,30 @@
-import { createContainer, asClass, InjectionMode } from "awilix";
-import { Config } from "@database/config/config";
+import { createContainer, asClass, InjectionMode, asValue } from "awilix";
+import config, { AppConfigType } from "@database/config/config";
 import { Database } from "@server/db_connection";
-import { Models } from "@server/models/index";
-import { UserService } from "@services/user.service";
-import { UserController } from "@server/controllers/user.controller";
+import { models, setupAssociations, IModelContainer } from "@server/models";
+import { services, IServiceContainer } from "@services/index";
+import { controllers, IControllerContainer } from "@server/controllers";
 
-const container = createContainer({
+export interface ICradle
+  extends IModelContainer,
+    IServiceContainer,
+    IControllerContainer {
+  config: AppConfigType;
+  database: Database;
+}
+
+const container = createContainer<ICradle>({
   injectionMode: InjectionMode.PROXY,
 });
 
 container.register({
-  config: asClass(Config).singleton(),
+  config: asValue(config),
   database: asClass(Database).singleton(),
-  db: asClass(Models).singleton(),
-  userService: asClass(UserService).singleton(),
-  userController: asClass(UserController).singleton(),
+  ...models,
+  ...controllers,
+  ...services,
 });
+
+setupAssociations(container.cradle);
 
 export { container };
