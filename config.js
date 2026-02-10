@@ -1,8 +1,4 @@
-import merge from "lodash/merge";
-
-if (typeof window !== "undefined") {
-  throw new Error("Do not import config from inside the client-side code!");
-}
+const merge = require("lodash/merge");
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -31,13 +27,18 @@ let localConfig = {};
 
 if (isDev) {
   try {
-    localConfig =
-      require("./config.local").default || require("./config.local");
+    localConfig = require("./config.local.js");
   } catch (ex) {
-    console.log("config.local.ts does not exist, using process.env only.");
+    console.log("config.local.js does not exist, using process.env only.");
   }
 }
+
 const config = merge({}, prodConfig, localConfig);
 
-export type AppConfigType = typeof prodConfig;
-export default config;
+const xConfig = {
+  development: config.dbOptions,
+  test: config.dbOptions,
+  production: config.dbOptions,
+};
+
+module.exports = xConfig;
