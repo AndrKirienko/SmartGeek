@@ -68,7 +68,9 @@ export default function CoursePage({ course }: any) {
             </Link>
             <div className="space-y-4">
               <h2 className="text-3xl font-bold">Course: {course.title}</h2>
-              <p className="text-base text-white">{course.description}</p>
+              <p className="text-base text-white line-clamp-[11]">
+                {course.description}
+              </p>
 
               <div className="text-sm text-gray-300 space-y-1">
                 <div className="flex gap-2">
