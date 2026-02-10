@@ -10,8 +10,8 @@ module.exports = {
         cover_image varchar(255) DEFAULT NULL,
         lesson_order int NOT NULL,
         module_id int unsigned NOT NULL,
-        created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        created_at bigint NOT NULL,
+        updated_at bigint NOT NULL,
         PRIMARY KEY (id),
         KEY fk_lessons_module (module_id),
         CONSTRAINT fk_lessons_module FOREIGN KEY (module_id) REFERENCES modules (id) ON DELETE CASCADE ON UPDATE CASCADE

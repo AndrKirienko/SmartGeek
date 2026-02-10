@@ -2,15 +2,33 @@
 
 const { faker } = require("@faker-js/faker");
 
+function generateTimestamps() {
+  const now = Date.now();
+
+  // created_at: будь-яка випадкова дата, але не пізніше зараз
+  const createdAtMs = faker.number.int({
+    min: 0, // 1970-01-01
+    max: now,
+  });
+
+  // updated_at: між created_at і зараз
+  const updatedAtMs = faker.number.int({
+    min: createdAtMs,
+    max: now,
+  });
+
+  return {
+    created_at: Math.floor(createdAtMs / 1000),
+    updated_at: Math.floor(updatedAtMs / 1000),
+  };
+}
+
 module.exports = {
   async up(queryInterface) {
     const users = [];
 
-    const createdAtAdmin = faker.date.past({ years: 1 });
-    const updatedAtAdmin = faker.date.between({
-      from: createdAtAdmin,
-      to: new Date(),
-    });
+    // Admin
+    const adminTimestamps = generateTimestamps();
 
     users.push({
       email: "admin@smartgeek.dev",
@@ -19,16 +37,12 @@ module.exports = {
       last_name: "SmartGeek",
       avatar: faker.image.url(),
       role: "admin",
-      created_at: createdAtAdmin,
-      updated_at: updatedAtAdmin,
+      ...adminTimestamps,
     });
 
+    // Mentors
     for (let i = 0; i < 5; i++) {
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+      const timestamps = generateTimestamps();
 
       users.push({
         email: faker.internet.email(),
@@ -37,17 +51,13 @@ module.exports = {
         last_name: faker.person.lastName(),
         avatar: faker.image.url(),
         role: "mentor",
-        created_at: createdAt,
-        updated_at: updatedAt,
+        ...timestamps,
       });
     }
 
+    // Students
     for (let i = 0; i < 20; i++) {
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+      const timestamps = generateTimestamps();
 
       users.push({
         email: faker.internet.email(),
@@ -56,8 +66,7 @@ module.exports = {
         last_name: faker.person.lastName(),
         avatar: faker.image.url(),
         role: "student",
-        created_at: createdAt,
-        updated_at: updatedAt,
+        ...timestamps,
       });
     }
 

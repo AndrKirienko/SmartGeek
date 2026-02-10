@@ -8,8 +8,8 @@ module.exports = {
         lesson_id int unsigned NOT NULL,
         link varchar(500) NOT NULL,
         resource_type enum('video','doc','text') NOT NULL,
-        created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        created_at bigint NOT NULL,
+        updated_at bigint NOT NULL,
         PRIMARY KEY (id),
         KEY fk_resources_lesson (lesson_id),
         CONSTRAINT fk_resources_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE ON UPDATE CASCADE

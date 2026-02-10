@@ -11,8 +11,8 @@ module.exports = {
         last_name varchar(100) NOT NULL,
         avatar varchar(255) DEFAULT NULL,
         role enum('student','mentor','admin') NOT NULL,
-        created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        created_at bigint NOT NULL,
+        updated_at bigint NOT NULL,
         PRIMARY KEY (id),
         UNIQUE KEY email (email)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
