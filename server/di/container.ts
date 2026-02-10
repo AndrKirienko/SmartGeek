@@ -5,7 +5,7 @@ import { models, setupAssociations, IModelContainer } from "@server/models";
 import { services, IServiceContainer } from "@services/index";
 import { controllers, IControllerContainer } from "@server/controllers";
 
-export interface ICradle
+export interface IServerContainer
   extends IModelContainer,
     IServiceContainer,
     IControllerContainer {
@@ -13,7 +13,7 @@ export interface ICradle
   database: Database;
 }
 
-const container = createContainer<ICradle>({
+const container = createContainer<IServerContainer>({
   injectionMode: InjectionMode.PROXY,
 });
 

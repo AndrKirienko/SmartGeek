@@ -1,5 +1,5 @@
 import { Model, DataTypes } from "sequelize";
-import { ICradle } from "@server/di/container";
+import { IServerContainer } from "@server/di/container";
 
 export class Message extends Model {
   declare id: number;
@@ -13,7 +13,7 @@ export class Message extends Model {
 
 export type MessageType = typeof Message;
 
-export default ({ database }: ICradle) => {
+export default ({ database }: IServerContainer) => {
   Message.init(
     {
       id: {

@@ -1,9 +1,9 @@
-import type { ICradle } from "@server/di/container";
+import type { IServerContainer } from "@server/di/container";
 
 export default class BaseContext {
-  protected di: ICradle;
+  protected di: IServerContainer;
 
-  constructor(opts: ICradle) {
+  constructor(opts: IServerContainer) {
     this.di = opts;
   }
 }
