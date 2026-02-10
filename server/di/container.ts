@@ -1,5 +1,5 @@
 import { createContainer, asClass, InjectionMode, asValue } from "awilix";
-import config, { AppConfigType } from "@database/config/config";
+import config, { AppConfigType } from "@/config";
 import { Database } from "@server/db_connection";
 import { models, setupAssociations, IModelContainer } from "@server/models";
 import { services, IServiceContainer } from "@services/index";

@@ -15,6 +15,7 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
+      "@/*": ["*"],
       "@components/*": ["components/*"],
       "@database/*": ["database/*"],
       "@pages/*": ["pages/*"],
@@ -22,7 +23,7 @@
       "@server/*": ["server/*"],
       "@services/*": ["server/services/*"],
       "@styles/*": ["styles/*"],
-      "@utils/*": ["utils/*"],
+      "@utils/*": ["utils/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.mts", "**/*.ts", "**/*.tsx"],
