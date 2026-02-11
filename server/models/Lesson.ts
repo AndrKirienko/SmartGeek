@@ -9,8 +9,8 @@ export class Lesson extends Model {
   declare lesson_order: number;
   declare module_id: number;
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type LessonType = typeof Lesson;
@@ -43,13 +43,26 @@ export default ({ database }: IServerContainer) => {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: false,
       },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
     },
     {
       tableName: "lessons",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: Lesson) {
+          instance.updated_at = Date.now();
+        },
+      },
       indexes: [{ fields: ["module_id"] }],
     }
   );

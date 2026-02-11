@@ -6,8 +6,8 @@ export class Category extends Model {
   declare title: string;
   declare cover_image: string | null;
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type CategoryType = typeof Category;
@@ -29,13 +29,26 @@ export default ({ database }: IServerContainer) => {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
     },
     {
       tableName: "categories",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: Category) {
+          instance.updated_at = Date.now();
+        },
+      },
     }
   );
   return Category;

@@ -6,10 +6,10 @@ export class UserLesson extends Model {
   declare lesson_id: number;
   declare user_id: number;
   declare status: "in_progress" | "completed";
-  declare completed_at: Date | null;
+  declare completed_at: number | null;
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type UserLessonType = typeof UserLesson;
@@ -36,16 +36,29 @@ export default ({ database }: IServerContainer) => {
         defaultValue: "in_progress",
       },
       completed_at: {
-        type: DataTypes.DATE,
+        type: DataTypes.BIGINT,
         allowNull: true,
+      },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
       },
     },
     {
       tableName: "user_lessons",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: UserLesson) {
+          instance.updated_at = Date.now();
+        },
+      },
       indexes: [
         {
           unique: true,

@@ -11,8 +11,8 @@ export class Course extends Model {
   declare cover_image: string | null;
   declare status: "draft" | "published" | "closed";
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type CourseType = typeof Course;
@@ -55,13 +55,26 @@ export default ({ database }: IServerContainer) => {
         allowNull: false,
         defaultValue: "draft",
       },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
     },
     {
       tableName: "courses",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: Course) {
+          instance.updated_at = Date.now();
+        },
+      },
       indexes: [
         { unique: true, fields: ["title"] },
         { fields: ["creator_user_id"] },

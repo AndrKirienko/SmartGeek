@@ -6,11 +6,11 @@ export class UserCourse extends Model {
   declare course_id: number | null;
   declare student_user_id: number;
   declare status: "in_progress" | "completed";
-  declare started_at: Date | null;
-  declare last_entered: Date | null;
+  declare started_at: number | null;
+  declare last_entered: number | null;
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type UserCourseType = typeof UserCourse;
@@ -37,20 +37,33 @@ export default ({ database }: IServerContainer) => {
         defaultValue: "in_progress",
       },
       started_at: {
-        type: DataTypes.DATE,
+        type: DataTypes.BIGINT,
         allowNull: true,
       },
       last_entered: {
-        type: DataTypes.DATE,
+        type: DataTypes.BIGINT,
         allowNull: true,
+      },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
       },
     },
     {
       tableName: "user_courses",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: UserCourse) {
+          instance.updated_at = Date.now();
+        },
+      },
       indexes: [
         {
           unique: true,

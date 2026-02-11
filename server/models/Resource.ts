@@ -7,8 +7,8 @@ export class Resource extends Model {
   declare link: string;
   declare resource_type: "video" | "doc" | "text";
 
-  declare created_at: Date;
-  declare updated_at: Date;
+  declare created_at: number;
+  declare updated_at: number;
 }
 
 export type ResourceType = typeof Resource;
@@ -33,13 +33,26 @@ export default ({ database }: IServerContainer) => {
         type: DataTypes.ENUM("video", "doc", "text"),
         allowNull: false,
       },
+      created_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
+      updated_at: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+        defaultValue: () => Date.now(),
+      },
     },
     {
       tableName: "resources",
       sequelize: database.sequelize,
-      timestamps: true,
-      createdAt: "created_at",
-      updatedAt: "updated_at",
+      timestamps: false,
+      hooks: {
+        beforeUpdate(instance: Resource) {
+          instance.updated_at = Date.now();
+        },
+      },
       indexes: [{ fields: ["lesson_id"] }],
     }
   );
