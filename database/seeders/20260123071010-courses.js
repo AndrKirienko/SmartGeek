@@ -1,43 +1,50 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [users] = await queryInterface.sequelize.query(
-      `SELECT id FROM users WHERE role IN ('mentor','admin')`
+  async up(qi) {
+    const mentors = await qi.sequelize.query(
+      "SELECT id FROM users WHERE role = 'mentor'",
+      { type: qi.sequelize.QueryTypes.SELECT }
     );
 
-    const [categories] = await queryInterface.sequelize.query(
-      `SELECT id FROM categories`
-    );
+    const categories = await qi.sequelize.query("SELECT id FROM categories", {
+      type: qi.sequelize.QueryTypes.SELECT,
+    });
 
-    const courses = [];
+    const rows = [];
 
-    for (let i = 0; i < 10; i++) {
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+    for (let i = 0; i < 12; i++) {
+      const ts = unix2025();
+      const mentor = faker.helpers.arrayElement(mentors);
+      const category = faker.helpers.arrayElement(categories);
 
-      courses.push({
-        title: faker.lorem.words(3),
-        description: faker.lorem.paragraph(),
-        creator_user_id: faker.helpers.arrayElement(users).id,
-        owner_user_id: faker.helpers.arrayElement(users).id,
+      rows.push({
+        title: faker.company.catchPhrase() + " Course " + i,
+        description: faker.lorem.paragraphs(2),
+        creator_user_id: mentor.id,
+        owner_user_id: mentor.id,
         cover_image: faker.image.url(),
-        status: faker.helpers.arrayElement(["draft", "published", "closed"]),
-        category_id: faker.helpers.arrayElement(categories).id,
-        created_at: createdAt,
-        updated_at: updatedAt,
+        status: faker.helpers.arrayElement(["draft", "published"]),
+        category_id: category.id,
+        created_at: ts,
+        updated_at: ts,
       });
     }
 
-    await queryInterface.bulkInsert("courses", courses);
+    await qi.bulkInsert("courses", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("courses", null, {});
+  async down(qi) {
+    await qi.bulkDelete("courses", null, {});
   },
 };
+
+function unix2025() {
+  return faker.date
+    .between({
+      from: new Date("2025-01-01T00:00:00Z"),
+      to: new Date(),
+    })
+    .getTime();
+}

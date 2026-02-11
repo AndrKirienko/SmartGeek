@@ -1,43 +1,53 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [users] = await queryInterface.sequelize.query(
-      `SELECT id FROM users WHERE role = 'student'`
-    );
-    const [lessons] = await queryInterface.sequelize.query(
-      `SELECT id FROM lessons`
+  async up(qi) {
+    const users = await qi.sequelize.query(
+      "SELECT id FROM users WHERE role = 'student'",
+      { type: qi.sequelize.QueryTypes.SELECT }
     );
 
-    const records = [];
+    const lessons = await qi.sequelize.query("SELECT id FROM lessons", {
+      type: qi.sequelize.QueryTypes.SELECT,
+    });
+
+    const rows = [];
 
     for (const user of users) {
-      const lesson = faker.helpers.arrayElement(lessons);
+      const selectedLessons = faker.helpers.arrayElements(
+        lessons,
+        faker.number.int({ min: 10, max: 25 })
+      );
 
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+      for (const lesson of selectedLessons) {
+        const createdAt = unix2025();
+        const completed = faker.datatype.boolean();
 
-      records.push({
-        user_id: user.id,
-        lesson_id: lesson.id,
-        status: faker.helpers.arrayElement(["in_progress", "completed"]),
-        completed_at: faker.datatype.boolean()
-          ? faker.date.recent({ days: 10 })
-          : null,
-        created_at: createdAt,
-        updated_at: updatedAt,
-      });
+        rows.push({
+          lesson_id: lesson.id,
+          user_id: user.id,
+          status: completed ? "completed" : "in_progress",
+          created_at: createdAt,
+          updated_at: createdAt,
+          completed_at: completed ? faker.date.recent().getTime() : null,
+        });
+      }
     }
 
-    await queryInterface.bulkInsert("user_lessons", records);
+    await qi.bulkInsert("user_lessons", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("user_lessons", null, {});
+  async down(qi) {
+    await qi.bulkDelete("user_lessons", null, {});
   },
 };
+
+function unix2025() {
+  return faker.date
+    .between({
+      from: new Date("2025-01-01T00:00:00Z"),
+      to: new Date(),
+    })
+    .getTime();
+}

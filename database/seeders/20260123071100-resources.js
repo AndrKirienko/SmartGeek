@@ -1,35 +1,42 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [lessons] = await queryInterface.sequelize.query(
-      `SELECT id FROM lessons`
-    );
+  async up(qi) {
+    const lessons = await qi.sequelize.query("SELECT id FROM lessons", {
+      type: qi.sequelize.QueryTypes.SELECT,
+    });
 
-    const resources = [];
+    const rows = [];
 
     for (const lesson of lessons) {
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+      const count = faker.number.int({ min: 2, max: 4 });
 
-      resources.push({
-        lesson_id: lesson.id,
-        link: faker.internet.url(),
-        resource_type: faker.helpers.arrayElement(["video", "doc", "text"]),
-        created_at: createdAt,
-        updated_at: updatedAt,
-      });
+      for (let i = 0; i < count; i++) {
+        const ts = unix2025();
+        rows.push({
+          lesson_id: lesson.id,
+          link: faker.internet.url(),
+          resource_type: faker.helpers.arrayElement(["video", "doc", "text"]),
+          created_at: ts,
+          updated_at: ts,
+        });
+      }
     }
 
-    await queryInterface.bulkInsert("resources", resources);
+    await qi.bulkInsert("resources", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("resources", null, {});
+  async down(qi) {
+    await qi.bulkDelete("resources", null, {});
   },
 };
+
+function unix2025() {
+  return faker.date
+    .between({
+      from: new Date("2025-01-01T00:00:00Z"),
+      to: new Date(),
+    })
+    .getTime();
+}

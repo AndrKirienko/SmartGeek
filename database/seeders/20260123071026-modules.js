@@ -1,39 +1,44 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [courses] = await queryInterface.sequelize.query(
-      `SELECT id FROM courses`
-    );
+  async up(qi) {
+    const courses = await qi.sequelize.query("SELECT id FROM courses", {
+      type: qi.sequelize.QueryTypes.SELECT,
+    });
 
-    const modules = [];
+    const rows = [];
 
     for (const course of courses) {
-      for (let i = 1; i <= 3; i++) {
-        const createdAt = faker.date.past({ years: 1 });
-        const updatedAt = faker.date.between({
-          from: createdAt,
-          to: new Date(),
-        });
+      const count = faker.number.int({ min: 3, max: 6 });
 
-        modules.push({
-          title: `Module ${i}`,
+      for (let order = 1; order <= count; order++) {
+        const ts = unix2025();
+        rows.push({
+          title: faker.lorem.words(3),
           description: faker.lorem.paragraph(),
           course_id: course.id,
           cover_image: faker.image.url(),
-          module_order: i,
-          created_at: createdAt,
-          updated_at: updatedAt,
+          module_order: order,
+          created_at: ts,
+          updated_at: ts,
         });
       }
     }
 
-    await queryInterface.bulkInsert("modules", modules);
+    await qi.bulkInsert("modules", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("modules", null, {});
+  async down(qi) {
+    await qi.bulkDelete("modules", null, {});
   },
 };
+
+function unix2025() {
+  return faker.date
+    .between({
+      from: new Date("2025-01-01T00:00:00Z"),
+      to: new Date(),
+    })
+    .getTime();
+}

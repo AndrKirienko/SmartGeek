@@ -1,43 +1,53 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [students] = await queryInterface.sequelize.query(
-      `SELECT id FROM users WHERE role = 'student'`
+  async up(qi) {
+    const students = await qi.sequelize.query(
+      "SELECT id FROM users WHERE role = 'student'",
+      { type: qi.sequelize.QueryTypes.SELECT }
     );
 
-    const [courses] = await queryInterface.sequelize.query(
-      `SELECT id FROM courses`
-    );
+    const courses = await qi.sequelize.query("SELECT id FROM courses", {
+      type: qi.sequelize.QueryTypes.SELECT,
+    });
 
-    const records = [];
+    const rows = [];
 
     for (const student of students) {
-      const course = faker.helpers.arrayElement(courses);
+      const selectedCourses = faker.helpers.arrayElements(
+        courses,
+        faker.number.int({ min: 2, max: 5 })
+      );
 
-      const createdAt = faker.date.past({ years: 1 });
-      const updatedAt = faker.date.between({
-        from: createdAt,
-        to: new Date(),
-      });
+      for (const course of selectedCourses) {
+        const startedAt = unix2025();
 
-      records.push({
-        student_user_id: student.id,
-        course_id: course.id,
-        status: "in_progress",
-        started_at: faker.date.recent({ days: 30 }),
-        created_at: createdAt,
-        updated_at: updatedAt,
-        last_entered: faker.date.recent({ days: 5 }),
-      });
+        rows.push({
+          course_id: course.id,
+          student_user_id: student.id,
+          status: faker.helpers.arrayElement(["in_progress", "completed"]),
+          started_at: startedAt,
+          last_entered: faker.date.recent().getTime(),
+          created_at: startedAt,
+          updated_at: startedAt,
+        });
+      }
     }
 
-    await queryInterface.bulkInsert("user_courses", records);
+    await qi.bulkInsert("user_courses", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("user_courses", null, {});
+  async down(qi) {
+    await qi.bulkDelete("user_courses", null, {});
   },
 };
+
+function unix2025() {
+  return faker.date
+    .between({
+      from: new Date("2025-01-01T00:00:00Z"),
+      to: new Date(),
+    })
+    .getTime();
+}

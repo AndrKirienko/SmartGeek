@@ -1,42 +1,44 @@
 "use strict";
-
 const { faker } = require("@faker-js/faker");
 
 module.exports = {
-  async up(queryInterface) {
-    const [userCourses] = await queryInterface.sequelize.query(`
-      SELECT uc.id, uc.student_user_id, c.owner_user_id
-      FROM user_courses uc
-      JOIN courses c ON c.id = uc.course_id
-      JOIN users s ON s.id = uc.student_user_id AND s.role = 'student'
-      JOIN users o ON o.id = c.owner_user_id AND o.role = 'mentor'
+  async up(qi) {
+    const userCourses = await qi.sequelize.query(
+      "SELECT id, student_user_id FROM user_courses",
+      { type: qi.sequelize.QueryTypes.SELECT }
+    );
 
-    `);
+    const mentors = await qi.sequelize.query(
+      "SELECT id FROM users WHERE role = 'mentor'",
+      { type: qi.sequelize.QueryTypes.SELECT }
+    );
 
-    const messages = [];
+    const rows = [];
 
     for (const uc of userCourses) {
-      for (let i = 0; i < 5; i++) {
-        const createdAt = faker.date.past({ years: 1 });
-        const updatedAt = faker.date.between({
-          from: createdAt,
-          to: new Date(),
-        });
+      const count = faker.number.int({ min: 3, max: 6 });
 
-        messages.push({
+      for (let i = 0; i < count; i++) {
+        const sender = faker.datatype.boolean()
+          ? uc.student_user_id
+          : faker.helpers.arrayElement(mentors).id;
+
+        const ts = faker.date.recent({ days: 30 }).getTime();
+
+        rows.push({
           user_course_id: uc.id,
-          sender_user_id: i % 2 === 0 ? uc.student_user_id : uc.owner_user_id,
-          message: faker.lorem.sentence(),
-          created_at: createdAt,
-          updated_at: updatedAt,
+          sender_user_id: sender,
+          message: faker.lorem.sentences(2),
+          created_at: ts,
+          updated_at: ts,
         });
       }
     }
 
-    await queryInterface.bulkInsert("messages", messages);
+    await qi.bulkInsert("messages", rows);
   },
 
-  async down(queryInterface) {
-    await queryInterface.bulkDelete("messages", null, {});
+  async down(qi) {
+    await qi.bulkDelete("messages", null, {});
   },
 };
