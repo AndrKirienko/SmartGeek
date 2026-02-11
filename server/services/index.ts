@@ -22,14 +22,22 @@ export interface IServiceContainer {
   MessageService: MessageService;
 }
 
-export const services = {
-  UserService: asClass(UserService).singleton(),
-  CategoryService: asClass(CategoryService).singleton(),
-  CourseService: asClass(CourseService).singleton(),
-  ModuleService: asClass(ModuleService).singleton(),
-  LessonService: asClass(LessonService).singleton(),
-  ResourceService: asClass(ResourceService).singleton(),
-  UserCourseService: asClass(UserCourseService).singleton(),
-  UserLessonService: asClass(UserLessonService).singleton(),
-  MessageService: asClass(MessageService).singleton(),
+const rawServices = {
+  UserService,
+  CategoryService,
+  CourseService,
+  ModuleService,
+  LessonService,
+  ResourceService,
+  UserCourseService,
+  UserLessonService,
+  MessageService,
 };
+
+export const services = Object.entries(rawServices).reduce(
+  (acc, [name, service]) => {
+    acc[name as keyof IServiceContainer] = asClass(service as any).singleton();
+    return acc;
+  },
+  {} as any
+);
