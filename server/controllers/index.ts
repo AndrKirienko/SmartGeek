@@ -1,4 +1,5 @@
 import { asClass } from "awilix";
+
 import { UserController } from "@server/controllers/UserController";
 import { CategoryController } from "@server/controllers/CategoryController";
 import { CourseController } from "@server/controllers/CourseController";
@@ -21,14 +22,24 @@ export interface IControllerContainer {
   MessageController: MessageController;
 }
 
-export const controllers = {
-  UserController: asClass(UserController).singleton(),
-  CategoryController: asClass(CategoryController).singleton(),
-  CourseController: asClass(CourseController).singleton(),
-  ModuleController: asClass(ModuleController).singleton(),
-  LessonController: asClass(LessonController).singleton(),
-  ResourceController: asClass(ResourceController).singleton(),
-  UserCourseController: asClass(UserCourseController).singleton(),
-  UserLessonController: asClass(UserLessonController).singleton(),
-  MessageController: asClass(MessageController).singleton(),
+const rawControllers = {
+  UserController,
+  CategoryController,
+  CourseController,
+  ModuleController,
+  LessonController,
+  ResourceController,
+  UserCourseController,
+  UserLessonController,
+  MessageController,
 };
+
+export const controllers = Object.entries(rawControllers).reduce(
+  (acc, [name, controller]) => {
+    acc[name as keyof IControllerContainer] = asClass(
+      controller as any
+    ).singleton();
+    return acc;
+  },
+  {} as any
+);
