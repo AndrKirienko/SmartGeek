@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { IServerContainer } from "@server/di/container";
+import { IModelContainer } from "@server/models/index";
 
 export class Course extends Model {
   declare id: number;
@@ -13,6 +14,34 @@ export class Course extends Model {
 
   declare created_at: number;
   declare updated_at: number;
+  
+  static associate(di: IModelContainer) {
+    this.belongsTo(di.CategoryModel, {
+      foreignKey: "category_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.belongsTo(di.UserModel, {
+      foreignKey: "creator_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.belongsTo(di.UserModel, {
+      foreignKey: "owner_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.ModuleModel, {
+      foreignKey: "course_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.UserCourseModel, {
+      foreignKey: "course_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+  }
 }
 
 export type CourseType = typeof Course;

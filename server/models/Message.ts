@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { IServerContainer } from "@server/di/container";
+import { IModelContainer } from "@server/models/index";
 
 export class Message extends Model {
   declare id: number;
@@ -9,6 +10,19 @@ export class Message extends Model {
 
   declare created_at: number;
   declare updated_at: number;
+
+  static associate(di: IModelContainer) {
+    this.belongsTo(di.UserModel, {
+      foreignKey: "sender_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.belongsTo(di.UserCourseModel, {
+      foreignKey: "user_course_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+  }
 }
 
 export type MessageType = typeof Message;

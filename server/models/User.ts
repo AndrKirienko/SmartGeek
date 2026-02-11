@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { IServerContainer } from "@server/di/container";
+import { IModelContainer } from "@server/models/index";
 
 class User extends Model {
   declare id: number;
@@ -12,6 +13,35 @@ class User extends Model {
 
   declare created_at: number;
   declare updated_at: number;
+
+  static associate(di: IModelContainer) {
+    this.hasMany(di.CourseModel, {
+      foreignKey: "creator_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.CourseModel, {
+      foreignKey: "owner_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.UserCourseModel, {
+      foreignKey: "student_user_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.UserLessonModel, {
+      foreignKey: "user_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+
+    this.hasMany(di.MessageModel, {
+      foreignKey: "sender_user_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+  }
 }
 
 export type UserType = typeof User;

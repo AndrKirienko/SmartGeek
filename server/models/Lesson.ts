@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { IServerContainer } from "@server/di/container";
+import { IModelContainer } from "@server/models/index";
 
 export class Lesson extends Model {
   declare id: number;
@@ -11,6 +12,24 @@ export class Lesson extends Model {
 
   declare created_at: number;
   declare updated_at: number;
+
+  static associate(di: IModelContainer) {
+    this.belongsTo(di.ModuleModel, {
+      foreignKey: "module_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.ResourceModel, {
+      foreignKey: "lesson_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+    this.hasMany(di.UserLessonModel, {
+      foreignKey: "lesson_id",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
+    });
+  }
 }
 
 export type LessonType = typeof Lesson;

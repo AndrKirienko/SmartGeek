@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { IServerContainer } from "@server/di/container";
+import { IModelContainer } from "@server/models/index";
 
 export class Category extends Model {
   declare id: number;
@@ -8,6 +9,14 @@ export class Category extends Model {
 
   declare created_at: number;
   declare updated_at: number;
+
+  static associate(di: IModelContainer) {
+    this.hasMany(di.CourseModel, {
+      foreignKey: "category_id",
+      onDelete: "SET NULL",
+      onUpdate: "CASCADE",
+    });
+  }
 }
 
 export type CategoryType = typeof Category;
