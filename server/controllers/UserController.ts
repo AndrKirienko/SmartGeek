@@ -32,7 +32,7 @@ export class UserController extends BaseContext {
 
   public getMentorById(req: NextApiRequest, res: NextApiResponse): void {
     const { UserService } = this.di;
-    const { id } = req.body;
+    const { id } = req.query;
 
     const mentorId = Number(id);
     if (!mentorId) {
