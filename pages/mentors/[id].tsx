@@ -21,12 +21,15 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   }
 
   const { UserService } = container.cradle;
+  const mentor = await UserService.getMentorWithCourses(id);
 
-  return {
-    props: {
-      mentor: await UserService.getMentorWithCourses(id),
-    },
-  };
+  if (!mentor) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return { props: { mentor } };
 };
 
 export default function MentorPage({ mentor }: MentorPageProps) {

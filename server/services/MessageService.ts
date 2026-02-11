@@ -1,4 +1,3 @@
-import { serializeDates } from "@utils/serialize";
 import BaseContext from "@server/di/BaseContext";
 
 export class MessageService extends BaseContext {
@@ -6,8 +5,9 @@ export class MessageService extends BaseContext {
     super(opts);
   }
 
-  async getAll() {
-    const messages = await this.di.MessageModel.findAll({ raw: true });
-    return serializeDates(messages);
+  public getAll(): Promise<any> {
+    const { MessageModel } = this.di;
+    
+    return MessageModel.findAll({ raw: true });
   }
 }

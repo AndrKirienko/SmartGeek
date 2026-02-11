@@ -1,4 +1,3 @@
-import { serializeDates } from "@utils/serialize";
 import BaseContext from "@server/di/BaseContext";
 
 export class UserService extends BaseContext {
@@ -6,27 +5,31 @@ export class UserService extends BaseContext {
     super(opts);
   }
 
-  async getAllMentors() {
-    const users = await this.di.UserModel.findAll({
+  public getAllMentors(): Promise<any> {
+    const { UserModel } = this.di;
+
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
       },
       raw: true,
     });
-    return serializeDates(users);
   }
 
-  async getAll() {
-    const users = await this.di.UserModel.findAll({
+  public getAll(): Promise<any> {
+    const { UserModel } = this.di;
+
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       raw: true,
     });
-    return serializeDates(users);
   }
 
-  async getMentorWithCourses(id: number) {
-    const mentor = await this.di.UserModel.findOne({
+  public getMentorWithCourses(id: number): Promise<any> {
+    const { UserModel, CourseModel } = this.di;
+
+    return UserModel.findOne({
       where: {
         id,
         role: "mentor",
@@ -34,25 +37,18 @@ export class UserService extends BaseContext {
       attributes: ["id", "first_name", "last_name", "email", "avatar"],
       include: [
         {
-          model: this.di.CourseModel,
-
+          model: CourseModel,
           attributes: ["id", "title"],
-          // where: {
-          //   status: "published",
-          // },
           required: false,
         },
       ],
+    }).then((mentor: any) => {
+      if (!mentor) return null;
+      return mentor.toJSON();
     });
-
-    if (!mentor) {
-      throw new Error("Mentor not found");
-    }
-
-    return serializeDates(mentor);
   }
 
-  async createMentor({
+  public createMentor({
     first_name,
     last_name,
     email,
@@ -60,52 +56,61 @@ export class UserService extends BaseContext {
     first_name: string;
     last_name: string;
     email: string;
-  }) {
-    const user = await this.di.UserModel.create({
+  }): Promise<any> {
+    const { UserModel } = this.di;
+
+    return UserModel.create({
       first_name,
       last_name,
       email,
       role: "mentor",
       avatar: null,
       password: "temporary123",
+    }).then((user: any) => {
+      const { password, ...safeUser } = user.get({ plain: true });
+      return safeUser;
     });
-
-    const { password, ...safeUser } = user.get({ plain: true });
-
-    return serializeDates(safeUser);
   }
 
-  async deleteMentor(id: number) {
-    const deleted = await this.di.UserModel.destroy({
+  public deleteMentor(id: number): Promise<any> {
+    const { UserModel } = this.di;
+
+    return UserModel.destroy({
       where: {
         id,
         role: "mentor",
       },
+    }).then((deletedCount: number) => {
+      if (!deletedCount) {
+        return Promise.reject(new Error("Mentor not found"));
+      }
+      return { success: true };
     });
-
-    if (!deleted) {
-      throw new Error("Mentor not found");
-    }
-
-    return { success: true };
   }
 
-  async updateMentor(
+  public updateMentor(
     id: number,
     body: { first_name: string; last_name: string; email: string }
-  ) {
-    const mentor = await this.di.UserModel.findOne({
+  ): Promise<any> {
+    const { UserModel } = this.di;
+
+    return UserModel.findOne({
       where: { id, role: "mentor" },
-    });
-    if (!mentor) throw new Error("Mentor not found");
+    })
+      .then((mentor: any) => {
+        if (!mentor) {
+          return Promise.reject(new Error("Mentor not found"));
+        }
 
-    await mentor.update({
-      first_name: body.first_name,
-      last_name: body.last_name,
-      email: body.email,
-    });
-
-    const { password, ...safeMentor } = mentor.get({ plain: true });
-    return serializeDates(safeMentor);
+        return mentor.update({
+          first_name: body.first_name,
+          last_name: body.last_name,
+          email: body.email,
+        });
+      })
+      .then((updatedMentor: any) => {
+        const { password, ...safeMentor } = updatedMentor.get({ plain: true });
+        return safeMentor;
+      });
   }
 }

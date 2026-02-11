@@ -1,4 +1,3 @@
-import { serializeDates } from "@utils/serialize";
 import BaseContext from "@server/di/BaseContext";
 
 export class ResourceService extends BaseContext {
@@ -6,8 +5,9 @@ export class ResourceService extends BaseContext {
     super(opts);
   }
 
-  async getAll() {
-    const resources = await this.di.ResourceModel.findAll({ raw: true });
-    return serializeDates(resources);
+  public getAll(): Promise<any> {
+    const { ResourceModel } = this.di;
+    
+    return ResourceModel.findAll({ raw: true });
   }
 }

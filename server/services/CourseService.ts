@@ -1,4 +1,3 @@
-import { serializeDates } from "@utils/serialize";
 import BaseContext from "@server/di/BaseContext";
 import { Sequelize } from "sequelize";
 
@@ -7,23 +6,26 @@ export class CourseService extends BaseContext {
     super(opts);
   }
 
-  async getAll() {
-    const courses = await this.di.CourseModel.findAll({
+  public getAll(): Promise<any> {
+    const { CourseModel, CategoryModel, UserModel, ModuleModel, LessonModel } =
+      this.di;
+
+    return CourseModel.findAll({
       include: [
         {
-          model: this.di.CategoryModel,
+          model: CategoryModel,
           attributes: ["id", "title"],
         },
         {
-          model: this.di.UserModel,
+          model: UserModel,
           attributes: ["id", "first_name", "last_name", "avatar"],
         },
         {
-          model: this.di.ModuleModel,
+          model: ModuleModel,
           attributes: [],
           include: [
             {
-              model: this.di.LessonModel,
+              model: LessonModel,
               attributes: [],
             },
           ],
@@ -48,35 +50,35 @@ export class CourseService extends BaseContext {
       raw: true,
       nest: true,
     });
-
-    return serializeDates(courses);
   }
 
-  async getById(id: number) {
-    const course = await this.di.CourseModel.findByPk(id, {
+  public getById(id: number): Promise<any> {
+    const { CourseModel, CategoryModel, UserModel, ModuleModel, LessonModel } =
+      this.di;
+
+    return CourseModel.findByPk(id, {
       include: [
-        { model: this.di.CategoryModel },
+        { model: CategoryModel },
         {
-          model: this.di.UserModel,
+          model: UserModel,
           attributes: ["id", "first_name", "last_name", "avatar"],
         },
         {
-          model: this.di.ModuleModel,
+          model: ModuleModel,
           separate: true,
           order: [["module_order", "ASC"]],
           include: [
             {
-              model: this.di.LessonModel,
+              model: LessonModel,
               separate: true,
               order: [["lesson_order", "ASC"]],
             },
           ],
         },
       ],
+    }).then((data: any) => {
+      if (!data) return null;
+      return data.toJSON();
     });
-
-    if (!course) return null;
-
-    return serializeDates(course);
   }
 }
