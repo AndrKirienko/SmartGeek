@@ -6,12 +6,15 @@ export class CategoryController extends BaseContext {
     super(opts);
   }
 
-  getAll = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const data = await this.di.CategoryService.getAll();
-      res.status(200).json(data);
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
-  };
+  public getAll(req: NextApiRequest, res: NextApiResponse): void {
+    const { CategoryService } = this.di;
+    
+    CategoryService.getAll()
+      .then((data: any) => {
+        res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        res.status(500).json({ error: error.message });
+      });
+  }
 }

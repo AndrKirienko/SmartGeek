@@ -6,83 +6,102 @@ export class UserController extends BaseContext {
     super(opts);
   }
 
-  getAll = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const data = await this.di.UserService.getAll();
-      res.status(200).json(data);
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
-  };
+  public getAll(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
 
-  getMentors = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const data = await this.di.UserService.getAllMentors();
-      res.status(200).json(data);
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
-  };
+    UserService.getAll()
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
 
-  getMentorById = async (req: NextApiRequest, res: NextApiResponse) => {
-    const id = Number(req.query.id);
-    if (!id) {
+  public getMentors(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
+
+    UserService.getAllMentors()
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
+
+  public getMentorById(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
+    const { id } = req.body;
+
+    const mentorId = Number(id);
+    if (!mentorId) {
       return res.status(400).json({ error: "Invalid id" });
     }
+    UserService.getMentorWithCourses(mentorId)
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(404).json({ error: error.message });
+      });
+  }
 
-    try {
-      const mentor = await this.di.UserService.getMentorWithCourses(id);
-      res.status(200).json(mentor);
-    } catch (error: any) {
-      res.status(404).json({ error: error.message });
-    }
-  };
+  public createMentor(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
+    const { body } = req;
 
-  createMentor = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const newMentor = await this.di.UserService.createMentor(req.body);
-      return res.status(201).json(newMentor);
-    } catch (error: any) {
-      return res.status(400).json({ message: error.message });
-    }
-  };
+    UserService.createMentor(body)
+      .then((data: any) => {
+        return res.status(201).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(400).json({ error: error.message });
+      });
+  }
 
-  updateMentor = async (req: NextApiRequest, res: NextApiResponse) => {
-    const id = Number(req.query.id);
+  public updateMentor(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
+    const { id } = req.query;
+
+    const mentorId = Number(id);
     const { first_name, last_name, email } = req.body;
 
     if (!id || !first_name || !last_name || !email) {
       return res.status(400).json({ error: "Invalid data" });
     }
 
-    try {
-      const updatedMentor = await this.di.UserService.updateMentor(id, {
-        first_name,
-        last_name,
-        email,
+    UserService.updateMentor(mentorId, {
+      first_name,
+      last_name,
+      email,
+    })
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        res
+          .status(500)
+          .json({ error: error.message || "Failed to update mentor" });
       });
+  }
 
-      res.status(200).json(updatedMentor);
-    } catch (error: any) {
-      console.error(error);
-      res
-        .status(500)
-        .json({ error: error.message || "Failed to update mentor" });
-    }
-  };
+  public deleteMentor(req: NextApiRequest, res: NextApiResponse): void {
+    const { UserService } = this.di;
+    const { id } = req.query;
 
-  deleteMentor = async (req: NextApiRequest, res: NextApiResponse) => {
-    const id = Number(req.query.id);
+    const mentorId = Number(id);
 
-    if (!id) {
+    if (!mentorId) {
       return res.status(400).json({ error: "Invalid id" });
     }
 
-    try {
-      await this.di.UserService.deleteMentor(id);
-      return res.status(200).json({ success: true });
-    } catch (error: any) {
-      return res.status(500).json({ error: error.message });
-    }
-  };
+    UserService.deleteMentor(mentorId)
+      .then((data: any) => {
+        return res.status(200).json({ success: true });
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
 }

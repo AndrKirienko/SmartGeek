@@ -6,31 +6,38 @@ export class CourseController extends BaseContext {
     super(opts);
   }
 
-  getAll = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const courses = await this.di.CourseService.getAll();
-      res.status(200).json(courses);
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
+  public getAll(req: NextApiRequest, res: NextApiResponse): void {
+    const { CourseService } = this.di;
+
+    CourseService.getAll()
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
+
+  public getById(req: NextApiRequest, res: NextApiResponse): void {
+    const { CourseService } = this.di;
+    const { id } = req.query;
+
+    const courseId = Number(id);
+
+    if (!courseId || isNaN(courseId)) {
+      return res.status(404).json({ error: "Course not found" });
     }
-  };
 
-  getById = async (req: NextApiRequest, res: NextApiResponse) => {
-    const id = Number(req.query.id);
-    if (!id || isNaN(id)) {
-      return res.status(404).json({ message: "Course not found" });
-    }
+    CourseService.getById(courseId)
+      .then((data: any) => {
+        if (!data) {
+          return res.status(404).json({ error: "Course not found" });
+        }
 
-    try {
-      const course = await this.di.CourseService.getById(id);
-
-      if (!course) {
-        return res.status(404).json({ message: "Course not found" });
-      }
-
-      return res.status(200).json(course);
-    } catch (error: any) {
-      return res.status(500).json({ error: error.message });
-    }
-  };
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
 }

@@ -6,12 +6,15 @@ export class ModuleController extends BaseContext {
     super(opts);
   }
 
-  getAll = async (req: NextApiRequest, res: NextApiResponse) => {
-    try {
-      const courses = await this.di.ModuleService.getAll();
-      res.status(200).json(courses);
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
-  };
+  public getAll(req: NextApiRequest, res: NextApiResponse): void {
+    const { ModuleService } = this.di;
+
+    ModuleService.getAll()
+      .then((data: any) => {
+        return res.status(200).json(data);
+      })
+      .catch((error: any) => {
+        return res.status(500).json({ error: error.message });
+      });
+  }
 }
