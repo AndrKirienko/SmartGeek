@@ -80,7 +80,7 @@ export class UserService extends BaseContext {
     return safeUser;
   }
 
-  public async deleteMentor(id: number): Promise<any> {
+  public async delete(id: number): Promise<any> {
     const { UserModel } = this.di;
 
     const data = await UserModel.destroy({

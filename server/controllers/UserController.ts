@@ -73,7 +73,7 @@ export class UserController extends BaseContext {
       });
   }
 
-  public deleteMentor(req: NextApiRequest, res: NextApiResponse): void {
+  public delete(req: NextApiRequest, res: NextApiResponse): void {
     const { UserService } = this.di;
     const { id } = req.query;
 
@@ -83,7 +83,7 @@ export class UserController extends BaseContext {
       return res.status(400).json({ error: "Invalid id" });
     }
 
-    UserService.deleteMentor(mentorId)
+    UserService.delete(mentorId)
       .then((data: any) => {
         return res.status(200).json({ success: true });
       })

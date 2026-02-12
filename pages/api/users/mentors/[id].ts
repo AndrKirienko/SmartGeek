@@ -7,7 +7,7 @@ const { UserController } = container.cradle;
 
 router
   .get(UserController.getMentorById)
-  .delete(UserController.deleteMentor)
+  .delete(UserController.delete)
   .put(UserController.save);
 
 export default router.handler(routerOptions);
