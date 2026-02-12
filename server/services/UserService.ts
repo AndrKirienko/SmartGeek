@@ -48,28 +48,35 @@ export class UserService extends BaseContext {
     });
   }
 
-  public createMentor({
-    first_name,
-    last_name,
-    email,
-  }: {
-    first_name: string;
-    last_name: string;
-    email: string;
-  }): Promise<any> {
+  public async save(
+    id: number | null,
+    data: { first_name: string; last_name: string; email: string }
+  ): Promise<any> {
     const { UserModel } = this.di;
 
-    return UserModel.create({
-      first_name,
-      last_name,
-      email,
-      role: "mentor",
-      avatar: null,
-      password: "temporary123",
-    }).then((user: any) => {
-      const { password, ...safeUser } = user.get({ plain: true });
-      return safeUser;
-    });
+    let user;
+
+    if (id) {
+      user = await UserModel.findOne({ where: { id, role: "mentor" } });
+
+      if (!user) {
+        throw new Error("Mentor not found");
+      }
+
+      await user.update(data);
+    } else {
+      user = await UserModel.create({
+        ...data,
+        role: "mentor",
+        avatar: null,
+        password: "temporary123",
+      });
+    }
+
+    const plainUser = user.get({ plain: true });
+    const { password, ...safeUser } = plainUser;
+
+    return safeUser;
   }
 
   public deleteMentor(id: number): Promise<any> {
@@ -86,31 +93,5 @@ export class UserService extends BaseContext {
       }
       return { success: true };
     });
-  }
-
-  public updateMentor(
-    id: number,
-    body: { first_name: string; last_name: string; email: string }
-  ): Promise<any> {
-    const { UserModel } = this.di;
-
-    return UserModel.findOne({
-      where: { id, role: "mentor" },
-    })
-      .then((mentor: any) => {
-        if (!mentor) {
-          return Promise.reject(new Error("Mentor not found"));
-        }
-
-        return mentor.update({
-          first_name: body.first_name,
-          last_name: body.last_name,
-          email: body.email,
-        });
-      })
-      .then((updatedMentor: any) => {
-        const { password, ...safeMentor } = updatedMentor.get({ plain: true });
-        return safeMentor;
-      });
   }
 }

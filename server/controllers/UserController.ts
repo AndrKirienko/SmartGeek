@@ -47,42 +47,29 @@ export class UserController extends BaseContext {
       });
   }
 
-  public createMentor(req: NextApiRequest, res: NextApiResponse): void {
+  public save(req: NextApiRequest, res: NextApiResponse) {
     const { UserService } = this.di;
-    const { body } = req;
 
-    UserService.createMentor(body)
-      .then((data: any) => {
-        return res.status(201).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(400).json({ error: error.message });
-      });
-  }
+    const {
+      body,
+      query: { id },
+    } = req;
 
-  public updateMentor(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserService } = this.di;
-    const { id } = req.query;
-
-    const mentorId = Number(id);
-    const { first_name, last_name, email } = req.body;
-
-    if (!id || !first_name || !last_name || !email) {
+    if (!body.first_name || !body.last_name || !body.email) {
+      console.log("there");
       return res.status(400).json({ error: "Invalid data" });
     }
 
-    UserService.updateMentor(mentorId, {
-      first_name,
-      last_name,
-      email,
-    })
-      .then((data: any) => {
-        return res.status(200).json(data);
+    const mentorId = id ? Number(id) : null;
+
+    UserService.save(mentorId, body)
+      .then((data) => {
+        const status = mentorId ? 200 : 201;
+        return res.status(status).json(data);
       })
-      .catch((error: any) => {
-        res
-          .status(500)
-          .json({ error: error.message || "Failed to update mentor" });
+      .catch((error) => {
+        const statusCode = error.message.includes("not found") ? 404 : 400;
+        return res.status(statusCode).json({ error: error.message });
       });
   }
 

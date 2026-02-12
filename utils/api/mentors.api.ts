@@ -6,9 +6,7 @@ export const MentorsAPI = {
   },
 
   save(data: any) {
-    return data.id
-      ? xSave(`/api/users/mentors/${data.id}`, data)
-      : xSave("/api/users/mentors", data);
+    return xSave(`/api/users/mentors${data.id ? `/${data.id}` : ""}`, data);
   },
 
   delete(id: number) {
