@@ -5,9 +5,6 @@ const router = createDefaultRouter();
 
 const { UserController } = container.cradle;
 
-router
-  .get(UserController.getMentorById)
-  .delete(UserController.delete)
-  .put(UserController.save);
+router.get(UserController.getMentorById);
 
 export default router.handler(routerOptions);

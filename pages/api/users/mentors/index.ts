@@ -4,6 +4,6 @@ import { createDefaultRouter, routerOptions } from "@api/router";
 const router = createDefaultRouter();
 const { UserController } = container.cradle;
 
-router.get(UserController.getMentors).post(UserController.save);
+router.get(UserController.getMentors);
 
 export default router.handler(routerOptions);
