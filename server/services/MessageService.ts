@@ -5,9 +5,9 @@ export class MessageService extends BaseContext {
     super(opts);
   }
 
-  public getAll(): Promise<any> {
+  public async getAll(): Promise<any> {
     const { MessageModel } = this.di;
-    
-    return MessageModel.findAll({ raw: true });
+
+    return await MessageModel.findAll({ raw: true });
   }
 }

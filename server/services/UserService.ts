@@ -5,10 +5,10 @@ export class UserService extends BaseContext {
     super(opts);
   }
 
-  public getAllMentors(): Promise<any> {
+  public async getAllMentors(): Promise<any> {
     const { UserModel } = this.di;
 
-    return UserModel.findAll({
+    return await UserModel.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
@@ -17,19 +17,19 @@ export class UserService extends BaseContext {
     });
   }
 
-  public getAll(): Promise<any> {
+  public async getAll(): Promise<any> {
     const { UserModel } = this.di;
 
-    return UserModel.findAll({
+    return await UserModel.findAll({
       attributes: { exclude: ["password"] },
       raw: true,
     });
   }
 
-  public getMentorWithCourses(id: number): Promise<any> {
+  public async getMentorWithCourses(id: number): Promise<any> {
     const { UserModel, CourseModel } = this.di;
 
-    return UserModel.findOne({
+    const data = await UserModel.findOne({
       where: {
         id,
         role: "mentor",
@@ -42,10 +42,11 @@ export class UserService extends BaseContext {
           required: false,
         },
       ],
-    }).then((mentor: any) => {
-      if (!mentor) return null;
-      return mentor.toJSON();
     });
+
+    if (!data) return null;
+
+    return data.toJSON();
   }
 
   public async save(
@@ -79,19 +80,20 @@ export class UserService extends BaseContext {
     return safeUser;
   }
 
-  public deleteMentor(id: number): Promise<any> {
+  public async deleteMentor(id: number): Promise<any> {
     const { UserModel } = this.di;
 
-    return UserModel.destroy({
+    const data = await UserModel.destroy({
       where: {
         id,
         role: "mentor",
       },
-    }).then((deletedCount: number) => {
-      if (!deletedCount) {
-        return Promise.reject(new Error("Mentor not found"));
-      }
-      return { success: true };
     });
+
+    if (!data) {
+      throw new Error("Mentor not found");
+    }
+
+    return { success: true };
   }
 }

@@ -5,16 +5,16 @@ export class CategoryService extends BaseContext {
     super(opts);
   }
 
-  public getAll(): Promise<any> {
+  public async getAll(): Promise<any> {
     const { CategoryModel } = this.di;
 
-    return CategoryModel.findAll({ raw: true });
+    return await CategoryModel.findAll({ raw: true });
   }
 
-  public getActiveCategories(): Promise<any> {
+  public async getActiveCategories(): Promise<any> {
     const { CategoryModel, CourseModel } = this.di;
 
-    return CategoryModel.findAll({
+    return await CategoryModel.findAll({
       include: [
         {
           model: CourseModel,

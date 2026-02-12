@@ -5,9 +5,9 @@ export class ModuleService extends BaseContext {
     super(opts);
   }
 
-  public getAll(): Promise<any> {
+  public async getAll(): Promise<any> {
     const { ModuleModel } = this.di;
-    
-    return ModuleModel.findAll({ raw: true });
+
+    return await ModuleModel.findAll({ raw: true });
   }
 }

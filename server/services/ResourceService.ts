@@ -5,9 +5,9 @@ export class ResourceService extends BaseContext {
     super(opts);
   }
 
-  public getAll(): Promise<any> {
+  public async getAll(): Promise<any> {
     const { ResourceModel } = this.di;
-    
-    return ResourceModel.findAll({ raw: true });
+
+    return await ResourceModel.findAll({ raw: true });
   }
 }
