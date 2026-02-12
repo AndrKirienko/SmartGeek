@@ -32,7 +32,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
     if (error) {
       alert("Failed to refresh mentors");
     } else {
-      setMentors(data);
+      setMentors(data as any[]);
     }
 
     setLoading(false);
@@ -57,7 +57,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const { error } = await MentorsAPI.delete(id);
+    const { error } = await MentorsAPI.delete(Number(id));
 
     if (error) {
       console.error(error);

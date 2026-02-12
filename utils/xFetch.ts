@@ -45,7 +45,10 @@ export function xRead<T>(url: string) {
   });
 }
 
-export function xSave<TResponse, TBody>(url: string, body: TBody) {
+export function xSave<TResponse, TBody extends { id?: any }>(
+  url: string,
+  body: TBody
+) {
   return xFetch<TResponse, TBody>(url, {
     method: body.id ? "PUT" : "POST",
     body,

@@ -11,7 +11,8 @@ interface Course {
   Category: {
     title: string;
   };
-  mentor: {
+  User: {
+    id: number;
     first_name: string;
     last_name: string;
   };
