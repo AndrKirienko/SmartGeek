@@ -1,43 +1,24 @@
-import BaseContext from "@server/di/BaseContext";
-import { NextApiRequest, NextApiResponse } from "next";
+import BaseController from "@utils/BaseController";
+import { NextApiRequest } from "next";
 
-export class CourseController extends BaseContext {
+export class CourseController extends BaseController {
   constructor(opts: any) {
     super(opts);
   }
 
-  public getAll(req: NextApiRequest, res: NextApiResponse): void {
+  public getAll() {
     const { CourseService } = this.di;
 
-    CourseService.getAll()
-      .then((data: any) => {
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+    return CourseService.getAll();
   }
 
-  public getById(req: NextApiRequest, res: NextApiResponse): void {
+  public getById(req: NextApiRequest) {
     const { CourseService } = this.di;
-    const { id } = req.query;
+    
+    const id = Number(req.query.id);
 
-    const courseId = Number(id);
+    if (!id || isNaN(id)) throw new Error("Invalid ID");
 
-    if (!courseId || isNaN(courseId)) {
-      return res.status(404).json({ error: "Course not found" });
-    }
-
-    CourseService.getById(courseId)
-      .then((data: any) => {
-        if (!data) {
-          return res.status(404).json({ error: "Course not found" });
-        }
-
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+    return CourseService.getById(id);
   }
 }
