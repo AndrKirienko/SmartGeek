@@ -26,7 +26,7 @@ class User extends Model {
       onUpdate: "CASCADE",
     });
     this.hasMany(di.UserCourseModel, {
-      foreignKey: "student_user_id",
+      foreignKey: "user_id",
       onDelete: "CASCADE",
       onUpdate: "CASCADE",
     });

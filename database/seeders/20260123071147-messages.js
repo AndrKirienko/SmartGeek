@@ -4,7 +4,7 @@ const { faker } = require("@faker-js/faker");
 module.exports = {
   async up(qi) {
     const userCourses = await qi.sequelize.query(
-      "SELECT id, student_user_id FROM user_courses",
+      "SELECT id, user_id FROM user_courses",
       { type: qi.sequelize.QueryTypes.SELECT }
     );
 
@@ -20,7 +20,7 @@ module.exports = {
 
       for (let i = 0; i < count; i++) {
         const sender = faker.datatype.boolean()
-          ? uc.student_user_id
+          ? uc.user_id
           : faker.helpers.arrayElement(mentors).id;
 
         const ts = faker.date.recent({ days: 30 }).getTime();

@@ -5,7 +5,7 @@ import { IModelContainer } from "@server/models/index";
 export class UserCourse extends Model {
   declare id: number;
   declare course_id: number | null;
-  declare student_user_id: number;
+  declare user_id: number;
   declare status: "in_progress" | "completed";
   declare started_at: number | null;
   declare last_entered: number | null;
@@ -20,7 +20,7 @@ export class UserCourse extends Model {
       onUpdate: "CASCADE",
     });
     this.belongsTo(di.UserModel, {
-      foreignKey: "student_user_id",
+      foreignKey: "user_id",
       onDelete: "CASCADE",
       onUpdate: "CASCADE",
     });
@@ -46,7 +46,7 @@ export default ({ database }: IServerContainer) => {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: true,
       },
-      student_user_id: {
+      user_id: {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: false,
       },
@@ -86,7 +86,7 @@ export default ({ database }: IServerContainer) => {
       indexes: [
         {
           unique: true,
-          fields: ["course_id", "student_user_id"],
+          fields: ["course_id", "user_id"],
         },
       ],
     }
