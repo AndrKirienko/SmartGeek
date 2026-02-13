@@ -25,7 +25,7 @@ module.exports = {
 
         rows.push({
           course_id: course.id,
-          student_user_id: student.id,
+          user_id: student.id,
           status: faker.helpers.arrayElement(["in_progress", "completed"]),
           started_at: startedAt,
           last_entered: faker.date.recent().getTime(),

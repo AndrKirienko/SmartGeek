@@ -25,7 +25,7 @@ export default function UserCoursesPage({ userCourses }: any) {
         {userCourses.map((uc: any) => (
           <div key={uc.id} className="p-2 border rounded mb-2">
             <span>
-              {uc.id}. course_id: {uc.course_id} — student: {uc.student_user_id}{" "}
+              {uc.id}. course_id: {uc.course_id} — student: {uc.user_id}{" "}
               <span className="font-semibold">{uc.status}</span>
             </span>
             <p>{uc.started_at}</p>
