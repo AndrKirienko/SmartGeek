@@ -8,8 +8,9 @@ interface MentorPageProps {
     id: number;
     first_name: string;
     last_name: string;
+    email: string;
     avatar: string | null;
-    courses: { id: number; title: string }[];
+    Courses: { id: number; title: string }[];
   };
 }
 

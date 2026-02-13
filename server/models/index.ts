@@ -35,9 +35,10 @@ const rawModels = {
 };
 
 export const models = Object.entries(rawModels).reduce((acc, [name, model]) => {
-  acc[name as keyof IModelContainer] = asFunction(model).singleton();
+  const key = name as keyof IModelContainer;
+  acc[key] = asFunction(model as any).singleton() as any;
   return acc;
-}, {} as any);
+}, {} as IModelContainer);
 
 export const setupAssociations = (di: IModelContainer) => {
   Object.values(di).forEach((model: any) => {
