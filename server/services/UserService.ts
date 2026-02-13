@@ -5,10 +5,10 @@ export class UserService extends BaseContext {
     super(opts);
   }
 
-  public async getAllMentors(): Promise<any> {
+  public getAllMentors(): Promise<any> {
     const { UserModel } = this.di;
 
-    return await UserModel.findAll({
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
@@ -17,19 +17,19 @@ export class UserService extends BaseContext {
     });
   }
 
-  public async getAll(): Promise<any> {
+  public getAll(): Promise<any> {
     const { UserModel } = this.di;
 
-    return await UserModel.findAll({
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       raw: true,
     });
   }
 
-  public async getMentorWithCourses(id: number): Promise<any> {
+  public getMentorWithCourses(id: number): Promise<any> {
     const { UserModel, CourseModel } = this.di;
 
-    const data = await UserModel.findOne({
+    return UserModel.findOne({
       where: {
         id,
         role: "mentor",
@@ -43,10 +43,6 @@ export class UserService extends BaseContext {
         },
       ],
     });
-
-    if (!data) return null;
-
-    return data.toJSON();
   }
 
   public async save(

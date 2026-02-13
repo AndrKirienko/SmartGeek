@@ -20,7 +20,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
       return { notFound: true };
     }
 
-    return { props: { course } };
+    return { props: { course: course.toJSON() } };
   } catch (error) {
     console.error(error);
     return { notFound: true };

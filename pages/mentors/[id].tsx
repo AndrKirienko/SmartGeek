@@ -30,7 +30,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
     };
   }
 
-  return { props: { mentor } };
+  return { props: { mentor: mentor.toJSON() } };
 };
 
 export default function MentorPage({ mentor }: MentorPageProps) {
