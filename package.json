@@ -23,6 +23,7 @@
     "next-connect": "^1.0.0-next.4",
     "react": "latest",
     "react-dom": "latest",
+    "reflect-metadata": "^0.2.2",
     "sequelize": "^6.37.7",
     "sequelize-typescript": "^2.1.6"
   },
