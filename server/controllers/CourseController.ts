@@ -1,24 +1,20 @@
+import { GET } from "@/server/decorators";
 import BaseController from "@utils/BaseController";
-import { NextApiRequest } from "next";
 
 export class CourseController extends BaseController {
-  constructor(opts: any) {
-    super(opts);
-  }
-
+  @GET("/api/courses")
   public getAll() {
-    const { CourseService } = this.di;
-
-    return CourseService.getAll();
+    return this.di.CourseService.getAll();
   }
 
-  public getById(req: NextApiRequest) {
-    const { CourseService } = this.di;
-    
-    const id = Number(req.query.id);
+  @GET("/api/courses/:id")
+  public getById({ params }) {
+    const id = Number(params.id);
 
-    if (!id || isNaN(id)) throw new Error("Invalid ID");
+    if (!id || Number.isNaN(id)) {
+      throw new Error("Invalid ID");
+    }
 
-    return CourseService.getById(id);
+    return this.di.CourseService.getById(id);
   }
 }

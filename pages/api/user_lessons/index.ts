@@ -1,9 +1,6 @@
 import { container } from "@server/di/container";
-import { createDefaultRouter, routerOptions } from "@api/router";
 
-const router = createDefaultRouter();
-const { UserLessonController } = container.cradle;
+export default container
+  .resolve("UserLessonController")
+  .handler("/api/user_lessons");
 
-router.get(UserLessonController.getAll);
-
-export default router.handler(routerOptions);

@@ -1,13 +1,9 @@
+import { GET } from "@/server/decorators";
 import BaseController from "@utils/BaseController";
 
 export class UserCourseController extends BaseController {
-  constructor(opts: any) {
-    super(opts);
-  }
-
+  @GET("/api/user_courses")
   public getAll() {
-    const { UserCourseService } = this.di;
-    
-    return UserCourseService.getAll();
+    return this.di.UserCourseService.getAll();
   }
 }

@@ -2,26 +2,29 @@ import BaseContext from "@server/di/BaseContext";
 import { NextApiRequest, NextApiResponse } from "next";
 
 export default abstract class BaseController extends BaseContext {
-  constructor(opts: any) {
-    super(opts);
+  public handler(routeName: string) {
+    return async (req: NextApiRequest, res: NextApiResponse) => {
+      const metadata =
+        Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
+      const methodName = metadata[req.method as keyof typeof metadata]?.[0];
 
-    return new Proxy(this, {
-      get: (target, prop: string) => {
-        const original = Reflect.get(target, prop);
+      if (!methodName || typeof (this as any)[methodName] !== "function") {
+        return res.status(404).end();
+      }
 
-        if (typeof original !== "function" || prop === "constructor") {
-          return original;
-        }
-
-        return (req: NextApiRequest, res: NextApiResponse) =>
-          Promise.resolve(original.call(target, req, res))
-            .then((data) => res.status(200).json(data))
-            .catch((error: any) =>
-              res
-                .status(500)
-                .json({ error: error?.message ?? "Internal Server Error" })
-            );
-      },
-    });
+      return Promise.resolve(
+        (this as any)[methodName]({
+          body: req.body,
+          query: req.query,
+          params: req.query,
+        })
+      )
+        .then((data) => res.status(200).json(data))
+        .catch((error: any) =>
+          res
+            .status(500)
+            .json({ error: error?.message ?? "Internal Server Error" })
+        );
+    };
   }
 }
