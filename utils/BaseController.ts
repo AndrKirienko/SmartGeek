@@ -3,55 +3,51 @@ import {
   NextApiRequest,
   NextApiResponse,
   GetServerSidePropsContext,
-  GetServerSidePropsResult,
 } from "next";
 
 export default abstract class BaseController extends BaseContext {
+  private async resolveHandler(
+    routeName: string,
+    httpMethod: string,
+    payload: any
+  ) {
+    const metadata =
+      Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
+
+    const methodName = metadata[httpMethod]?.[0];
+
+    if (!methodName || typeof (this as any)[methodName] !== "function") {
+      return null;
+    }
+
+    return (this as any)[methodName](payload);
+  }
+
   public handler(routeName: string) {
     return async (req: NextApiRequest, res: NextApiResponse) => {
-      const metadata =
-        Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
-      const methodName = metadata[req.method as keyof typeof metadata]?.[0];
-
-      if (!methodName || typeof (this as any)[methodName] !== "function") {
-        return res.status(404).end();
-      }
-
-      return Promise.resolve(
-        (this as any)[methodName]({
+      try {
+        const result = await this.resolveHandler(routeName, req.method!, {
           body: req.body,
           query: req.query,
           params: req.query,
-        })
-      )
-        .then((data) => res.status(200).json(data))
-        .catch((error: any) =>
-          res
-            .status(500)
-            .json({ error: error?.message ?? "Internal Server Error" })
-        );
+        });
+
+        if (!result) {
+          return res.status(404).end();
+        }
+
+        return res.status(200).json(result);
+      } catch (error: any) {
+        return res
+          .status(500)
+          .json({ error: error?.message ?? "Internal Server Error" });
+      }
     };
   }
-
-  public SSRHandler<T = any>(
-    routeName: string
-  ): (
-    context: GetServerSidePropsContext
-  ) => Promise<GetServerSidePropsResult<{ data: T }>> {
-    return async ({ params = {} }) => {
-      const metadata =
-        Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
-
-      const methodName = metadata["GET"]?.[0];
-
-      if (!methodName || typeof (this as any)[methodName] !== "function") {
-        return { notFound: true };
-      }
-
+  public SSRHandler<T = any>(routeName: string) {
+    return async ({ params = {} }: GetServerSidePropsContext) => {
       try {
-        const result = await (this as any)[methodName]({
-          params,
-        });
+        const result = await this.resolveHandler(routeName, "GET", { params });
 
         if (!result) {
           return { notFound: true };
