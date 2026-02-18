@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.LessonController.SSRHandler("/lessons");
+  container.cradle.LessonController.SSRHandler();
 
 // export const getServerSideProps: GetServerSideProps = async () =>
 //   await container.cradle.LessonController.SSRHandler("/lessons")();

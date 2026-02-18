@@ -6,6 +6,32 @@ import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
+// async function fetchSSRProps(
+//   context: GetServerSidePropsContext,
+//   handlers: Record<string, ReturnType<BaseController["SSRHandler"]>>
+// ) {
+//   const entries = await Promise.all(
+//     Object.entries(handlers).map(async ([key, handler]) => {
+//       const res = await handler(context);
+//       if ("notFound" in res) return { key, notFound: true };
+//       return { key, data: res.props.data };
+//     })
+//   );
+
+//   const notFound = entries.find((e) => "notFound" in e);
+//   if (notFound) return { notFound: true };
+
+//   return {
+//     props: Object.fromEntries(entries.map((e) => [e.key, e.data])),
+//   };
+// }
+
+// export const getServerSideProps: GetServerSideProps = async (context) =>
+//   fetchSSRProps(context, {
+//     courses: container.cradle.CourseController.SSRHandler("/courses"),
+//     category: container.cradle.CategoryController.SSRHandler("/categories"),
+//   });
+
 function hasProps<T>(
   result: GetServerSidePropsResult<T>
 ): result is { props: T } {
@@ -13,10 +39,12 @@ function hasProps<T>(
 }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const [courseResult, categoryResult] = await Promise.all([
-    container.cradle.CourseController.SSRHandler("/courses")(context),
-    container.cradle.CategoryController.SSRHandler("/categories")(context),
-  ]);
+  const courseResult = await container.cradle.CourseController.SSRHandler()(
+    context
+  );
+  const categoryResult = await container.cradle.CategoryController.SSRHandler()(
+    context
+  );
 
   if (!hasProps(courseResult) || !hasProps(categoryResult)) {
     return { notFound: true };

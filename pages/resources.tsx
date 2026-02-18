@@ -3,7 +3,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.ResourceController.SSRHandler("/resources");
+  container.cradle.ResourceController.SSRHandler();
 
 function ResourceIcon({ type }: { type: "video" | "doc" | "text" }) {
   if (type === "video") return <span className="text-blue-500">🎬</span>;

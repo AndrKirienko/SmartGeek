@@ -8,13 +8,13 @@ export class UserController extends BaseController {
   }
 
   @GET("/api/users/mentors")
-  @GET("/users/mentors")
+  @GET("/mentors")
   public getMentors() {
     return this.di.UserService.getAllMentors();
   }
 
   @GET("/api/users/mentors/:id")
-  @GET("/users/mentors/:id")
+  @GET("/mentors/:id")
   public getMentorById({ params }) {
     const id = Number(params.id);
 
