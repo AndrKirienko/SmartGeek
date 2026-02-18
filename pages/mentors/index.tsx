@@ -5,16 +5,10 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { UserService } = container.cradle;
-  return {
-    props: {
-      users: await UserService.getAllMentors(),
-    },
-  };
-};
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.UserController.SSRHandler("/users/mentors");
 
-export default function MentorsPage({ users }: { users: any[] }) {
+export default function MentorsPage({ data: users }) {
   const [mentors, setMentors] = useState(users);
   const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);

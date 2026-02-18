@@ -3,6 +3,7 @@ import BaseController from "@utils/BaseController";
 
 export class MessageController extends BaseController {
   @GET("/api/messages")
+  @GET("/messages")
   public getAll() {
     return this.di.MessageService.getAll();
   }

@@ -76,6 +76,6 @@ export class CourseService extends BaseContext {
           ],
         },
       ],
-    });
+    }).then((data) => data?.get({ plain: true }));
   }
 }

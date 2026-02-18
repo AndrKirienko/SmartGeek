@@ -4,30 +4,10 @@ import Link from "next/link";
 import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
 
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-  const id = Number(params?.id);
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.CourseController.SSRHandler("/courses/:id");
 
-  if (!id || isNaN(id)) {
-    return { notFound: true };
-  }
-
-  const { CourseService } = container.cradle;
-
-  try {
-    const course = await CourseService.getById(id);
-
-    if (!course) {
-      return { notFound: true };
-    }
-
-    return { props: { course: course.toJSON() } };
-  } catch (error) {
-    console.error(error);
-    return { notFound: true };
-  }
-};
-
-export default function CoursePage({ course }: any) {
+export default function CoursePage({ data: course }: any) {
   return (
     <>
       <Meta title={`${course.title}`} description={`${course.description}`} />

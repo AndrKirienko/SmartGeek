@@ -1,15 +1,8 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { MessageService } = container.cradle;
-
-  return {
-    props: {
-      messages: await MessageService.getAll(),
-    },
-  };
-};
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.MessageController.SSRHandler("/messages");
 
 const formatDate = (dateString: string) => {
   return new Intl.DateTimeFormat("uk-UA", {
@@ -22,7 +15,7 @@ const formatDate = (dateString: string) => {
   }).format(new Date(dateString));
 };
 
-export default function MessagesPage({ messages }: any) {
+export default function MessagesPage({ data: messages }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Messages</h2>

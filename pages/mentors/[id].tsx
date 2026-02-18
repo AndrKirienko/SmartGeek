@@ -3,37 +3,15 @@ import Link from "next/link";
 import Meta from "@components/Meta";
 import { container } from "@server/di/container";
 
-interface MentorPageProps {
-  mentor: {
-    id: number;
-    first_name: string;
-    last_name: string;
-    email: string;
-    avatar: string | null;
-    Courses: { id: number; title: string }[];
-  };
-}
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.UserController.SSRHandler("/users/mentors/:id");
 
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-  const id = Number(params?.id);
+// export const getServerSideProps: GetServerSideProps = async ({ params }) => {
+//  await container.cradle.UserController.SSRHandler(
+//     "/users/mentors/:id"
+//   )({ params });
 
-  if (!id || isNaN(id)) {
-    return { notFound: true };
-  }
-
-  const { UserService } = container.cradle;
-  const mentor = await UserService.getMentorWithCourses(id);
-
-  if (!mentor) {
-    return {
-      notFound: true,
-    };
-  }
-
-  return { props: { mentor: mentor.toJSON() } };
-};
-
-export default function MentorPage({ mentor }: MentorPageProps) {
+export default function MentorPage({ data: mentor }: any) {
   return (
     <>
       <Meta

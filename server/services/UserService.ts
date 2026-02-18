@@ -42,7 +42,7 @@ export class UserService extends BaseContext {
           required: false,
         },
       ],
-    });
+    }).then((data) => data?.get({ plain: true }));
   }
 
   public async save(

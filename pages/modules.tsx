@@ -1,17 +1,10 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { ModuleService } = container.cradle;
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.ModuleController.SSRHandler("/modules");
 
-  return {
-    props: {
-      modules: await ModuleService.getAll(),
-    },
-  };
-};
-
-export default function ModulesPage({ modules }: any) {
+export default function ModulesPage({ data: modules }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Modules</h2>

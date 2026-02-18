@@ -1,17 +1,13 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { LessonService } = container.cradle;
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.LessonController.SSRHandler("/lessons");
+  
+// export const getServerSideProps: GetServerSideProps = async () =>
+//   await container.cradle.LessonController.SSRHandler("/lessons")();
 
-  return {
-    props: {
-      lessons: await LessonService.getAll(),
-    },
-  };
-};
-
-export default function LessonsPage({ lessons }: any) {
+export default function LessonsPage({ data: lessons }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Lessons</h2>

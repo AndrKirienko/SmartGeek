@@ -1,23 +1,42 @@
 import { useState, useMemo } from "react";
-import { GetServerSideProps } from "next";
+import { GetServerSideProps, GetServerSidePropsResult } from "next";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { CourseService, CategoryService } = container.cradle;
+function hasProps<T>(
+  result: GetServerSidePropsResult<T>
+): result is { props: T } {
+  return "props" in result;
+}
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const [courseResult, categoryResult] = await Promise.all([
+    container.cradle.CourseController.SSRHandler("/courses")(context),
+    container.cradle.CategoryController.SSRHandler("/categories")(context),
+  ]);
+
+  if (!hasProps(courseResult) || !hasProps(categoryResult)) {
+    return { notFound: true };
+  }
 
   return {
     props: {
-      courses: await CourseService.getAll(),
-      category: await CategoryService.getAll(),
+      courses: courseResult.props.data,
+      category: categoryResult.props.data,
     },
   };
 };
 
-export default function CoursesPage({ courses, category }: any) {
+export default function CoursesPage({
+  courses,
+  category,
+}: {
+  courses: any[];
+  category: any[];
+}) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   const [coursesState, setCoursesState] = useState(courses);
   const [loading, setLoading] = useState(false);
@@ -30,7 +49,7 @@ export default function CoursesPage({ courses, category }: any) {
     if (error) {
       alert("Failed to refresh courses");
     } else {
-      setCoursesState(data);
+      setCoursesState(data as any[]);
     }
 
     setLoading(false);

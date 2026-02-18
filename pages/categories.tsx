@@ -1,17 +1,10 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { CategoryService } = container.cradle;
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.CategoryController.SSRHandler("/categories");
 
-  return {
-    props: {
-      categories: await CategoryService.getAll(),
-    },
-  };
-};
-
-export default function CategoriesPage({ categories }: any) {
+export default function CategoriesPage({ data: categories }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Categories</h2>
