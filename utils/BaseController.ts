@@ -3,6 +3,7 @@ import {
   NextApiRequest,
   NextApiResponse,
   GetServerSidePropsContext,
+  GetServerSidePropsResult,
 } from "next";
 
 export default abstract class BaseController extends BaseContext {
@@ -23,10 +24,10 @@ export default abstract class BaseController extends BaseContext {
     return (this as any)[methodName](payload);
   }
 
-  public handler(routeName: string) {
+  public handler() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {
-        const result = await this.resolveHandler(routeName, req.method!, {
+        const result = await this.resolveHandler(req.url, req.method, {
           body: req.body,
           query: req.query,
           params: req.query,
@@ -44,10 +45,15 @@ export default abstract class BaseController extends BaseContext {
       }
     };
   }
-  public SSRHandler<T = any>(routeName: string) {
-    return async ({ params = {} }: GetServerSidePropsContext) => {
+
+  public SSRHandler<T = any>() {
+    return async (
+      context: GetServerSidePropsContext
+    ): Promise<GetServerSidePropsResult<{ data: T }>> => {
       try {
-        const result = await this.resolveHandler(routeName, "GET", { params });
+        const result = await this.resolveHandler(context.resolvedUrl, "GET", {
+          params: context.params ?? {},
+        });
 
         if (!result) {
           return { notFound: true };

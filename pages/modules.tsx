@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.ModuleController.SSRHandler("/modules");
+  container.cradle.ModuleController.SSRHandler();
 
 export default function ModulesPage({ data }: any) {
   return (

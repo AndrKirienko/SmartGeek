@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.MessageController.SSRHandler("/messages");
+  container.cradle.MessageController.SSRHandler();
 
 const formatDate = (dateString: string) => {
   return new Intl.DateTimeFormat("uk-UA", {

@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.UserCourseController.SSRHandler("/user_courses");
+  container.cradle.UserCourseController.SSRHandler();
 
 export default function UserCoursesPage({ data }: any) {
   return (
