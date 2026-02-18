@@ -4,7 +4,7 @@ import { container } from "@server/di/container";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.UserCourseController.SSRHandler("/user_courses");
 
-export default function UserCoursesPage({ data: userCourses }: any) {
+export default function UserCoursesPage({ data }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">User Courses</h2>
@@ -15,7 +15,7 @@ export default function UserCoursesPage({ data: userCourses }: any) {
         Go to Dashboard
       </a>
       <div className="mt-4">
-        {userCourses.map((uc: any) => (
+        {data.map((uc: any) => (
           <div key={uc.id} className="p-2 border rounded mb-2">
             <span>
               {uc.id}. course_id: {uc.course_id} — student: {uc.user_id}{" "}

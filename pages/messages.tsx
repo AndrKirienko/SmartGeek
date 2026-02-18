@@ -15,7 +15,7 @@ const formatDate = (dateString: string) => {
   }).format(new Date(dateString));
 };
 
-export default function MessagesPage({ data: messages }: any) {
+export default function MessagesPage({ data }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Messages</h2>
@@ -26,7 +26,7 @@ export default function MessagesPage({ data: messages }: any) {
         Go to Dashboard
       </a>
       <div className="mt-4">
-        {messages.map((m: any) => (
+        {data.map((m: any) => (
           <div
             key={m.id}
             className="p-2 border rounded mb-2 flex flex-col gap-2"

@@ -4,7 +4,7 @@ import { container } from "@server/di/container";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.CategoryController.SSRHandler("/categories");
 
-export default function CategoriesPage({ data: categories }: any) {
+export default function CategoriesPage({ data }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Categories</h2>
@@ -15,7 +15,7 @@ export default function CategoriesPage({ data: categories }: any) {
         Go to Dashboard
       </a>
       <div className="mt-4">
-        {categories.map((c: any) => (
+        {data.map((c: any) => (
           <div
             key={c.id}
             className="p-2 border rounded mb-2 flex items-center gap-2"

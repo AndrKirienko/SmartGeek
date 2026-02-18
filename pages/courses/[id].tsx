@@ -7,16 +7,16 @@ import Meta from "@components/Meta";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.CourseController.SSRHandler("/courses/:id");
 
-export default function CoursePage({ data: course }: any) {
+export default function CoursePage({ data }: any) {
   return (
     <>
-      <Meta title={`${course.title}`} description={`${course.description}`} />
+      <Meta title={`${data.title}`} description={`${data.description}`} />
 
       <div className="container space-y-10">
         <div className="relative h-[500] rounded-xl overflow-hidden ">
           <img
-            src={course.cover_image}
-            alt={course.title}
+            src={data.cover_image}
+            alt={data.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
 
@@ -47,26 +47,26 @@ export default function CoursePage({ data: course }: any) {
               Register for the course
             </Link>
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold">Course: {course.title}</h2>
+              <h2 className="text-3xl font-bold">Course: {data.title}</h2>
               <p className="text-base text-white line-clamp-[11]">
-                {course.description}
+                {data.description}
               </p>
 
               <div className="text-sm text-gray-300 space-y-1">
                 <div className="flex gap-2">
                   <span className="text-white">Category:</span>
-                  {course.Category.title}
+                  {data.Category.title}
                 </div>
 
                 <div className="flex gap-2">
                   <span className="text-white">Mentor:</span>
                   <Link
-                    href={`/mentors/${course.User.id}`}
-                    title={`View ${course.User.first_name} ${course.User.last_name}'s profile`}
+                    href={`/mentors/${data.User.id}`}
+                    title={`View ${data.User.first_name} ${data.User.last_name}'s profile`}
                     onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-1 font-black hover:underline"
                   >
-                    {course.User.first_name} {course.User.last_name}
+                    {data.User.first_name} {data.User.last_name}
                   </Link>
                 </div>
               </div>
@@ -75,7 +75,7 @@ export default function CoursePage({ data: course }: any) {
         </div>
 
         <div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white">
-          {course.Modules.map((module: any) => (
+          {data.Modules.map((module: any) => (
             <ModuleAccordion key={module.id} module={module} />
           ))}
         </div>

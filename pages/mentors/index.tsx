@@ -8,8 +8,8 @@ import { MentorsAPI } from "@utils/api/mentors.api";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.UserController.SSRHandler("/users/mentors");
 
-export default function MentorsPage({ data: users }) {
-  const [mentors, setMentors] = useState(users);
+export default function MentorsPage({ data }) {
+  const [mentors, setMentors] = useState(data);
   const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 

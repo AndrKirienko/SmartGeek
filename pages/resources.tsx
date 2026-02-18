@@ -11,7 +11,7 @@ function ResourceIcon({ type }: { type: "video" | "doc" | "text" }) {
   return <span className="text-yellow-500">📝</span>;
 }
 
-export default function ResourcesPage({ data: resources }: any) {
+export default function ResourcesPage({ data }: any) {
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
@@ -25,7 +25,7 @@ export default function ResourcesPage({ data: resources }: any) {
       </a>
 
       <div className="grid grid-cols-1 gap-4 mt-4">
-        {resources.map((r) => (
+        {data.map((r) => (
           <div key={r.id} className="border rounded p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
