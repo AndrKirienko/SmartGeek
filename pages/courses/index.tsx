@@ -1,73 +1,28 @@
 import { useState, useMemo } from "react";
-import { GetServerSideProps, GetServerSidePropsResult } from "next";
+import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
-// async function fetchSSRProps(
-//   context: GetServerSidePropsContext,
-//   handlers: Record<string, ReturnType<BaseController["SSRHandler"]>>
-// ) {
-//   const entries = await Promise.all(
-//     Object.entries(handlers).map(async ([key, handler]) => {
-//       const res = await handler(context);
-//       if ("notFound" in res) return { key, notFound: true };
-//       return { key, data: res.props.data };
-//     })
-//   );
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.CourseController.SSRHandler();
 
-//   const notFound = entries.find((e) => "notFound" in e);
-//   if (notFound) return { notFound: true };
-
-//   return {
-//     props: Object.fromEntries(entries.map((e) => [e.key, e.data])),
-//   };
-// }
-
-// export const getServerSideProps: GetServerSideProps = async (context) =>
-//   fetchSSRProps(context, {
-//     courses: container.cradle.CourseController.SSRHandler("/courses"),
-//     category: container.cradle.CategoryController.SSRHandler("/categories"),
-//   });
-
-function hasProps<T>(
-  result: GetServerSidePropsResult<T>
-): result is { props: T } {
-  return "props" in result;
-}
-
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  const courseResult = await container.cradle.CourseController.SSRHandler()(
-    context
-  );
-  // const categoryResult = await container.cradle.CategoryController.SSRHandler()(
-  //   context
-  // );
-
-  if (!hasProps(courseResult)) {
-    return { notFound: true };
-  }
-
-  return {
-    props: {
-      courses: courseResult.props.data,
-      // category: categoryResult.props.data,
-    },
-  };
-};
-
-export default function CoursesPage({
-  courses,
-  category,
-}: {
-  courses: any[];
-  category: any[];
-}) {
+export default function CoursesPage({ data: courses }) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   const [coursesState, setCoursesState] = useState(courses);
   const [loading, setLoading] = useState(false);
+
+  const categories = useMemo(() => {
+    const unique = new Map(
+      coursesState
+        .filter((c) => c.Category)
+        .map((c) => [c.Category.id, c.Category])
+    );
+
+    return [...unique.values()];
+  }, [coursesState]);
 
   async function refreshCourses() {
     setLoading(true);
@@ -126,8 +81,8 @@ export default function CoursesPage({
               />
             </div>
 
-            {category &&
-              category.map((cat: any) => (
+            {categories &&
+              categories.map((cat: any) => (
                 <div key={cat.id} onClick={() => toggleCategory(cat.id)}>
                   <CategoryCard
                     category={cat}
