@@ -1,14 +1,4 @@
-interface Category {
-  id: number;
-  title: string;
-  cover_image: string | null;
-}
-
-interface CategoryCardProps {
-  category: Category;
-  isActive?: boolean;
-}
-const CategoryCard = ({ category, isActive }: CategoryCardProps) => {
+const CategoryCard = ({ category, isActive }) => {
   const isAllCourses = category.id === 0;
 
   return (
