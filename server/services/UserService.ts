@@ -1,3 +1,4 @@
+import { ReasonPhrases, StatusCodes } from "http-status-codes";
 import BaseContext from "@server/di/BaseContext";
 import { ServiceException } from "@server/exceptions/ServiceException";
 
@@ -58,7 +59,10 @@ export class UserService extends BaseContext {
       user = await UserModel.findOne({ where: { id, role: "mentor" } });
 
       if (!user) {
-        throw new ServiceException("Mentor not found", 401, "MENTOR_NOT_FOUND");
+        throw new ServiceException(
+          ReasonPhrases.NOT_FOUND,
+          StatusCodes.NOT_FOUND
+        );
       }
 
       await user.update(data);
@@ -88,7 +92,10 @@ export class UserService extends BaseContext {
     });
 
     if (!data) {
-      throw new ServiceException("Mentor not found", 404, "MENTOR_NOT_FOUND");
+      throw new ServiceException(
+        ReasonPhrases.NOT_FOUND,
+        StatusCodes.NOT_FOUND
+      );
     }
 
     return { success: true };

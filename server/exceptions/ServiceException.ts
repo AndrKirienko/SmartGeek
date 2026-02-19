@@ -1,12 +1,8 @@
-import { AppException } from "./AppException";
+import { StatusCodes } from "http-status-codes";
+import { AppException } from "@server/exceptions/AppException";
 
 export class ServiceException extends AppException {
-  constructor(
-    message: string,
-    statusCode = 400,
-    code = "SERVICE_ERROR",
-    details?: unknown
-  ) {
-    super(message, statusCode, code, details);
+  constructor(message: string, statusCode = StatusCodes.BAD_REQUEST) {
+    super(message, statusCode);
   }
 }

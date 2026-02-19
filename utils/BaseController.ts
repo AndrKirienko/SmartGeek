@@ -1,3 +1,4 @@
+import { StatusCodes } from "http-status-codes";
 import BaseContext from "@server/di/BaseContext";
 import {
   NextApiRequest,
@@ -49,10 +50,10 @@ export default abstract class BaseController extends BaseContext {
         });
 
         if (!result) {
-          return res.status(404).end();
+          return res.status(StatusCodes.NOT_FOUND).end();
         }
 
-        return res.status(200).json(result);
+        return res.status(StatusCodes.OK).json(result);
         // return res.status(200).json({ data: result, message: '', code: '' });
       } catch (error: any) {
         return res.status(error.statusCode).json({ error });
