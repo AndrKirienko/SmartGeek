@@ -5,23 +5,53 @@ import {
   GetServerSidePropsContext,
   GetServerSidePropsResult,
 } from "next";
+import { match, MatchFunction } from "path-to-regexp";
+import { ROUTES_KEY, RouteMetadata } from "@server/decorators";
+
+type CompiledRoute = {
+  method: string;
+  matcher: MatchFunction<object>;
+  handlerName: string;
+};
 
 export default abstract class BaseController extends BaseContext {
-  private async resolveHandler(
-    routeName: string,
-    httpMethod: string,
-    payload: any
-  ) {
-    const metadata =
-      Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
+  private compiledRoutes: CompiledRoute[] | null = null;
 
-    const methodName = metadata[httpMethod]?.[0];
+  private compileRoutes() {
+    if (this.compiledRoutes) return this.compiledRoutes;
 
-    if (!methodName || typeof (this as any)[methodName] !== "function") {
-      return null;
+    const prototype = this.constructor.prototype;
+
+    const routes: RouteMetadata[] =
+      Reflect.getMetadata(ROUTES_KEY, prototype) || [];
+
+    this.compiledRoutes = routes.map((route) => ({
+      method: route.method,
+      matcher: match(route.path, { decode: decodeURIComponent }),
+      handlerName: route.handlerName,
+    }));
+
+    return this.compiledRoutes;
+  }
+
+  private async resolveHandler(url: string, httpMethod: string, payload: any) {
+    const cleanUrl = url.split("?")[0];
+
+    const routes = this.compileRoutes();
+
+    for (const route of routes) {
+      if (route.method !== httpMethod) continue;
+
+      const result = route.matcher(cleanUrl);
+
+      if (!result) continue;
+
+      payload.params = result.params;
+
+      return (this as any)[route.handlerName](payload);
     }
 
-    return (this as any)[methodName](payload);
+    return null;
   }
 
   public handler() {
@@ -30,7 +60,7 @@ export default abstract class BaseController extends BaseContext {
         const result = await this.resolveHandler(req.url, req.method, {
           body: req.body,
           query: req.query,
-          params: req.query,
+          params: {},
         });
 
         if (!result) {
@@ -51,9 +81,13 @@ export default abstract class BaseController extends BaseContext {
       context: GetServerSidePropsContext
     ): Promise<GetServerSidePropsResult<{ data: T }>> => {
       try {
-        const result = await this.resolveHandler(context.resolvedUrl, "GET", {
-          params: context.params ?? {},
-        });
+        const result = await this.resolveHandler(
+          context.resolvedUrl,
+          context.req.method,
+          {
+            params: context.params ?? {},
+          }
+        );
 
         if (!result) {
           return { notFound: true };
