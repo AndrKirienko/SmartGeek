@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FAQSection from "@components/FAQSection";
 
 export default function Home() {
   return (
@@ -137,6 +138,7 @@ export default function Home() {
           Join Now
         </a>
       </section>
+      <FAQSection />
     </div>
   );
 }
