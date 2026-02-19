@@ -1,5 +1,6 @@
 import { GET, POST, PUT, DELETE } from "@server/decorators";
 import BaseController from "@utils/BaseController";
+import { ControllerException } from "../exceptions/ControllerException";
 
 export class UserController extends BaseController {
   @GET("/api/users")
@@ -19,7 +20,7 @@ export class UserController extends BaseController {
     const id = Number(params.id);
 
     if (!id || Number.isNaN(id)) {
-      throw new Error("Invalid ID");
+      throw new ControllerException("Invalid mentor ID", 400, "INVALID_ID");
     }
 
     return this.di.UserService.getMentorWithCourses(id);
@@ -31,7 +32,7 @@ export class UserController extends BaseController {
     const id = params?.id ? Number(params.id) : null;
 
     if (!body.first_name || !body.last_name || !body.email) {
-      throw new Error("Invalid data");
+      throw new ControllerException("Invalid data", 400, "INVALID_DATA");
     }
 
     return this.di.UserService.save(id, body);
@@ -42,7 +43,7 @@ export class UserController extends BaseController {
     const id = Number(params.id);
 
     if (!id || Number.isNaN(id)) {
-      throw new Error("Invalid ID");
+      throw new ControllerException("Invalid data", 400, "INVALID_ID");
     }
 
     return this.di.UserService.delete(id);

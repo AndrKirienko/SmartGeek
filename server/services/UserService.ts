@@ -1,4 +1,5 @@
 import BaseContext from "@server/di/BaseContext";
+import { ServiceException } from "@server/exceptions/ServiceException";
 
 export class UserService extends BaseContext {
   constructor(opts: any) {
@@ -56,8 +57,8 @@ export class UserService extends BaseContext {
     if (id) {
       user = await UserModel.findOne({ where: { id, role: "mentor" } });
 
-      if (!user) {
-        throw new Error("Mentor not found");
+      if (user) {
+        throw new ServiceException("Mentor not found", 401, "MENTOR_NOT_FOUND");
       }
 
       await user.update(data);
@@ -87,7 +88,7 @@ export class UserService extends BaseContext {
     });
 
     if (!data) {
-      throw new Error("Mentor not found");
+      throw new ServiceException("Mentor not found", 404, "MENTOR_NOT_FOUND");
     }
 
     return { success: true };
