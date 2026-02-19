@@ -14,8 +14,8 @@ export class UserController extends BaseController {
     return this.di.UserService.getAllMentors();
   }
 
-  @GET("/api/users/mentors/:id")
-  @GET("/mentors/:id")
+  @GET("/api/users/mentors/[id]")
+  @GET("/mentors/[id]")
   public getMentorById({ params }) {
     const id = Number(params.id);
 
@@ -27,7 +27,7 @@ export class UserController extends BaseController {
   }
 
   @POST("/api/users")
-  @PUT("/api/users/:id")
+  @PUT("/api/users/[id]")
   public save({ params, body }) {
     const id = params?.id ? Number(params.id) : null;
 
@@ -38,12 +38,12 @@ export class UserController extends BaseController {
     return this.di.UserService.save(id, body);
   }
 
-  @DELETE("/api/users/:id")
+  @DELETE("/api/users/[id]")
   public delete({ params }) {
     const id = Number(params.id);
 
     if (!id || Number.isNaN(id)) {
-      throw new ControllerException("Invalid data", 400, "INVALID_ID");
+      throw new ControllerException("Invalid data", 400);
     }
 
     return this.di.UserService.delete(id);

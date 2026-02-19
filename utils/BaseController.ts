@@ -5,62 +5,47 @@ import {
   GetServerSidePropsContext,
   GetServerSidePropsResult,
 } from "next";
-import { match, MatchFunction } from "path-to-regexp";
-import { ROUTES_KEY, RouteMetadata } from "@server/decorators";
-
-type CompiledRoute = {
-  method: string;
-  matcher: MatchFunction<object>;
-  handlerName: string;
-};
 
 export default abstract class BaseController extends BaseContext {
-  private compiledRoutes: CompiledRoute[] | null = null;
+  private getInvokeOutput(req: any): string | null {
+    const symbol = Object.getOwnPropertySymbols(req).find(
+      (s) => s.toString() === "Symbol(NextInternalRequestMeta)"
+    );
 
-  private compileRoutes() {
-    if (this.compiledRoutes) return this.compiledRoutes;
-
-    const prototype = this.constructor.prototype;
-
-    const routes: RouteMetadata[] =
-      Reflect.getMetadata(ROUTES_KEY, prototype) || [];
-
-    this.compiledRoutes = routes.map((route) => ({
-      method: route.method,
-      matcher: match(route.path, { decode: decodeURIComponent }),
-      handlerName: route.handlerName,
-    }));
-
-    return this.compiledRoutes;
+    return symbol ? req[symbol]?.invokeOutput ?? null : null;
   }
 
-  private async resolveHandler(url: string, httpMethod: string, payload: any) {
-    const cleanUrl = url.split("?")[0];
+  private async execute(req: any, httpMethod: string, payload: any) {
+    const routeName = this.getInvokeOutput(req);
 
-    const routes = this.compileRoutes();
+    if (!routeName) return null;
 
-    for (const route of routes) {
-      if (route.method !== httpMethod) continue;
+    return this.resolveHandler(routeName, httpMethod, payload);
+  }
 
-      const result = route.matcher(cleanUrl);
+  private async resolveHandler(
+    routeName: string,
+    httpMethod: string,
+    payload: any
+  ) {
+    const metadata =
+      Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
 
-      if (!result) continue;
+    const methodName = metadata[httpMethod]?.[0];
 
-      payload.params = result.params;
-
-      return (this as any)[route.handlerName](payload);
+    if (!methodName || typeof (this as any)[methodName] !== "function") {
+      return null;
     }
 
-    return null;
+    return (this as any)[methodName](payload);
   }
 
   public handler() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {
-        const result = await this.resolveHandler(req.url, req.method, {
+        const result = await this.execute(req, req.method!, {
           body: req.body,
-          query: req.query,
-          params: {},
+          params: req.query,
         });
 
         if (!result) {
@@ -68,6 +53,7 @@ export default abstract class BaseController extends BaseContext {
         }
 
         return res.status(200).json(result);
+        // return res.status(200).json({ data: result, message: '', code: '' });
       } catch (error: any) {
         return res.status(error.statusCode).json({ error });
       }
@@ -79,13 +65,9 @@ export default abstract class BaseController extends BaseContext {
       context: GetServerSidePropsContext
     ): Promise<GetServerSidePropsResult<{ data: T }>> => {
       try {
-        const result = await this.resolveHandler(
-          context.resolvedUrl,
-          context.req.method,
-          {
-            params: context.params ?? {},
-          }
-        );
+        const result = await this.execute(context.req, context.req.method!, {
+          params: context.params ?? {},
+        });
 
         if (!result) {
           return { notFound: true };

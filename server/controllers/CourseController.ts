@@ -9,8 +9,8 @@ export class CourseController extends BaseController {
     return this.di.CourseService.getAll();
   }
 
-  @GET("/api/courses/:id")
-  @GET("/courses/:id")
+  @GET("/api/courses/[id]")
+  @GET("/courses/[id]")
   public getById({ params }) {
     const id = Number(params.id);
 

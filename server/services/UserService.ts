@@ -57,7 +57,7 @@ export class UserService extends BaseContext {
     if (id) {
       user = await UserModel.findOne({ where: { id, role: "mentor" } });
 
-      if (user) {
+      if (!user) {
         throw new ServiceException("Mentor not found", 401, "MENTOR_NOT_FOUND");
       }
 
