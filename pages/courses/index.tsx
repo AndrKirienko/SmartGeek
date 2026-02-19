@@ -42,18 +42,18 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const courseResult = await container.cradle.CourseController.SSRHandler()(
     context
   );
-  const categoryResult = await container.cradle.CategoryController.SSRHandler()(
-    context
-  );
+  // const categoryResult = await container.cradle.CategoryController.SSRHandler()(
+  //   context
+  // );
 
-  if (!hasProps(courseResult) || !hasProps(categoryResult)) {
+  if (!hasProps(courseResult)) {
     return { notFound: true };
   }
 
   return {
     props: {
       courses: courseResult.props.data,
-      category: categoryResult.props.data,
+      // category: categoryResult.props.data,
     },
   };
 };
