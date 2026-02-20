@@ -1,42 +1,26 @@
 import { StatusCodes } from "http-status-codes";
-import BaseContext from "@server/di/BaseContext";
 import {
   NextApiRequest,
   NextApiResponse,
   GetServerSidePropsContext,
   GetServerSidePropsResult,
 } from "next";
+import BaseContext from "@server/di/BaseContext";
 
 export default abstract class BaseController extends BaseContext {
-  private getInvokeOutput(req: any): string | null {
+  private async handleRouteRequest(req: any, httpMethod: string, payload: any) {
     const symbol = Object.getOwnPropertySymbols(req).find(
       (s) => s.toString() === "Symbol(NextInternalRequestMeta)"
     );
 
-    return symbol ? req[symbol]?.invokeOutput ?? null : null;
-  }
+    const routeName = symbol ? req[symbol]?.invokeOutput ?? null : null;
 
-  private async execute(req: any, httpMethod: string, payload: any) {
-    const routeName = this.getInvokeOutput(req);
-
-    if (!routeName) return null;
-
-    return this.resolveHandler(routeName, httpMethod, payload);
-  }
-
-  private async resolveHandler(
-    routeName: string,
-    httpMethod: string,
-    payload: any
-  ) {
     const metadata =
       Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
-
     const methodName = metadata[httpMethod]?.[0];
 
-    if (!methodName || typeof (this as any)[methodName] !== "function") {
+    if (!methodName || typeof (this as any)[methodName] !== "function")
       return null;
-    }
 
     return (this as any)[methodName](payload);
   }
@@ -44,7 +28,7 @@ export default abstract class BaseController extends BaseContext {
   public handler() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {
-        const result = await this.execute(req, req.method!, {
+        const result = await this.handleRouteRequest(req, req.method!, {
           body: req.body,
           params: req.query,
         });
@@ -71,9 +55,13 @@ export default abstract class BaseController extends BaseContext {
       GetServerSidePropsResult<{ data: T; message: string; code: string }>
     > => {
       try {
-        const result = await this.execute(context.req, context.req.method!, {
-          params: context.params ?? {},
-        });
+        const result = await this.handleRouteRequest(
+          context.req,
+          context.req.method!,
+          {
+            params: context.params ?? {},
+          }
+        );
 
         if (!result) {
           return { notFound: true };
