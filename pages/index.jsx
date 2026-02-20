@@ -4,7 +4,7 @@ import FAQSection from "@components/FAQSection";
 export default function Home() {
   return (
     <div>
-      <section className="container">
+      <section className="container py-10">
         <h1 className="text-3xl font-bold">
           Learn. Practice. Grow with SmartGeek.
         </h1>
@@ -20,7 +20,7 @@ export default function Home() {
           Browse Courses
         </Link>
       </section>
-      <section className="mt-10 bg-white border-indigo-100 border-t py-12">
+      <section className="bg-white border-indigo-100 border-t py-12">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-10">
             Why Choose SmartGeek?

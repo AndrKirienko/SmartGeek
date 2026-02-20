@@ -84,7 +84,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
         description="Meet the experts at SmartGeek. Get personalized guidance and professional insights from our experienced mentors."
       />
 
-      <div className="container">
+      <div className="container py-10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold text-2xl">Our Mentors</h2>
           <button

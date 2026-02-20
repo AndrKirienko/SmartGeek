@@ -54,7 +54,7 @@ export default function CoursesPage({ courses, category }: any) {
   return (
     <>
       <Meta title="Courses" description="..." />
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 py-10">
         <div className="flex justify-between">
           <h1 className="text-3xl font-bold">Courses</h1>
           <button

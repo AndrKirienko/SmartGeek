@@ -32,7 +32,7 @@ export default function CoursePage({ course }: any) {
     <>
       <Meta title={`${course.title}`} description={`${course.description}`} />
 
-      <div className="container space-y-10">
+      <div className="container space-y-10 py-10">
         <div className="relative h-[500] rounded-xl overflow-hidden ">
           <img
             src={course.cover_image}
