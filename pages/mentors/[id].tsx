@@ -6,11 +6,6 @@ import { container } from "@server/di/container";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.UserController.SSRHandler();
 
-// export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-//  await container.cradle.UserController.SSRHandler(
-//     "/users/mentors/:id"
-//   )({ params });
-
 export default function MentorPage({ data }: any) {
   return (
     <>

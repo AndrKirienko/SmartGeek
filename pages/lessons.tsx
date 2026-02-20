@@ -4,9 +4,6 @@ import { container } from "@server/di/container";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.LessonController.SSRHandler();
 
-// export const getServerSideProps: GetServerSideProps = async () =>
-//   await container.cradle.LessonController.SSRHandler("/lessons")();
-
 export default function LessonsPage({ data }: any) {
   return (
     <div className="p-4">
