@@ -1,21 +1,6 @@
 import Link from "next/link";
 
-interface User {
-  id: number | string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  role: string;
-  avatar: string;
-}
-
-interface UserCardProps {
-  user: User;
-  onDelete?: (id: number | string) => void;
-  onEdit?: (user: User) => void;
-}
-
-const UserCard = ({ user, onDelete, onEdit }: UserCardProps) => {
+export default function UserCard({ user, onDelete, onEdit }) {
   return (
     <div className="w-full h-[450px]">
       <div className="relative w-full h-full rounded-xl overflow-hidden shadow-sm">
@@ -72,6 +57,4 @@ const UserCard = ({ user, onDelete, onEdit }: UserCardProps) => {
       </div>
     </div>
   );
-};
-
-export default UserCard;
+}

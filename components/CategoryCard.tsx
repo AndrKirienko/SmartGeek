@@ -1,4 +1,4 @@
-const CategoryCard = ({ category, isActive }) => {
+export default function CategoryCard({ category, isActive }) {
   const isAllCourses = category.id === 0;
 
   return (
@@ -58,6 +58,4 @@ const CategoryCard = ({ category, isActive }) => {
       </div>
     </div>
   );
-};
-
-export default CategoryCard;
+}
