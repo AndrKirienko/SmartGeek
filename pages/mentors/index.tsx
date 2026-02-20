@@ -21,14 +21,8 @@ export default function MentorsPage({ data }) {
 
   async function refreshMentors() {
     setLoading(true);
-    const { data, error } = await MentorsAPI.readAll();
-
-    if (error) {
-      alert("Failed to refresh mentors");
-    } else {
-      setMentors(data as any[]);
-    }
-
+    const { data } = await MentorsAPI.readAll();
+    setMentors(data as any[]);
     setLoading(false);
   }
 

@@ -53,8 +53,11 @@ export default abstract class BaseController extends BaseContext {
           return res.status(StatusCodes.NOT_FOUND).end();
         }
 
-        return res.status(StatusCodes.OK).json(result);
-        // return res.status(200).json({ data: result, message: '', code: '' });
+        return res.status(StatusCodes.OK).json({
+          data: result,
+          message: "",
+          code: "success",
+        });
       } catch (error: any) {
         return res.status(error.statusCode).json({ error });
       }
@@ -64,7 +67,9 @@ export default abstract class BaseController extends BaseContext {
   public SSRHandler<T = any>() {
     return async (
       context: GetServerSidePropsContext
-    ): Promise<GetServerSidePropsResult<{ data: T }>> => {
+    ): Promise<
+      GetServerSidePropsResult<{ data: T; message: string; code: string }>
+    > => {
       try {
         const result = await this.execute(context.req, context.req.method!, {
           params: context.params ?? {},
@@ -76,7 +81,9 @@ export default abstract class BaseController extends BaseContext {
 
         return {
           props: {
-            data: result as T,
+            data: result,
+            message: "",
+            code: "success",
           },
         };
       } catch (error) {
