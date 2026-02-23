@@ -1,3 +1,3 @@
 import { container } from "@server/di/container";
 
-export default container.resolve("MessageController").handler();
+export default container.resolve("MessageController").API();

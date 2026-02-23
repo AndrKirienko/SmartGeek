@@ -4,7 +4,7 @@ import Meta from "@components/Meta";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.UserController.SSRHandler();
+  container.cradle.UserController.SSR();
 
 export default function MentorPage({ data }: any) {
   return (

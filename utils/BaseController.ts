@@ -35,7 +35,7 @@ export default abstract class BaseController extends BaseContext {
     return (this as any)[methodName](payload);
   }
 
-  public handler() {
+  public API() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {
         const result = await this.handleRouteRequest(req, req.method!, {
@@ -54,7 +54,7 @@ export default abstract class BaseController extends BaseContext {
     };
   }
 
-  public SSRHandler<T = any>() {
+  public SSR<T = any>() {
     return async (
       context: GetServerSidePropsContext
     ): Promise<GetServerSidePropsResult<ApiResponse<T>>> => {

@@ -5,7 +5,7 @@ import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.CourseController.SSRHandler();
+  container.cradle.CourseController.SSR();
 
 export default function CoursePage({ data }: any) {
   return (

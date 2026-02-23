@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.CategoryController.SSRHandler();
+  container.cradle.CategoryController.SSR();
 
 export default function CategoriesPage({ data }: any) {
   return (

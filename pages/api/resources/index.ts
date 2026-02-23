@@ -1,3 +1,3 @@
 import { container } from "@server/di/container";
 
-export default container.resolve("ResourceController").handler();
+export default container.resolve("ResourceController").API();
