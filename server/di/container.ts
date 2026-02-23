@@ -1,9 +1,16 @@
-import { createContainer, asClass, InjectionMode, asValue } from "awilix";
+import {
+  createContainer,
+  asClass,
+  InjectionMode,
+  asValue,
+  asFunction,
+} from "awilix";
 import config from "@/config";
 import { Database } from "@server/db_connection";
 import { models, setupAssociations, IModelContainer } from "@server/models";
 import { services, IServiceContainer } from "@services/index";
 import { controllers, IControllerContainer } from "@server/controllers";
+import { composeServerSideProps } from "@server/di/composeServerSideProps";
 
 export interface IServerContainer
   extends IModelContainer,
@@ -11,6 +18,7 @@ export interface IServerContainer
     IControllerContainer {
   config;
   database: Database;
+  composeServerSideProps;
 }
 
 const container = createContainer<IServerContainer>({
@@ -23,6 +31,7 @@ container.register({
   ...models,
   ...controllers,
   ...services,
+  composeServerSideProps: asFunction(() => composeServerSideProps).singleton(),
 });
 
 setupAssociations(container.cradle);

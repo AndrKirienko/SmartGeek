@@ -5,18 +5,32 @@ import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.CourseController.SSR();
+  container.cradle.composeServerSideProps([
+    "CourseController",
+    "UserController",
+    "ModuleController",
+  ]);
 
-export default function CoursePage({ data }: any) {
+export default function CoursePage({
+  CourseController: course,
+  UserController: users,
+  ModuleController: modules,
+}: any) {
+  console.log("CourseController", course);
+  console.log("UserController", users);
+  console.log("ModuleController", modules);
   return (
     <>
-      <Meta title={`${data.title}`} description={`${data.description}`} />
+      <Meta
+        title={`${course.data.title}`}
+        description={`${course.data.description}`}
+      />
 
       <div className="container space-y-10">
         <div className="relative h-[500] rounded-xl overflow-hidden ">
           <img
-            src={data.cover_image}
-            alt={data.title}
+            src={course.data.cover_image}
+            alt={course.data.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
 
@@ -47,26 +61,28 @@ export default function CoursePage({ data }: any) {
               Register for the course
             </Link>
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold">Course: {data.title}</h2>
+              <h2 className="text-3xl font-bold">
+                Course: {course.data.title}
+              </h2>
               <p className="text-base text-white line-clamp-[11]">
-                {data.description}
+                {course.data.description}
               </p>
 
               <div className="text-sm text-gray-300 space-y-1">
                 <div className="flex gap-2">
                   <span className="text-white">Category:</span>
-                  {data.Category.title}
+                  {course.data.Category.title}
                 </div>
 
                 <div className="flex gap-2">
                   <span className="text-white">Mentor:</span>
                   <Link
-                    href={`/mentors/${data.User.id}`}
-                    title={`View ${data.User.first_name} ${data.User.last_name}'s profile`}
+                    href={`/mentors/${course.data.User.id}`}
+                    title={`View ${course.data.User.first_name} ${course.data.User.last_name}'s profile`}
                     onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-1 font-black hover:underline"
                   >
-                    {data.User.first_name} {data.User.last_name}
+                    {course.data.User.first_name} {course.data.User.last_name}
                   </Link>
                 </div>
               </div>
@@ -75,7 +91,7 @@ export default function CoursePage({ data }: any) {
         </div>
 
         <div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white">
-          {data.Modules.map((module: any) => (
+          {course.data.Modules.map((module: any) => (
             <ModuleAccordion key={module.id} module={module} />
           ))}
         </div>

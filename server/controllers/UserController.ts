@@ -5,6 +5,7 @@ import { ControllerException } from "../exceptions/ControllerException";
 
 export class UserController extends BaseController {
   @GET("/api/users")
+  @GET("/courses/[id]")
   public getAll() {
     return this.di.UserService.getAll();
   }
