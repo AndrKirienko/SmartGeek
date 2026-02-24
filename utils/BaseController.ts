@@ -19,13 +19,13 @@ export default abstract class BaseController extends BaseContext {
   protected responseFormatting<T>(data: T): ApiResponse<T> {
     return { data, message: "", code: "success" };
   }
-  
+
   private async executeMiddlewares(
     middlewares: Middleware[],
     req: any,
     res: any
   ): Promise<void> {
-    const composed = middlewares.reduceRight<() => Promise<void>>(
+    const pipeline = middlewares.reduceRight<() => Promise<void>>(
       (next, middleware): (() => Promise<void>) => {
         return async () => {
           await middleware(req, res, next);
@@ -38,7 +38,7 @@ export default abstract class BaseController extends BaseContext {
     //     m2(req,res, () =>
     //         m3(req,res, () => {})))
 
-    await composed();
+    await pipeline();
   }
 
   private async handleRouteRequest(
