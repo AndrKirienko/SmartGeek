@@ -3,11 +3,9 @@ import { GET, POST, PUT, DELETE } from "@server/decorators";
 import BaseController from "@utils/BaseController";
 import { ControllerException } from "../exceptions/ControllerException";
 import { USE } from "@server/decorators/use";
+import { auth } from "@server/middlewares/auth";
 
-@USE(async (_req, _res, next) => {
-  console.log("UserController class log");
-  return next();
-})
+@USE(auth)
 export class UserController extends BaseController {
   @GET("/api/users")
   @GET("/courses/[id]")
