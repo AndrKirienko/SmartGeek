@@ -20,8 +20,8 @@ export function composeServerSideProps(
         if ("props" in result) {
           props[name] = result.props;
         }
-      } catch (err) {
-        console.error(`SSR failed for ${name}:`, err);
+      } catch (error) {
+        console.error(`SSR failed for ${name}:`, error);
       }
     }
 
