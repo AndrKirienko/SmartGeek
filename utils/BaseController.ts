@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import { StatusCodes } from "http-status-codes";
 import {
   NextApiRequest,
@@ -6,6 +7,7 @@ import {
   GetServerSidePropsResult,
 } from "next";
 import BaseContext from "@server/di/BaseContext";
+import { Middleware } from "@server/decorators/use";
 
 interface ApiResponse<T> {
   data: T;
@@ -17,28 +19,67 @@ export default abstract class BaseController extends BaseContext {
   protected responseFormatting<T>(data: T): ApiResponse<T> {
     return { data, message: "", code: "success" };
   }
+  
+  private async executeMiddlewares(
+    middlewares: Middleware[],
+    req: any,
+    res: any
+  ): Promise<void> {
+    const composed = middlewares.reduceRight<() => Promise<void>>(
+      (next, middleware): (() => Promise<void>) => {
+        return async () => {
+          await middleware(req, res, next);
+        };
+      },
+      async () => {}
+    );
 
-  private async handleRouteRequest(req: any, httpMethod: string, payload: any) {
+    // () => m1(req,res, () =>
+    //     m2(req,res, () =>
+    //         m3(req,res, () => {})))
+
+    await composed();
+  }
+
+  private async handleRouteRequest(
+    req: any,
+    res: any,
+    httpMethod: string,
+    payload: any
+  ) {
     const symbol = Object.getOwnPropertySymbols(req).find(
       (s) => s.toString() === "Symbol(NextInternalRequestMeta)"
     );
 
     const routeName = symbol ? req[symbol]?.invokeOutput ?? null : null;
 
-    const metadata =
-      Reflect.getMetadata(routeName, Object.getPrototypeOf(this)) || {};
+    const prototype = Object.getPrototypeOf(this);
+
+    const metadata = Reflect.getMetadata(routeName, prototype) || {};
     const methodName = metadata[httpMethod]?.[0];
 
     if (!methodName || typeof (this as any)[methodName] !== "function")
       return null;
 
-    return (this as any)[methodName](payload);
+    const classMiddlewares: Middleware[] =
+      Reflect.getMetadata("middlewares", prototype, "__class__") ?? [];
+
+    const methodMiddlewares: Middleware[] =
+      Reflect.getMetadata("middlewares", prototype, methodName) ?? [];
+
+    const allMiddlewares = [...classMiddlewares, ...methodMiddlewares];
+
+    if (allMiddlewares.length) {
+      await this.executeMiddlewares(allMiddlewares, req, res);
+    }
+
+    return await (this as any)[methodName](payload);
   }
 
   public API() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {
-        const result = await this.handleRouteRequest(req, req.method!, {
+        const result = await this.handleRouteRequest(req, res, req.method!, {
           body: req.body,
           params: req.query,
         });
@@ -61,6 +102,7 @@ export default abstract class BaseController extends BaseContext {
       try {
         const result = await this.handleRouteRequest(
           context.req,
+          context.res,
           context.req.method!,
           {
             params: context.params ?? {},
