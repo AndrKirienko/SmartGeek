@@ -9,7 +9,6 @@ export type Middleware = (
 export const USE = (middleware: Middleware) => {
   return (target: any, propertyKey?: string) => {
     const prototype = propertyKey ? target : target.prototype;
-
     const key = propertyKey ?? "__class__";
 
     const existing: Middleware[] =
