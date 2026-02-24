@@ -131,12 +131,12 @@ export default function Home() {
 
       <section className="bg-indigo-600 text-white p-12 text-center">
         <h2 className="text-3xl font-bold">Ready to start learning?</h2>
-        <a
-          href="/signup"
+        <Link
+          href="/sign-up"
           className="mt-6 inline-block bg-white text-indigo-600 px-6 py-3 rounded-lg hover:bg-gray-100 transition"
         >
           Join Now
-        </a>
+        </Link>
       </section>
       <FAQSection />
     </div>
