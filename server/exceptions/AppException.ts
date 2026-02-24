@@ -16,5 +16,11 @@ export class AppException extends Error {
 
     Object.setPrototypeOf(this, new.target.prototype);
     Error.captureStackTrace(this);
+
+    console.error(`[${this.constructor.name}]`, {
+      message: this.message,
+      statusCode: this.statusCode,
+      code: this.code,
+    });
   }
 }
