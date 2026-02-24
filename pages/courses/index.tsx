@@ -56,7 +56,7 @@ export default function CoursesPage({ courses, category }: any) {
       <Meta title="Courses" description="..." />
       <div className="container mx-auto px-4 py-10">
         <div className="flex justify-between">
-          <h1 className="text-3xl font-bold">Courses</h1>
+          <h2 className="text-3xl font-bold">Courses</h2>
           <button
             onClick={refreshCourses}
             disabled={loading}
@@ -67,9 +67,9 @@ export default function CoursesPage({ courses, category }: any) {
         </div>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold text-gray-900 mt-10 mb-6">
+          <p className="text-xl font-bold text-gray-900 mt-10 mb-6">
             Popular Categories
-          </h2>
+          </p>
 
           <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
             <div onClick={resetFilters}>

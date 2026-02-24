@@ -86,7 +86,7 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
       <div className="container py-10">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-2xl">Our Mentors</h2>
+          <h2 className="font-bold text-3xl">Our Mentors</h2>
           <button
             onClick={refreshMentors}
             disabled={loading}
