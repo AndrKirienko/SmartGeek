@@ -10,15 +10,27 @@ export const getServerSideProps: GetServerSideProps =
     "UserController",
     "ModuleController",
   ]);
+  // props: {
+  //   'courseC': {
+  //     data: {},
+  //     message: '',
+  //     code
+  //   }, 
+  //   'userC': {
+  //     data: {},
+  //     message: '',
+  //     code
+  //   }, 
+  // }
 
 export default function CoursePage({
   CourseController: course,
   UserController: users,
   ModuleController: modules,
 }: any) {
-  console.log("CourseController", course);
-  console.log("UserController", users);
-  console.log("ModuleController", modules);
+  // console.log("Course page: CourseController", course);
+  // console.log("Course page: UserController", users);
+  // console.log("Course page: ModuleController", modules);
   return (
     <>
       <Meta
