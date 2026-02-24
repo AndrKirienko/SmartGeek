@@ -1,27 +1,28 @@
 import { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 import BaseController from "@utils/BaseController";
-import { container } from "@server/di/container";
+import { ServiceException } from "../exceptions/ServiceException";
+import { ReasonPhrases, StatusCodes } from "http-status-codes";
 
-export function composeServerSideProps(
-  controllerNames: (keyof typeof container.cradle)[]
-) {
+export function composeServerSideProps(controllers: BaseController[]) {
   return async (
     context: GetServerSidePropsContext
   ): Promise<GetServerSidePropsResult<any>> => {
     const props: Record<string, any> = {};
 
-    for (const name of controllerNames) {
+    for (const controller of controllers) {
       try {
-        const controller = container.cradle[name] as BaseController;
         if (!controller?.SSR) continue;
 
         const result = await controller.SSR()(context);
 
         if ("props" in result) {
-          props[name] = result.props;
+          props[controller.constructor.name] = result.props;
         }
       } catch (error) {
-        console.error(`SSR failed for ${name}:`, error);
+        throw new ServiceException(
+          ReasonPhrases.NOT_FOUND,
+          StatusCodes.NOT_FOUND
+        );
       }
     }
 

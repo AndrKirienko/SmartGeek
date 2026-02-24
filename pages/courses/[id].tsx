@@ -5,32 +5,9 @@ import ModuleAccordion from "@components/ModuleAccordion";
 import Meta from "@components/Meta";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps([
-    "CourseController",
-    "UserController",
-    "ModuleController",
-  ]);
-  // props: {
-  //   'courseC': {
-  //     data: {},
-  //     message: '',
-  //     code
-  //   }, 
-  //   'userC': {
-  //     data: {},
-  //     message: '',
-  //     code
-  //   }, 
-  // }
+  container.cradle.composeServerSideProps([container.cradle.CourseController]);
 
-export default function CoursePage({
-  CourseController: course,
-  UserController: users,
-  ModuleController: modules,
-}: any) {
-  // console.log("Course page: CourseController", course);
-  // console.log("Course page: UserController", users);
-  // console.log("Course page: ModuleController", modules);
+export default function CoursePage({ CourseController: course }: any) {
   return (
     <>
       <Meta
