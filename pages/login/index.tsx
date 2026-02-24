@@ -36,7 +36,7 @@ export default function LoginPage() {
             </button>
           </form>
           <p className="mt-4 text-gray-500 flex gap-1 justify-center">
-            <p>Don't have an account?</p>
+            <span>Don't have an account?</span>
             <Link href="/sign-up" className="text-indigo-600 hover:underline">
               Sign up
             </Link>

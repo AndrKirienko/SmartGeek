@@ -66,7 +66,7 @@ export default function SignUpPage() {
             </button>
           </form>
           <p className="mt-4 text-gray-500 flex gap-1 justify-center">
-            <p>Already have an account?</p>
+            <span>Already have an account?</span>
             <Link href="/login" className="text-indigo-600 hover:underline">
               Login
             </Link>
