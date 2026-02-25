@@ -34,10 +34,6 @@ export default abstract class BaseController extends BaseContext {
       async () => {}
     );
 
-    // () => m1(req,res, () =>
-    //     m2(req,res, () =>
-    //         m3(req,res, () => {})))
-
     await pipeline();
   }
 

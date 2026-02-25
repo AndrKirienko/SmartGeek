@@ -1,6 +1,5 @@
 import { GET, POST, PUT, DELETE } from "@server/decorators";
 import { USE } from "@server/decorators/use";
-import { auth } from "@server/middlewares/auth";
 import { validate } from "@server/middlewares/validate";
 import BaseController from "@utils/BaseController";
 import { saveUserSchema } from "@utils/validation/userSchema";
@@ -9,14 +8,8 @@ import { REQUEST_SOURCES } from "@utils/constants/requestSources";
 
 const { QUERY, BODY } = REQUEST_SOURCES;
 
-@USE(auth)
 export class UserController extends BaseController {
   @GET("/api/users")
-  @GET("/courses/[id]")
-  @USE(async (_req, _res, next) => {
-    console.info("UserController method log");
-    return next();
-  })
   public getAll() {
     return this.di.UserService.getAll();
   }
