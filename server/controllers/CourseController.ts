@@ -12,8 +12,8 @@ export class CourseController extends BaseController {
 
   @GET("/api/courses/[id]")
   @GET("/courses/[id]")
-  public getById({ params }) {
-    const id = Number(params.id);
+  public getById({ query }) {
+    const id = Number(query.id);
 
     if (!id || Number.isNaN(id)) {
       throw new ControllerException(

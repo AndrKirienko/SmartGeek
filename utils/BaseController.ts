@@ -47,6 +47,10 @@ export default abstract class BaseController extends BaseContext {
     httpMethod: string,
     payload: any
   ) {
+    req.body = payload.body;
+    req.query = payload.query;
+    req.params = payload.params;
+
     const symbol = Object.getOwnPropertySymbols(req).find(
       (s) => s.toString() === "Symbol(NextInternalRequestMeta)"
     );
@@ -81,7 +85,7 @@ export default abstract class BaseController extends BaseContext {
       try {
         const result = await this.handleRouteRequest(req, res, req.method!, {
           body: req.body,
-          params: req.query,
+          query: req.query,
         });
 
         if (!result) {
@@ -105,7 +109,7 @@ export default abstract class BaseController extends BaseContext {
           context.res,
           context.req.method!,
           {
-            params: context.params ?? {},
+            query: context.query,
           }
         );
 

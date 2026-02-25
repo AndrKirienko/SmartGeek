@@ -25,9 +25,9 @@ export class UserController extends BaseController {
 
   @GET("/api/users/mentors/[id]")
   @GET("/mentors/[id]")
-  public getMentorById({ params }) {
-    const id = Number(params.id);
-
+  public getMentorById({ query }) {
+    const id = Number(query.id);
+    
     if (!id || Number.isNaN(id)) {
       throw new ControllerException(
         ReasonPhrases.BAD_REQUEST,
@@ -40,8 +40,8 @@ export class UserController extends BaseController {
 
   @POST("/api/users")
   @PUT("/api/users/[id]")
-  public save({ params, body }) {
-    const id = params?.id ? Number(params.id) : null;
+  public save({ query, body }) {
+    const id = query?.id ? Number(query.id) : null;
 
     if (!body.first_name || !body.last_name || !body.email) {
       throw new ControllerException(
@@ -54,8 +54,8 @@ export class UserController extends BaseController {
   }
 
   @DELETE("/api/users/[id]")
-  public delete({ params }) {
-    const id = Number(params.id);
+  public delete({ query }) {
+    const id = Number(query.id);
 
     if (!id || Number.isNaN(id)) {
       throw new ControllerException(
