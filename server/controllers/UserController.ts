@@ -1,9 +1,13 @@
-import { StatusCodes, ReasonPhrases } from "http-status-codes";
 import { GET, POST, PUT, DELETE } from "@server/decorators";
-import BaseController from "@utils/BaseController";
-import { ControllerException } from "../exceptions/ControllerException";
 import { USE } from "@server/decorators/use";
 import { auth } from "@server/middlewares/auth";
+import { validate } from "@server/middlewares/validate";
+import BaseController from "@utils/BaseController";
+import { saveUserSchema } from "@utils/validation/userSchema";
+import { idQuerySchema } from "@utils/validation/commonSchemas";
+import { REQUEST_SOURCES } from "@utils/constants/requestSources";
+
+const { QUERY, BODY } = REQUEST_SOURCES;
 
 @USE(auth)
 export class UserController extends BaseController {
@@ -25,45 +29,21 @@ export class UserController extends BaseController {
 
   @GET("/api/users/mentors/[id]")
   @GET("/mentors/[id]")
-  public getMentorById({ query }) {
-    const id = Number(query.id);
-    
-    if (!id || Number.isNaN(id)) {
-      throw new ControllerException(
-        ReasonPhrases.BAD_REQUEST,
-        StatusCodes.BAD_REQUEST
-      );
-    }
-
+  @USE(validate(idQuerySchema, QUERY))
+  public getMentorById({ query: { id } }) {
     return this.di.UserService.getMentorWithCourses(id);
   }
 
   @POST("/api/users")
   @PUT("/api/users/[id]")
-  public save({ query, body }) {
-    const id = query?.id ? Number(query.id) : null;
-
-    if (!body.first_name || !body.last_name || !body.email) {
-      throw new ControllerException(
-        ReasonPhrases.BAD_REQUEST,
-        StatusCodes.BAD_REQUEST
-      );
-    }
-
-    return this.di.UserService.save(id, body);
+  @USE(validate(saveUserSchema, BODY))
+  public save({ body }) {
+    return this.di.UserService.save(body);
   }
 
   @DELETE("/api/users/[id]")
-  public delete({ query }) {
-    const id = Number(query.id);
-
-    if (!id || Number.isNaN(id)) {
-      throw new ControllerException(
-        ReasonPhrases.BAD_REQUEST,
-        StatusCodes.BAD_REQUEST
-      );
-    }
-
+  @USE(validate(idQuerySchema, QUERY))
+  public delete({ query: { id } }) {
     return this.di.UserService.delete(id);
   }
 }

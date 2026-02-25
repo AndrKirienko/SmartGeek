@@ -1,7 +1,11 @@
-import { StatusCodes, ReasonPhrases } from "http-status-codes";
-import { GET } from "@/server/decorators";
+import { GET } from "@server/decorators";
+import { validate } from "@server/middlewares/validate";
+import { USE } from "@server/decorators/use";
 import BaseController from "@utils/BaseController";
-import { ControllerException } from "@server/exceptions/ControllerException";
+import { idQuerySchema } from "@utils/validation/commonSchemas";
+import { REQUEST_SOURCES } from "@utils/constants/requestSources";
+
+const { QUERY } = REQUEST_SOURCES;
 
 export class CourseController extends BaseController {
   @GET("/api/courses")
@@ -12,16 +16,8 @@ export class CourseController extends BaseController {
 
   @GET("/api/courses/[id]")
   @GET("/courses/[id]")
-  public getById({ query }) {
-    const id = Number(query.id);
-
-    if (!id || Number.isNaN(id)) {
-      throw new ControllerException(
-        ReasonPhrases.BAD_REQUEST,
-        StatusCodes.BAD_REQUEST
-      );
-    }
-
+  @USE(validate(idQuerySchema, QUERY))
+  public getById({ query: { id } }) {
     return this.di.CourseService.getById(id);
   }
 }

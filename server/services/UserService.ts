@@ -1,4 +1,5 @@
 import { ReasonPhrases, StatusCodes } from "http-status-codes";
+import { UniqueConstraintError } from "sequelize";
 import BaseContext from "@server/di/BaseContext";
 import { ServiceException } from "@server/exceptions/ServiceException";
 
@@ -47,48 +48,53 @@ export class UserService extends BaseContext {
     }).then((data) => data?.get({ plain: true }));
   }
 
-  public async save(
-    id: number | null,
-    data: { first_name: string; last_name: string; email: string }
-  ): Promise<any> {
+  public async save(data: any): Promise<any> {
     const { UserModel } = this.di;
+    const id = data?.id ? Number(data.id) : null;
+    try {
+      let user;
 
-    let user;
+      if (id) {
+        user = await UserModel.findOne({ where: { id } });
 
-    if (id) {
-      user = await UserModel.findOne({ where: { id, role: "mentor" } });
+        if (!user) {
+          throw new ServiceException(
+            ReasonPhrases.NOT_FOUND,
+            StatusCodes.NOT_FOUND
+          );
+        }
 
-      if (!user) {
+        await user.update(data);
+      } else {
+        user = await UserModel.create({
+          ...data,
+          role: "mentor",
+          avatar: null,
+          password: "temporary123",
+        });
+      }
+
+      const plainUser = user.get({ plain: true });
+      const { password, ...safeUser } = plainUser;
+
+      return safeUser;
+    } catch (error: any) {
+      if (error instanceof UniqueConstraintError) {
         throw new ServiceException(
-          ReasonPhrases.NOT_FOUND,
-          StatusCodes.NOT_FOUND
+          "Email already exists",
+          StatusCodes.CONFLICT
         );
       }
 
-      await user.update(data);
-    } else {
-      user = await UserModel.create({
-        ...data,
-        role: "mentor",
-        avatar: null,
-        password: "temporary123",
-      });
+      throw error;
     }
-
-    const plainUser = user.get({ plain: true });
-    const { password, ...safeUser } = plainUser;
-
-    return safeUser;
   }
 
   public async delete(id: number): Promise<any> {
     const { UserModel } = this.di;
 
     const data = await UserModel.destroy({
-      where: {
-        id,
-        role: "mentor",
-      },
+      where: { id },
     });
 
     if (!data) {
