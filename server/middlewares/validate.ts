@@ -1,5 +1,6 @@
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
+import ajvErrors from "ajv-errors";
 import { StatusCodes } from "http-status-codes";
 import { ControllerException } from "@server/exceptions/ControllerException";
 import { RequestSource } from "@utils/constants/requestSources";
@@ -11,6 +12,7 @@ const ajv = new Ajv({
 });
 
 addFormats(ajv);
+ajvErrors(ajv);
 
 export function validate(schema: object, source: RequestSource) {
   const compiled = ajv.compile(schema);
@@ -21,10 +23,8 @@ export function validate(schema: object, source: RequestSource) {
     const valid = compiled(data);
 
     if (!valid) {
-      throw new ControllerException(
-        JSON.stringify(compiled.errors),
-        StatusCodes.BAD_REQUEST
-      );
+      const message = compiled.errors?.map((e) => e.message).join(", ");
+      throw new ControllerException(message, StatusCodes.BAD_REQUEST);
     }
 
     await next();
