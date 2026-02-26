@@ -4,9 +4,7 @@ import { validate } from "@server/middlewares/validate";
 import BaseController from "@utils/BaseController";
 import { saveUserSchema } from "@utils/validation/userSchema";
 import { idQuerySchema } from "@utils/validation/commonSchemas";
-import { REQUEST_SOURCES } from "@utils/constants/requestSources";
-
-const { QUERY, BODY } = REQUEST_SOURCES;
+import { QUERY, BODY } from "@server/decorators/request";
 
 export class UserController extends BaseController {
   @GET("/api/users")
@@ -22,20 +20,20 @@ export class UserController extends BaseController {
 
   @GET("/api/users/mentors/[id]")
   @GET("/mentors/[id]")
-  @USE(validate(idQuerySchema, QUERY))
+  @QUERY(idQuerySchema)
   public getMentorById({ query: { id } }) {
     return this.di.UserService.getMentorWithCourses(id);
   }
 
   @POST("/api/users")
   @PUT("/api/users/[id]")
-  @USE(validate(saveUserSchema, BODY))
+  @BODY(saveUserSchema)
   public save({ body }) {
     return this.di.UserService.save(body);
   }
 
   @DELETE("/api/users/[id]")
-  @USE(validate(idQuerySchema, QUERY))
+  @QUERY(idQuerySchema)
   public delete({ query: { id } }) {
     return this.di.UserService.delete(id);
   }
