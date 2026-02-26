@@ -21,7 +21,8 @@ export function composeServerSideProps(controllers: BaseController[]) {
       } catch (error) {
         throw new ServiceException(
           ReasonPhrases.NOT_FOUND,
-          StatusCodes.NOT_FOUND
+          StatusCodes.NOT_FOUND,
+          "not_found"
         );
       }
     }

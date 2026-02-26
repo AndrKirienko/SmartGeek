@@ -60,7 +60,8 @@ export class UserService extends BaseContext {
         if (!user) {
           throw new ServiceException(
             ReasonPhrases.NOT_FOUND,
-            StatusCodes.NOT_FOUND
+            StatusCodes.NOT_FOUND,
+            "user_save_failed"
           );
         }
 
@@ -82,7 +83,8 @@ export class UserService extends BaseContext {
       if (error instanceof UniqueConstraintError) {
         throw new ServiceException(
           "Email already exists",
-          StatusCodes.CONFLICT
+          StatusCodes.CONFLICT,
+          "Email already exists"
         );
       }
 
@@ -100,7 +102,8 @@ export class UserService extends BaseContext {
     if (!data) {
       throw new ServiceException(
         ReasonPhrases.NOT_FOUND,
-        StatusCodes.NOT_FOUND
+        StatusCodes.NOT_FOUND,
+        "user_delete_failed"
       );
     }
 

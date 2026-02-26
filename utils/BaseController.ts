@@ -90,7 +90,13 @@ export default abstract class BaseController extends BaseContext {
 
         return res.status(StatusCodes.OK).json(this.responseFormatting(result));
       } catch (error: any) {
-        return res.status(error.statusCode).json({ error });
+        const status = error.statusCode ?? 500;
+
+        return res.status(status).json({
+          data: error.data ?? null,
+          message: error.message ?? "Internal server error",
+          code: error.code ?? "error",
+        });
       }
     };
   }
