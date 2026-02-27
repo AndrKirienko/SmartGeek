@@ -29,12 +29,12 @@ export default function MentorsPage({ UserController: { data } }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const { error } = await MentorsAPI.save({
+    const error = await MentorsAPI.save({
       id: editingMentor ?? undefined,
       ...form,
     });
 
-    if (!error) {
+    if (error.code !== "success") {
       alert("Failed to save mentor");
       return;
     }
@@ -45,10 +45,8 @@ export default function MentorsPage({ UserController: { data } }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const { error } = await MentorsAPI.delete(Number(id));
-
-    if (!error) {
-      console.error(error);
+    const error = await MentorsAPI.delete(Number(id));
+    if (error.code !== "success") {
       alert("Failed to delete mentor");
       return;
     }
