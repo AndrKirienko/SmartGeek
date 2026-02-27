@@ -34,7 +34,7 @@ export default function MentorsPage({ data }) {
       ...form,
     });
 
-    if (error) {
+    if (!error) {
       alert("Failed to save mentor");
       return;
     }
@@ -47,7 +47,7 @@ export default function MentorsPage({ data }) {
   async function deleteMentor(id: number | string) {
     const { error } = await MentorsAPI.delete(Number(id));
 
-    if (error) {
+    if (!error) {
       console.error(error);
       alert("Failed to delete mentor");
       return;
