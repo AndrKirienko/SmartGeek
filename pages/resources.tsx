@@ -3,7 +3,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.ResourceController.SSR();
+  container.cradle.composeServerSideProps(["ResourceController"]);
 
 function ResourceIcon({ type }: { type: "video" | "doc" | "text" }) {
   if (type === "video") return <span className="text-blue-500">🎬</span>;
@@ -11,7 +11,7 @@ function ResourceIcon({ type }: { type: "video" | "doc" | "text" }) {
   return <span className="text-yellow-500">📝</span>;
 }
 
-export default function ResourcesPage({ data }: any) {
+export default function ResourcesPage({ ResourceController: { data } }: any) {
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (

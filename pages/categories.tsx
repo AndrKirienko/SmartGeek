@@ -2,9 +2,9 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.CategoryController.SSR();
+  container.cradle.composeServerSideProps(["CategoryController"]);
 
-export default function CategoriesPage({ data }: any) {
+export default function CategoriesPage({ CategoryController: { data } }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Categories</h2>

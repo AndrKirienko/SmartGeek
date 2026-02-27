@@ -3,8 +3,6 @@ import { StatusCodes } from "http-status-codes";
 import {
   NextApiRequest,
   NextApiResponse,
-  GetServerSidePropsContext,
-  GetServerSidePropsResult,
 } from "next";
 import BaseContext from "@server/di/BaseContext";
 import { Middleware } from "@server/decorators/use";
@@ -121,31 +119,4 @@ export default abstract class BaseController extends BaseContext {
     };
   }
 
-  public SSR<T = any>() {
-    return async (
-      context: GetServerSidePropsContext
-    ): Promise<GetServerSidePropsResult<ApiResponse<T>>> => {
-      try {
-        const result = await this.handleRouteRequest(
-          context.req,
-          context.res,
-          context.req.method!,
-          {
-            query: context.query,
-          }
-        );
-
-        if (!result) {
-          return { notFound: true };
-        }
-
-        return {
-          props: this.responseFormatting(result),
-        };
-      } catch (error) {
-        console.error(error);
-        return { notFound: true };
-      }
-    };
-  }
 }

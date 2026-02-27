@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.MessageController.SSR();
+  container.cradle.composeServerSideProps(["MessageController"]);
 
 const formatDate = (dateString: string) => {
   return new Intl.DateTimeFormat("uk-UA", {
@@ -15,7 +15,7 @@ const formatDate = (dateString: string) => {
   }).format(new Date(dateString));
 };
 
-export default function MessagesPage({ data }: any) {
+export default function MessagesPage({ MessageController: { data } }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Messages</h2>

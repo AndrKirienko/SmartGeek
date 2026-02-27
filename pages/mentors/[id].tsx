@@ -4,9 +4,9 @@ import Meta from "@components/Meta";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.UserController.SSR();
+  container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorPage({ data }: any) {
+export default function MentorPage({ UserController: { data } }: any) {
   return (
     <>
       <Meta

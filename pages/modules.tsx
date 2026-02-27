@@ -2,9 +2,9 @@ import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.ModuleController.SSR();
+  container.cradle.composeServerSideProps(["ModuleController"]);
 
-export default function ModulesPage({ data }: any) {
+export default function ModulesPage({ ModuleController: { data } }: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Modules</h2>

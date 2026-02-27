@@ -6,9 +6,9 @@ import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.UserController.SSR();
+  container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorsPage({ data }) {
+export default function MentorsPage({ UserController: { data } }) {
   const [mentors, setMentors] = useState(data);
   const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);

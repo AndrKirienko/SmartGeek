@@ -18,7 +18,9 @@ export interface IServerContainer
     IControllerContainer {
   config;
   database: Database;
-  composeServerSideProps;
+  composeServerSideProps: ReturnType<
+    typeof import("@server/di/composeServerSideProps").composeServerSideProps
+  >;
 }
 
 const container = createContainer<IServerContainer>({
@@ -31,7 +33,7 @@ container.register({
   ...models,
   ...controllers,
   ...services,
-  composeServerSideProps: asFunction(() => composeServerSideProps).singleton(),
+  composeServerSideProps: asFunction(composeServerSideProps).singleton(),
 });
 
 setupAssociations(container.cradle);

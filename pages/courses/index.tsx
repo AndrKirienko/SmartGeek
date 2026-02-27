@@ -7,9 +7,9 @@ import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.CourseController.SSR();
+  container.cradle.composeServerSideProps(["CourseController"]);
 
-export default function CoursesPage({ data: courses }) {
+export default function CoursesPage({ CourseController: { data: courses } }) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   const [coursesState, setCoursesState] = useState(courses);
   const [loading, setLoading] = useState(false);

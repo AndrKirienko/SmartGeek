@@ -1,32 +1,53 @@
 import { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
-import BaseController from "@utils/BaseController";
-import { ControllerException } from "../exceptions/ControllerException";
 import { StatusCodes } from "http-status-codes";
+import { IServerContainer } from "@server/di/container";
+import { IControllerContainer } from "@server/controllers";
+import { ControllerException } from "@server/exceptions/ControllerException";
 
-export function composeServerSideProps(controllers: BaseController[]) {
-  return async (
-    context: GetServerSidePropsContext
-  ): Promise<GetServerSidePropsResult<any>> => {
-    const props: Record<string, any> = {};
+export type ControllerKeys = keyof IControllerContainer;
 
-    for (const controller of controllers) {
-      try {
-        if (!controller?.SSR) continue;
+export function composeServerSideProps(cradle: IServerContainer) {
+  return (controllers: ControllerKeys[]) => {
+    return async (
+      context: GetServerSidePropsContext
+    ): Promise<GetServerSidePropsResult<any>> => {
+      const props: Record<string, any> = {};
 
-        const result = await controller.SSR()(context);
+      for (const name of controllers) {
+        try {
+          const controller = cradle[name] as any;
 
-        if ("props" in result) {
-          props[controller.constructor.name] = result.props;
+          if (
+            !controller ||
+            typeof controller.handleRouteRequest !== "function"
+          ) {
+            throw new ControllerException(
+              `Controller ${String(name)} not found`,
+              StatusCodes.INTERNAL_SERVER_ERROR,
+              "controller_not_found"
+            );
+          }
+
+          const result = await controller.handleRouteRequest(
+            context.req,
+            context.res,
+            context.req.method || "GET",
+            {
+              query: context.query,
+            }
+          );
+
+          if (!result) {
+            return { notFound: true };
+          }
+
+          props[name as string] = controller.responseFormatting(result);
+        } catch (error: any) {
+          return { notFound: true };
         }
-      } catch (error) {
-        throw new ControllerException(
-          error.message,
-          StatusCodes.NOT_FOUND,
-          "not_found"
-        );
       }
-    }
 
-    return { props };
+      return { props };
+    };
   };
 }
