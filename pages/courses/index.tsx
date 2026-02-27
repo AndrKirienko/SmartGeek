@@ -9,9 +9,9 @@ import { CoursesAPI } from "@utils/api/courses.api";
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["CourseController"]);
 
-export default function CoursesPage({ CourseController: { data: courses } }) {
+export default function CoursesPage({ CourseController: { data } }) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
-  const [coursesState, setCoursesState] = useState(courses);
+  const [coursesState, setCoursesState] = useState(data);
   const [loading, setLoading] = useState(false);
 
   const categories = useMemo(() => {
