@@ -1,7 +1,7 @@
 import { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 import BaseController from "@utils/BaseController";
-import { ServiceException } from "../exceptions/ServiceException";
-import { ReasonPhrases, StatusCodes } from "http-status-codes";
+import { ControllerException } from "../exceptions/ControllerException";
+import { StatusCodes } from "http-status-codes";
 
 export function composeServerSideProps(controllers: BaseController[]) {
   return async (
@@ -19,8 +19,8 @@ export function composeServerSideProps(controllers: BaseController[]) {
           props[controller.constructor.name] = result.props;
         }
       } catch (error) {
-        throw new ServiceException(
-          ReasonPhrases.NOT_FOUND,
+        throw new ControllerException(
+          error.message,
           StatusCodes.NOT_FOUND,
           "not_found"
         );

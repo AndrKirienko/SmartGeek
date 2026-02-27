@@ -41,10 +41,9 @@ export function validate(schema: object, source: RequestSource) {
       );
 
       throw new ControllerException(
-        "Validation error",
+        fieldErrors,
         StatusCodes.BAD_REQUEST,
-        "validation_error",
-        fieldErrors
+        "validation_error"
       );
     }
 

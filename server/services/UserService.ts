@@ -1,4 +1,4 @@
-import { ReasonPhrases, StatusCodes } from "http-status-codes";
+import { StatusCodes } from "http-status-codes";
 import { UniqueConstraintError } from "sequelize";
 import BaseContext from "@server/di/BaseContext";
 import { ServiceException } from "@server/exceptions/ServiceException";
@@ -59,7 +59,7 @@ export class UserService extends BaseContext {
 
         if (!user) {
           throw new ServiceException(
-            ReasonPhrases.NOT_FOUND,
+            "User save failed",
             StatusCodes.NOT_FOUND,
             "user_save_failed"
           );
@@ -84,7 +84,7 @@ export class UserService extends BaseContext {
         throw new ServiceException(
           "Email already exists",
           StatusCodes.CONFLICT,
-          "Email already exists"
+          "email_already_exists"
         );
       }
 
@@ -101,7 +101,7 @@ export class UserService extends BaseContext {
 
     if (!data) {
       throw new ServiceException(
-        ReasonPhrases.NOT_FOUND,
+        "User delete failed",
         StatusCodes.NOT_FOUND,
         "user_delete_failed"
       );
