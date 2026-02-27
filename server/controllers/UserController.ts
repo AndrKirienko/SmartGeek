@@ -13,6 +13,7 @@ export class UserController extends BaseController {
   @GET("/api/users/mentors")
   @GET("/mentors")
   public getMentors() {
+    this.message("Mentors fetched successfully");
     return this.di.UserService.getAllMentors();
   }
 
@@ -20,7 +21,10 @@ export class UserController extends BaseController {
   @GET("/mentors/[id]")
   @QUERY(idQuerySchema)
   public getMentorById({ query: { id } }) {
-    return this.di.UserService.getMentorWithCourses(id);
+    return this.di.UserService.getMentorWithCourses(id).then((mentor) => {
+      this.message("Mentor fetched: " + mentor.first_name);
+      return mentor;
+    });
   }
 
   @POST("/api/users")

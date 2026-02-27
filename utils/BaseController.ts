@@ -16,8 +16,28 @@ interface ApiResponse<T> {
 }
 
 export default abstract class BaseController extends BaseContext {
+  private responseMessage = "";
+  private responseCode = "success";
+
+  protected message(text: string) {
+    this.responseMessage = text;
+  }
+
+  protected code(code: string) {
+    this.responseCode = code;
+  }
+
   protected responseFormatting<T>(data: T): ApiResponse<T> {
-    return { data, message: "", code: "success" };
+    const formatted = {
+      data,
+      message: this.responseMessage,
+      code: this.responseCode,
+    };
+    
+    this.responseMessage = "";
+    this.responseCode = "success";
+
+    return formatted;
   }
 
   private async executeMiddlewares(
