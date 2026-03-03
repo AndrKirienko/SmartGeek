@@ -1,14 +1,4 @@
-interface Category {
-  id: number;
-  title: string;
-  cover_image: string | null;
-}
-
-interface CategoryCardProps {
-  category: Category;
-  isActive?: boolean;
-}
-const CategoryCard = ({ category, isActive }: CategoryCardProps) => {
+export default function CategoryCard({ category, isActive }) {
   const isAllCourses = category.id === 0;
 
   return (
@@ -68,6 +58,4 @@ const CategoryCard = ({ category, isActive }: CategoryCardProps) => {
       </div>
     </div>
   );
-};
-
-export default CategoryCard;
+}

@@ -1,20 +1,10 @@
-import BaseContext from "@server/di/BaseContext";
-import { NextApiRequest, NextApiResponse } from "next";
+import { GET } from "@/server/decorators";
+import BaseController from "@utils/BaseController";
 
-export class UserLessonController extends BaseContext {
-  constructor(opts: any) {
-    super(opts);
-  }
-
-  public getAll(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserLessonService } = this.di;
-
-    UserLessonService.getAll()
-      .then((data: any) => {
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+export class UserLessonController extends BaseController {
+  @GET("/api/user_lessons")
+  @GET("/user_lessons")
+  public getAll() {
+    return this.di.UserLessonService.getAll();
   }
 }

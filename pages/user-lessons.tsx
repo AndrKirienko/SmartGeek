@@ -1,17 +1,12 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { UserLessonService } = container.cradle;
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.composeServerSideProps(["UserLessonController"]);
 
-  return {
-    props: {
-      userLessons: await UserLessonService.getAll(),
-    },
-  };
-};
-
-export default function UserLessonsPage({ userLessons }: any) {
+export default function UserLessonsPage({
+  UserLessonController: { data },
+}: any) {
   return (
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">User Lessons</h2>
@@ -22,7 +17,7 @@ export default function UserLessonsPage({ userLessons }: any) {
         Go to Dashboard
       </a>
       <div className="mt-4">
-        {userLessons.map((ul: any) => (
+        {data.map((ul: any) => (
           <div key={ul.id} className="p-2 border rounded mb-2">
             <span>
               {ul.id}. lesson_id: {ul.lesson_id} — student: {ul.user_id}{" "}

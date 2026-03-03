@@ -1,94 +1,42 @@
-import BaseContext from "@server/di/BaseContext";
-import { NextApiRequest, NextApiResponse } from "next";
+import { GET, POST, PUT, DELETE } from "@server/decorators";
+import BaseController from "@utils/BaseController";
+import { saveUserSchema } from "@utils/validation/userSchema";
+import { idQuerySchema } from "@utils/validation/commonSchemas";
+import { QUERY, BODY } from "@server/decorators/request";
 
-export class UserController extends BaseContext {
-  constructor(opts: any) {
-    super(opts);
+export class UserController extends BaseController {
+  @GET("/api/users")
+  public getAll() {
+    return this.di.UserService.getAll();
   }
 
-  public getAll(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserService } = this.di;
-
-    UserService.getAll()
-      .then((data: any) => {
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+  @GET("/api/users/mentors")
+  @GET("/mentors")
+  public getMentors() {
+    this.message("Mentors fetched successfully");
+    return this.di.UserService.getAllMentors();
   }
 
-  public getMentors(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserService } = this.di;
-
-    UserService.getAllMentors()
-      .then((data: any) => {
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+  @GET("/api/users/mentors/[id]")
+  @GET("/mentors/[id]")
+  @QUERY(idQuerySchema)
+  public getMentorById({ query: { id } }) {
+    return this.di.UserService.getMentorWithCourses(id).then((mentor) => {
+      this.message("Mentor fetched: " + mentor.first_name);
+      return mentor;
+    });
   }
 
-  public getMentorById(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserService } = this.di;
-    const { id } = req.query;
-
-    const mentorId = Number(id);
-    if (!mentorId) {
-      return res.status(400).json({ error: "Invalid id" });
-    }
-    UserService.getMentorWithCourses(mentorId)
-      .then((data: any) => {
-        return res.status(200).json(data);
-      })
-      .catch((error: any) => {
-        return res.status(404).json({ error: error.message });
-      });
+  @POST("/api/users")
+  @PUT("/api/users/[id]")
+  @BODY(saveUserSchema)
+  public save({ body }) {
+    return this.di.UserService.save(body);
   }
 
-  public save(req: NextApiRequest, res: NextApiResponse) {
-    const { UserService } = this.di;
-
-    const {
-      body,
-      query: { id },
-    } = req;
-
-    if (!body.first_name || !body.last_name || !body.email) {
-      console.log("there");
-      return res.status(400).json({ error: "Invalid data" });
-    }
-
-    const mentorId = id ? Number(id) : null;
-
-    UserService.save(mentorId, body)
-      .then((data) => {
-        const status = mentorId ? 200 : 201;
-        return res.status(status).json(data);
-      })
-      .catch((error) => {
-        const statusCode = error.message.includes("not found") ? 404 : 400;
-        return res.status(statusCode).json({ error: error.message });
-      });
-  }
-
-  public delete(req: NextApiRequest, res: NextApiResponse): void {
-    const { UserService } = this.di;
-    const { id } = req.query;
-
-    const mentorId = Number(id);
-
-    if (!mentorId) {
-      return res.status(400).json({ error: "Invalid id" });
-    }
-
-    UserService.delete(mentorId)
-      .then((data: any) => {
-        return res.status(200).json({ success: true });
-      })
-      .catch((error: any) => {
-        return res.status(500).json({ error: error.message });
-      });
+  @DELETE("/api/users/[id]")
+  @QUERY(idQuerySchema)
+  public delete({ query: { id } }) {
+    return this.di.UserService.delete(id);
   }
 }

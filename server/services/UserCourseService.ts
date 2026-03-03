@@ -5,9 +5,9 @@ export class UserCourseService extends BaseContext {
     super(opts);
   }
 
-  public async getAll(): Promise<any> {
+  public getAll(): Promise<any> {
     const { UserCourseModel } = this.di;
 
-    return await UserCourseModel.findAll({ raw: true });
+    return UserCourseModel.findAll({ raw: true });
   }
 }

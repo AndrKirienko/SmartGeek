@@ -2,36 +2,16 @@ import { useState } from "react";
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 
-type Resource = {
-  id: number;
-  lesson_id: number;
-  link: string;
-  resource_type: "video" | "doc" | "text";
-  created_at: string;
-  updated_at: string;
-};
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.composeServerSideProps(["ResourceController"]);
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { ResourceService } = container.cradle;
-
-  return {
-    props: {
-      resources: await ResourceService.getAll(),
-    },
-  };
-};
-
-function ResourceIcon({ type }: { type: Resource["resource_type"] }) {
+function ResourceIcon({ type }: { type: "video" | "doc" | "text" }) {
   if (type === "video") return <span className="text-blue-500">🎬</span>;
   if (type === "doc") return <span className="text-green-500">📄</span>;
   return <span className="text-yellow-500">📝</span>;
 }
 
-export default function ResourcesPage({
-  resources,
-}: {
-  resources: Resource[];
-}) {
+export default function ResourcesPage({ ResourceController: { data } }: any) {
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
@@ -45,7 +25,7 @@ export default function ResourcesPage({
       </a>
 
       <div className="grid grid-cols-1 gap-4 mt-4">
-        {resources.map((r) => (
+        {data.map((r) => (
           <div key={r.id} className="border rounded p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

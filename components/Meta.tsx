@@ -1,11 +1,9 @@
 import Head from "next/head";
 
-interface MetaProps {
-  title?: string;
-  description?: string;
-}
-
-const Meta = ({ title, description }: MetaProps) => {
+export default function Meta({
+  title,
+  description,
+}: { title?: string; description?: string } = {}) {
   const defaultSiteName = "SmartGeek";
   const fullTitle = title ? `${title} | ${defaultSiteName}` : defaultSiteName;
 
@@ -20,6 +18,4 @@ const Meta = ({ title, description }: MetaProps) => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
     </Head>
   );
-};
-
-export default Meta;
+}

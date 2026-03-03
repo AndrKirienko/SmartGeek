@@ -6,21 +6,23 @@ import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { CoursesAPI } from "@utils/api/courses.api";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { CourseService, CategoryService } = container.cradle;
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.composeServerSideProps(["CourseController"]);
 
-  return {
-    props: {
-      courses: await CourseService.getAll(),
-      category: await CategoryService.getAll(),
-    },
-  };
-};
-
-export default function CoursesPage({ courses, category }: any) {
+export default function CoursesPage({ CourseController: { data } }) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
-  const [coursesState, setCoursesState] = useState(courses);
+  const [coursesState, setCoursesState] = useState(data);
   const [loading, setLoading] = useState(false);
+
+  const categories = useMemo(() => {
+    const unique = new Map(
+      coursesState
+        .filter((c) => c.Category)
+        .map((c) => [c.Category.id, c.Category])
+    );
+
+    return [...unique.values()];
+  }, [coursesState]);
 
   async function refreshCourses() {
     setLoading(true);
@@ -30,7 +32,7 @@ export default function CoursesPage({ courses, category }: any) {
     if (error) {
       alert("Failed to refresh courses");
     } else {
-      setCoursesState(data);
+      setCoursesState(data as any[]);
     }
 
     setLoading(false);
@@ -79,8 +81,8 @@ export default function CoursesPage({ courses, category }: any) {
               />
             </div>
 
-            {category &&
-              category.map((cat: any) => (
+            {categories &&
+              categories.map((cat: any) => (
                 <div key={cat.id} onClick={() => toggleCategory(cat.id)}>
                   <CategoryCard
                     category={cat}

@@ -1,62 +1,37 @@
-type FetchOptions<TBody = any> = {
-  method?: "GET" | "POST" | "PUT" | "DELETE";
-  body?: TBody;
-  headers?: Record<string, string>;
-};
+import { StatusCodes } from "http-status-codes";
 
-type FetchResult<T> = {
-  data?: T;
-  error?: string;
-};
-
-export async function xFetch<TResponse = any, TBody = any>(
-  url: string,
-  options: FetchOptions<TBody> = {}
-): Promise<FetchResult<TResponse>> {
+export async function xFetch(url: string, options: any = {}): Promise<any> {
   const { method = "GET", body, headers = {} } = options;
 
-  try {
-    const res = await fetch(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        ...headers,
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-
-    if (!res.ok) {
-      const text = await res.text();
-      return { error: text || `HTTP error! status: ${res.status}` };
-    }
-
-    if (res.status === 204) return { data: null as unknown as TResponse };
-
-    const json = await res.json();
-    return { data: json };
-  } catch (err: any) {
-    return { error: err.message || "Unknown error" };
-  }
-}
-
-export function xRead<T>(url: string) {
-  return xFetch<T>(url, {
-    method: "GET",
+  const res = await fetch(url, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      ...headers,
+    },
+    body: body ? JSON.stringify(body) : undefined,
   });
+
+  if (!res.ok) {
+    return res.json();
+  }
+
+  if (res.status === StatusCodes.NO_CONTENT) return null;
+
+  return res.json();
 }
 
-export function xSave<TResponse, TBody extends { id?: any }>(
-  url: string,
-  body: TBody
-) {
-  return xFetch<TResponse, TBody>(url, {
+export function xRead(url: string) {
+  return xFetch(url);
+}
+
+export function xSave(url: string, body: any) {
+  return xFetch(url, {
     method: body.id ? "PUT" : "POST",
     body,
   });
 }
 
-export function xDelete<T>(url: string) {
-  return xFetch<T>(url, {
-    method: "DELETE",
-  });
+export function xDelete(url: string) {
+  return xFetch(url, { method: "DELETE" });
 }

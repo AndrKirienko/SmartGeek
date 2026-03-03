@@ -5,17 +5,11 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { UserService } = container.cradle;
-  return {
-    props: {
-      users: await UserService.getAllMentors(),
-    },
-  };
-};
+export const getServerSideProps: GetServerSideProps =
+  container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorsPage({ users }: { users: any[] }) {
-  const [mentors, setMentors] = useState(users);
+export default function MentorsPage({ UserController: { data } }) {
+  const [mentors, setMentors] = useState(data);
   const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 
@@ -27,26 +21,20 @@ export default function MentorsPage({ users }: { users: any[] }) {
 
   async function refreshMentors() {
     setLoading(true);
-    const { data, error } = await MentorsAPI.readAll();
-
-    if (error) {
-      alert("Failed to refresh mentors");
-    } else {
-      setMentors(data as any[]);
-    }
-
+    const { data } = await MentorsAPI.readAll();
+    setMentors(data as any[]);
     setLoading(false);
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const { error } = await MentorsAPI.save({
+    const error = await MentorsAPI.save({
       id: editingMentor ?? undefined,
       ...form,
     });
 
-    if (error) {
+    if (error.code !== "success") {
       alert("Failed to save mentor");
       return;
     }
@@ -57,10 +45,8 @@ export default function MentorsPage({ users }: { users: any[] }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const { error } = await MentorsAPI.delete(Number(id));
-
-    if (error) {
-      console.error(error);
+    const error = await MentorsAPI.delete(Number(id));
+    if (error.code !== "success") {
       alert("Failed to delete mentor");
       return;
     }

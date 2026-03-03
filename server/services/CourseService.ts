@@ -6,15 +6,15 @@ export class CourseService extends BaseContext {
     super(opts);
   }
 
-  public async getAll(): Promise<any> {
+  public getAll(): Promise<any> {
     const { CourseModel, CategoryModel, UserModel, ModuleModel, LessonModel } =
       this.di;
 
-    return await CourseModel.findAll({
+    return CourseModel.findAll({
       include: [
         {
           model: CategoryModel,
-          attributes: ["id", "title"],
+          attributes: ["id", "title", "cover_image"],
         },
         {
           model: UserModel,
@@ -52,11 +52,11 @@ export class CourseService extends BaseContext {
     });
   }
 
-  public async getById(id: number): Promise<any> {
+  public getById(id: number): Promise<any> {
     const { CourseModel, CategoryModel, UserModel, ModuleModel, LessonModel } =
       this.di;
 
-    const data = await CourseModel.findByPk(id, {
+    return CourseModel.findByPk(id, {
       include: [
         { model: CategoryModel },
         {
@@ -76,12 +76,6 @@ export class CourseService extends BaseContext {
           ],
         },
       ],
-    });
-
-    if (!data) {
-      return null;
-    }
-
-    return data.toJSON();
+    }).then((data) => data?.get({ plain: true }));
   }
 }

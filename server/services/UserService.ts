@@ -1,14 +1,17 @@
+import { StatusCodes } from "http-status-codes";
+import { UniqueConstraintError } from "sequelize";
 import BaseContext from "@server/di/BaseContext";
+import { ServiceException } from "@server/exceptions/ServiceException";
 
 export class UserService extends BaseContext {
   constructor(opts: any) {
     super(opts);
   }
 
-  public async getAllMentors(): Promise<any> {
+  public getAllMentors(): Promise<any> {
     const { UserModel } = this.di;
 
-    return await UserModel.findAll({
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       where: {
         role: "mentor",
@@ -17,19 +20,19 @@ export class UserService extends BaseContext {
     });
   }
 
-  public async getAll(): Promise<any> {
+  public getAll(): Promise<any> {
     const { UserModel } = this.di;
 
-    return await UserModel.findAll({
+    return UserModel.findAll({
       attributes: { exclude: ["password"] },
       raw: true,
     });
   }
 
-  public async getMentorWithCourses(id: number): Promise<any> {
+  public getMentorWithCourses(id: number): Promise<any> {
     const { UserModel, CourseModel } = this.di;
 
-    const data = await UserModel.findOne({
+    return UserModel.findOne({
       where: {
         id,
         role: "mentor",
@@ -42,56 +45,66 @@ export class UserService extends BaseContext {
           required: false,
         },
       ],
-    });
-
-    if (!data) return null;
-
-    return data.toJSON();
+    }).then((data) => data?.get({ plain: true }));
   }
 
-  public async save(
-    id: number | null,
-    data: { first_name: string; last_name: string; email: string }
-  ): Promise<any> {
+  public async save(data: any): Promise<any> {
     const { UserModel } = this.di;
+    const id = data?.id ? Number(data.id) : null;
+    try {
+      let user;
 
-    let user;
+      if (id) {
+        user = await UserModel.findOne({ where: { id } });
 
-    if (id) {
-      user = await UserModel.findOne({ where: { id, role: "mentor" } });
+        if (!user) {
+          throw new ServiceException(
+            "User save failed",
+            StatusCodes.NOT_FOUND,
+            "user_save_failed"
+          );
+        }
 
-      if (!user) {
-        throw new Error("Mentor not found");
+        await user.update(data);
+      } else {
+        user = await UserModel.create({
+          ...data,
+          role: "mentor",
+          avatar: null,
+          password: "temporary123",
+        });
       }
 
-      await user.update(data);
-    } else {
-      user = await UserModel.create({
-        ...data,
-        role: "mentor",
-        avatar: null,
-        password: "temporary123",
-      });
+      const plainUser = user.get({ plain: true });
+      const { password, ...safeUser } = plainUser;
+
+      return safeUser;
+    } catch (error: any) {
+      if (error instanceof UniqueConstraintError) {
+        throw new ServiceException(
+          "Email already exists",
+          StatusCodes.CONFLICT,
+          "email_already_exists"
+        );
+      }
+
+      throw error;
     }
-
-    const plainUser = user.get({ plain: true });
-    const { password, ...safeUser } = plainUser;
-
-    return safeUser;
   }
 
   public async delete(id: number): Promise<any> {
     const { UserModel } = this.di;
 
     const data = await UserModel.destroy({
-      where: {
-        id,
-        role: "mentor",
-      },
+      where: { id },
     });
 
     if (!data) {
-      throw new Error("Mentor not found");
+      throw new ServiceException(
+        "User delete failed",
+        StatusCodes.NOT_FOUND,
+        "user_delete_failed"
+      );
     }
 
     return { success: true };

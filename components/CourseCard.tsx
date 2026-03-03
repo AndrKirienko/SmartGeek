@@ -1,28 +1,6 @@
 import Link from "next/link";
 
-interface Course {
-  id: number;
-  title: string;
-  description: string;
-  cover_image: string;
-  status: string;
-  modulesCount: number;
-  lessonsCount: number;
-  Category: {
-    title: string;
-  };
-  User: {
-    id: number;
-    first_name: string;
-    last_name: string;
-  };
-}
-
-interface CourseCardProps {
-  course: Course;
-}
-
-export default function CourseCard({ course }: CourseCardProps) {
+export default function CourseCard({ course }) {
   return (
     <div
       key={course.id}
