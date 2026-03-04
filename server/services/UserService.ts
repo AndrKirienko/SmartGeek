@@ -48,9 +48,22 @@ export class UserService extends BaseContext {
     }).then((data) => data?.get({ plain: true }));
   }
 
+  public async findForAuth(email: string): Promise<any> {
+    const { UserModel } = this.di;
+    return UserModel.findOne({ where: { email } });
+  }
+
+  public async getUserById(id: number): Promise<any> {
+    const { UserModel } = this.di;
+    return UserModel.findByPk(id, {
+      attributes: { exclude: ["password"] },
+    });
+  }
+
   public async save(data: any): Promise<any> {
     const { UserModel } = this.di;
     const id = data?.id ? Number(data.id) : null;
+
     try {
       let user;
 
@@ -69,9 +82,8 @@ export class UserService extends BaseContext {
       } else {
         user = await UserModel.create({
           ...data,
-          role: "mentor",
+          role: "student",
           avatar: null,
-          password: "temporary123",
         });
       }
 

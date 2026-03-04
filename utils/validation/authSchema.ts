@@ -1,6 +1,6 @@
-export const saveUserSchema = {
+export const registerSchema = {
   type: "object",
-  required: ["first_name", "last_name", "email"],
+  required: ["first_name", "last_name", "email", "password"],
   additionalProperties: false,
   properties: {
     id: {
@@ -31,7 +31,14 @@ export const saveUserSchema = {
       type: "string",
       format: "email",
       errorMessage: {
-        format: "Email must be a valid email address",
+        format: "Email must be a valid email address (e.g. user@example.com)",
+      },
+    },
+    password: {
+      type: "string",
+      minLength: 6,
+      errorMessage: {
+        minLength: "Password must be at least 6 characters long",
       },
     },
   },
@@ -40,6 +47,7 @@ export const saveUserSchema = {
       first_name: "First name is required",
       last_name: "Last name is required",
       email: "Email is required",
+      password: "Password is required",
     },
     additionalProperties: "Unknown fields are not allowed",
   },

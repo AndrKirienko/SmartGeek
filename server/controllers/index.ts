@@ -1,5 +1,6 @@
 import { asClass } from "awilix";
 
+import { AuthController } from "@server/controllers/AuthController";
 import { UserController } from "@server/controllers/UserController";
 import { CategoryController } from "@server/controllers/CategoryController";
 import { CourseController } from "@server/controllers/CourseController";
@@ -11,6 +12,7 @@ import { UserLessonController } from "@server/controllers/UserLessonController";
 import { MessageController } from "@server/controllers/MessageController";
 
 export interface IControllerContainer {
+  AuthController: AuthController;
   UserController: UserController;
   CategoryController: CategoryController;
   CourseController: CourseController;
@@ -23,6 +25,7 @@ export interface IControllerContainer {
 }
 
 const rawControllers = {
+  AuthController,
   UserController,
   CategoryController,
   CourseController,

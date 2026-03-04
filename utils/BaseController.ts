@@ -1,9 +1,6 @@
 import "reflect-metadata";
 import { StatusCodes } from "http-status-codes";
-import {
-  NextApiRequest,
-  NextApiResponse,
-} from "next";
+import { NextApiRequest, NextApiResponse } from "next";
 import BaseContext from "@server/di/BaseContext";
 import { Middleware } from "@server/decorators/use";
 
@@ -91,7 +88,7 @@ export default abstract class BaseController extends BaseContext {
       await this.executeMiddlewares(allMiddlewares, req, res);
     }
 
-    return await (this as any)[methodName](payload);
+    return await (this as any)[methodName]({ ...payload, req, res });
   }
 
   public API() {
@@ -110,13 +107,10 @@ export default abstract class BaseController extends BaseContext {
       } catch (error: any) {
         return res.status(error.statusCode).json({
           data: {},
-          message: error.errors ?? {
-            default: error.message,
-          },
+          message: error.errors,
           code: error.code ?? "error",
         });
       }
     };
   }
-
 }
