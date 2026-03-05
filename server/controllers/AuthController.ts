@@ -45,9 +45,9 @@ export class AuthController extends BaseController {
 
         if (!user) {
           throw new ControllerException(
-            info?.message,
+            info.message,
             StatusCodes.UNAUTHORIZED,
-            "unauthorized"
+            info.code
           );
         }
 
