@@ -8,10 +8,10 @@ import { BODY } from "@server/decorators/request";
 import passport from "@server/middlewares/passport";
 import { ControllerException } from "@server/exceptions/ControllerException";
 
+@USE(sessionMiddleware)
 export class AuthController extends BaseController {
   @POST("/api/sign-up")
   @BODY(registerSchema)
-  @USE(sessionMiddleware)
   public async signUp({ body, req, res }) {
     const user = await this.di.UserService.save(body);
     await new Promise<void>((resolve, reject) => {
@@ -36,7 +36,6 @@ export class AuthController extends BaseController {
 
   @POST("/api/login")
   @BODY(loginSchema)
-  @USE(sessionMiddleware)
   public async login({ req, res }: { req: any; res: any }) {
     return new Promise((resolve, reject) => {
       passport.authenticate("local", (err, user, info) => {
@@ -70,9 +69,8 @@ export class AuthController extends BaseController {
   }
 
   @POST("/api/logout")
-  @USE(sessionMiddleware)
   public async logout({ req, res }: { req: any; res: any }) {
-    return new Promise<void>((resolve, reject) => {
+    return new Promise<object>((resolve, reject) => {
       req.logout(async (error: any) => {
         if (error) return reject(error);
 
@@ -86,8 +84,8 @@ export class AuthController extends BaseController {
             "sid=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict"
           );
 
-          res.json({ code: "success", message: "Logged out" });
-          resolve();
+          this.message("Logged out");
+          resolve({});
         } catch (error) {
           reject(error);
         }
