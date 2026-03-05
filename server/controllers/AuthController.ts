@@ -68,4 +68,30 @@ export class AuthController extends BaseController {
       })(req, res);
     });
   }
+
+  @POST("/api/logout")
+  @USE(sessionMiddleware)
+  public async logout({ req, res }: { req: any; res: any }) {
+    return new Promise<void>((resolve, reject) => {
+      req.logout(async (error: any) => {
+        if (error) return reject(error);
+
+        try {
+          if (req.session && req.session.destroy) {
+            await req.session.destroy();
+          }
+
+          res.setHeader(
+            "Set-Cookie",
+            "sid=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict"
+          );
+
+          res.json({ code: "success", message: "Logged out" });
+          resolve();
+        } catch (error) {
+          reject(error);
+        }
+      });
+    });
+  }
 }
