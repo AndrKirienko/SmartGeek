@@ -52,3 +52,31 @@ export const registerSchema = {
     additionalProperties: "Unknown fields are not allowed",
   },
 };
+
+export const loginSchema = {
+  type: "object",
+  required: ["email", "password"],
+  additionalProperties: false,
+  properties: {
+    email: {
+      type: "string",
+      format: "email",
+      errorMessage: {
+        format: "Email must be a valid email address (e.g. user@example.com)",
+      },
+    },
+    password: {
+      type: "string",
+      minLength: 6,
+      errorMessage: {
+        minLength: "Password must be at least 6 characters long",
+      },
+    },
+  },
+  errorMessage: {
+    required: {
+      email: "Email is required",
+      password: "Password is required",
+    },
+  },
+};

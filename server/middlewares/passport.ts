@@ -41,14 +41,16 @@ passport.use(
           if (user) {
             const isMatch = await bcrypt.compare(password, user.password);
             if (isMatch) {
-              return done(null, json(user));
+              delete user.password;
+              return done(null, user);
             }
           }
           return done(null, false, {
             message: "Email or password is incorrect",
+            code: "unauthorized",
           });
         })
-        .catch((err) => done(err));
+        .catch((error) => done(error));
     }
   )
 );

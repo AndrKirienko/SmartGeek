@@ -50,7 +50,11 @@ export class UserService extends BaseContext {
 
   public async findForAuth(email: string): Promise<any> {
     const { UserModel } = this.di;
-    return UserModel.findOne({ where: { email } });
+    return UserModel.findOne({
+      where: { email },
+      raw: true,
+      nest: true,
+    });
   }
 
   public async getUserById(id: number): Promise<any> {
