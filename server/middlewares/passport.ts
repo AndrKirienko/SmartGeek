@@ -2,6 +2,8 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { container } from "@server/di/container";
 import { Middleware } from "@server/decorators/use";
+import { ControllerException } from "../exceptions/ControllerException";
+import { StatusCodes } from "http-status-codes";
 
 function json(params: any) {
   return JSON.parse(JSON.stringify(params));
@@ -66,10 +68,23 @@ export const actions: Middleware[] = [
 
 export const passportAuth: Middleware = (req, res, next) =>
   new Promise<void>((resolve, reject) => {
-    passport.authenticate("local")(req, res, (err?: any) => {
+    passport.authenticate("local", (err: any, user: any, info: any) => {
       if (err) return reject(err);
-      next().then(resolve).catch(reject);
-    });
-  });
 
+      if (!user) {
+        return reject(
+          new ControllerException(
+            info.message,
+            StatusCodes.UNAUTHORIZED,
+            info.code
+          )
+        );
+      }
+
+      req.logIn(user, (error: any) => {
+        if (error) return reject(error);
+        next().then(resolve).catch(reject);
+      });
+    })(req, res);
+  });
 export default passport;
