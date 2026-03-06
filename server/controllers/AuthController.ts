@@ -1,4 +1,3 @@
-import { StatusCodes } from "http-status-codes";
 import { POST } from "@server/decorators";
 import { USE } from "@server/decorators/use";
 import BaseController from "@utils/BaseController";
