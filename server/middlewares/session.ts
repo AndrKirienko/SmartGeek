@@ -2,7 +2,6 @@ import { createClient } from "redis";
 import { RedisStore } from "connect-redis";
 import nextSession from "next-session";
 import { promisifyStore } from "next-session/lib/compat";
-import passport from "@server/middlewares/passport";
 
 const REDIS_URL = `redis://${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`;
 
@@ -44,14 +43,6 @@ export default async function sessionMiddleware(
   if (req.session && !req.session.save) {
     req.session.save = (cb: any) => cb();
   }
-
-  await new Promise<void>((resolve) => {
-    passport.initialize()(req, res, () => {
-      passport.session()(req, res, () => {
-        resolve();
-      });
-    });
-  });
 
   await next();
 }

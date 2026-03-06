@@ -5,10 +5,10 @@ import BaseController from "@utils/BaseController";
 import sessionMiddleware from "@server/middlewares/session";
 import { loginSchema, registerSchema } from "@utils/validation/authSchema";
 import { BODY } from "@server/decorators/request";
-import passport from "@server/middlewares/passport";
+import passport, { actions } from "@server/middlewares/passport";
 import { ControllerException } from "@server/exceptions/ControllerException";
 
-@USE(sessionMiddleware)
+@USE([sessionMiddleware, ...actions])
 export class AuthController extends BaseController {
   @POST("/api/sign-up")
   @BODY(registerSchema)

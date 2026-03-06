@@ -1,6 +1,7 @@
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { container } from "@server/di/container";
+import { Middleware } from "@server/decorators/use";
 
 function json(params: any) {
   return JSON.parse(JSON.stringify(params));
@@ -45,5 +46,22 @@ passport.use(
     }
   )
 );
+
+export const actions: Middleware[] = [
+  (req, res, next) =>
+    new Promise<void>((resolve, reject) => {
+      passport.initialize()(req, res, (err?: any) => {
+        if (err) return reject(err);
+        next().then(resolve).catch(reject);
+      });
+    }),
+  (req, res, next) =>
+    new Promise<void>((resolve, reject) => {
+      passport.session()(req, res, (err?: any) => {
+        if (err) return reject(err);
+        next().then(resolve).catch(reject);
+      });
+    }),
+];
 
 export default passport;
