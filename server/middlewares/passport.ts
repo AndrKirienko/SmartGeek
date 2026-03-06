@@ -4,7 +4,6 @@ import { container } from "@server/di/container";
 import bcrypt from "bcrypt";
 
 function json(params: any) {
-  //!services .then((data) => data?.get({ plain: true }))
   return JSON.parse(JSON.stringify(params));
 }
 
@@ -14,14 +13,10 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser((id, done) => {
+  console.log("Deserialize user ID", id);
   const userService = container.resolve("UserService");
   userService.getUserById(id).then(
-    (user) => {
-      const u = json(user);
-      //! services attributes: { exclude: ["password"] },
-      if (u) delete u.password;
-      done(null, u);
-    },
+    (user) => done(null, json(user)),
     (err) => done(err)
   );
 });
@@ -36,19 +31,21 @@ passport.use(
       const userService = container.resolve("UserService");
 
       userService
-        .findForAuth(email)
+        .findUserWithEmailAndPassword(email)
         .then(async (user) => {
           if (user) {
-            const isMatch = await bcrypt.compare(password, user.password);
+            const u = json(user);
+            const isMatch = await bcrypt.compare(password, u.password);
             if (isMatch) {
-              delete user.password;
-              return done(null, user);
+              delete u.password;
+              done(null, u);
+            } else {
+              done(null, false, {
+                message: "Email or password is incorrect",
+                code: "unauthorized",
+              });
             }
           }
-          return done(null, false, {
-            message: "Email or password is incorrect",
-            code: "unauthorized",
-          });
         })
         .catch((error) => done(error));
     }

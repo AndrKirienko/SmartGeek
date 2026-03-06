@@ -48,12 +48,11 @@ export class UserService extends BaseContext {
     }).then((data) => data?.get({ plain: true }));
   }
 
-  public async findForAuth(email: string): Promise<any> {
+  public async findUserWithEmailAndPassword(email: string): Promise<any> {
     const { UserModel } = this.di;
     return UserModel.findOne({
       where: { email },
-      raw: true,
-      nest: true,
+      attributes: ["id", "email", "password"],
     });
   }
 
