@@ -1,7 +1,6 @@
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { container } from "@server/di/container";
-import bcrypt from "bcrypt";
 
 function json(params: any) {
   return JSON.parse(JSON.stringify(params));
@@ -31,20 +30,16 @@ passport.use(
       const userService = container.resolve("UserService");
 
       userService
-        .findUserWithEmailAndPassword(email)
+        .findUserWithEmailAndPassword(email, password)
         .then(async (user) => {
           if (user) {
-            const u = json(user);
-            const isMatch = await bcrypt.compare(password, u.password);
-            if (isMatch) {
-              delete u.password;
-              done(null, u);
-            } else {
-              done(null, false, {
-                message: "Email or password is incorrect",
-                code: "unauthorized",
-              });
-            }
+            console.log(json(user));
+            done(null, json(user));
+          } else {
+            done(null, false, {
+              message: "Email or password is incorrect",
+              code: "unauthorized",
+            });
           }
         })
         .catch((error) => done(error));

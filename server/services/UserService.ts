@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import { StatusCodes } from "http-status-codes";
 import { UniqueConstraintError } from "sequelize";
 import BaseContext from "@server/di/BaseContext";
@@ -48,12 +49,25 @@ export class UserService extends BaseContext {
     }).then((data) => data?.get({ plain: true }));
   }
 
-  public async findUserWithEmailAndPassword(email: string): Promise<any> {
+  public async findUserWithEmailAndPassword(
+    email: string,
+    password: string
+  ): Promise<any> {
     const { UserModel } = this.di;
-    return UserModel.findOne({
+
+    const user = await UserModel.findOne({
       where: { email },
       attributes: ["id", "email", "password"],
     });
+
+    if (!user) return null;
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) return null;
+
+    const { password: _, ...userWithoutPassword } = user.toJSON();
+    return userWithoutPassword;
   }
 
   public async getUserById(id: number): Promise<any> {
