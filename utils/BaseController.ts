@@ -97,6 +97,16 @@ export default abstract class BaseController extends BaseContext {
     });
   }
 
+  protected async logIn(req: any, user: any): Promise<void> {
+    await new Promise<void>((resolve, reject) => {
+      req.logIn(user, (err: any) => {
+        if (err) return reject(err);
+        resolve();
+      });
+    });
+    if (req.session?.commit) await req.session.commit();
+  }
+
   public API() {
     return async (req: NextApiRequest, res: NextApiResponse) => {
       try {

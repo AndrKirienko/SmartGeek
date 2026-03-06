@@ -11,25 +11,12 @@ import { actions, passportAuth } from "@server/middlewares/passport";
 export class AuthController extends BaseController {
   @POST("/api/sign-up")
   @BODY(registerSchema)
-  public async signUp({ body, req, res }) {
+  public async signUp({ body, req }) {
     const user = await this.di.UserService.save(body);
-    await new Promise<void>((resolve, reject) => {
-      req.logIn(user, { session: true }, async (error) => {
-        if (error) {
-          console.error("Passport logIn error:", error);
-          return reject(error);
-        }
-
-        if (req.session && req.session.commit) {
-          await req.session.commit();
-        }
-        resolve();
-      });
-    });
+    await this.logIn(req, user);
     this.message(
       `User successfully registered: ${user.first_name} ${user.last_name}`
     );
-
     return user;
   }
 
