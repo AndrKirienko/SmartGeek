@@ -33,7 +33,6 @@ passport.use(
         .findUserWithEmailAndPassword(email, password)
         .then(async (user) => {
           if (user) {
-            console.log(json(user));
             done(null, json(user));
           } else {
             done(null, false, {
