@@ -5,8 +5,7 @@ import BaseController from "@utils/BaseController";
 import sessionMiddleware from "@server/middlewares/session";
 import { loginSchema, registerSchema } from "@utils/validation/authSchema";
 import { BODY } from "@server/decorators/request";
-import passport, { actions } from "@server/middlewares/passport";
-import { ControllerException } from "@server/exceptions/ControllerException";
+import { actions, passportAuth } from "@server/middlewares/passport";
 
 @USE([sessionMiddleware, ...actions])
 export class AuthController extends BaseController {
@@ -35,37 +34,11 @@ export class AuthController extends BaseController {
   }
 
   @POST("/api/login")
+  @USE(passportAuth)
   @BODY(loginSchema)
-  public async login({ req, res }: { req: any; res: any }) {
-    return new Promise((resolve, reject) => {
-      passport.authenticate("local", (err, user, info) => {
-        if (err) {
-          return reject(err);
-        }
-
-        if (!user) {
-          throw new ControllerException(
-            info.message,
-            StatusCodes.UNAUTHORIZED,
-            info.code
-          );
-        }
-
-        req.logIn(user, async (error) => {
-          if (error) {
-            return reject(error);
-          }
-
-          if (req.session && req.session.commit) {
-            await req.session.commit();
-          }
-
-          this.message("Successfully logged in");
-
-          resolve(user);
-        });
-      })(req, res);
-    });
+  public async login({ user }) {
+    this.message("Successfully logged in");
+    return user;
   }
 
   @POST("/api/logout")
