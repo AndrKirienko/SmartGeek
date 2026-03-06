@@ -49,21 +49,19 @@ passport.use(
   )
 );
 
+function wrapMiddleware(fn: Function): Middleware {
+  return (req, res, next) =>
+    new Promise<void>((resolve, reject) => {
+      fn(req, res, (err?: any) => {
+        if (err) return reject(err);
+        next().then(resolve).catch(reject);
+      });
+    });
+}
+
 export const actions: Middleware[] = [
-  (req, res, next) =>
-    new Promise<void>((resolve, reject) => {
-      passport.initialize()(req, res, (err?: any) => {
-        if (err) return reject(err);
-        next().then(resolve).catch(reject);
-      });
-    }),
-  (req, res, next) =>
-    new Promise<void>((resolve, reject) => {
-      passport.session()(req, res, (err?: any) => {
-        if (err) return reject(err);
-        next().then(resolve).catch(reject);
-      });
-    }),
+  wrapMiddleware(passport.initialize()),
+  wrapMiddleware(passport.session()),
 ];
 
 export const passportAuth: Middleware = (req, res, next) =>
