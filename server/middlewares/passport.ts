@@ -87,4 +87,12 @@ export const passportAuth: Middleware = (req, res, next) =>
       });
     })(req, res);
   });
+// export const passportAuth: Middleware = (req, res, next) =>
+//   new Promise<void>((resolve, reject) => {
+//     passport.authenticate("local")(req, res, (err?: any) => {
+//       if (err) return reject(err);
+//       next().then(resolve).catch(reject);
+//     });
+//   });
+
 export default passport;
