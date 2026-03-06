@@ -12,7 +12,7 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser((id, done) => {
-  console.log("Deserialize user ID", id);
+  console.log("Deserialize user ID:", id);
   const userService = container.resolve("UserService");
   userService.getUserById(id).then(
     (user) => done(null, json(user)),
