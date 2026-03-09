@@ -19,7 +19,6 @@ const getSession = nextSession({
       client: redisClient as any,
     })
   ),
-  autoCommit: false,
   cookie: {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -33,7 +32,7 @@ const getSession = nextSession({
 export default async function sessionMiddleware(
   req: any,
   res: any,
-  next: () => void
+  next: () => Promise<void>
 ) {
   await getSession(req, res);
 

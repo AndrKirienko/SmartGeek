@@ -34,7 +34,7 @@ passport.use(
 
       userService
         .findUserWithEmailAndPassword(email, password)
-        .then(async (user) => {
+        .then((user) => {
           if (user) {
             done(null, json(user));
           } else {
