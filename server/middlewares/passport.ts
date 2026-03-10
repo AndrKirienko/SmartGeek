@@ -1,9 +1,9 @@
 import passport from "passport";
+import { StatusCodes } from "http-status-codes";
 import { Strategy as LocalStrategy } from "passport-local";
 import { container } from "@server/di/container";
 import { Middleware } from "@server/decorators/use";
-import { ControllerException } from "../exceptions/ControllerException";
-import { StatusCodes } from "http-status-codes";
+import { ControllerException } from "@server/exceptions/ControllerException";
 
 function json(params: any) {
   return JSON.parse(JSON.stringify(params));
@@ -38,13 +38,24 @@ passport.use(
           if (user) {
             done(null, json(user));
           } else {
-            done(null, false, {
-              message: "Email or password is incorrect",
-              code: "unauthorized",
-            });
+            done(
+              new ControllerException(
+                "Email or password is incorrect",
+                StatusCodes.UNAUTHORIZED,
+                "unauthorized"
+              )
+            );
           }
         })
-        .catch((error) => done(error));
+        .catch((error) => {
+          done(
+            new ControllerException(
+              error.message,
+              StatusCodes.NOT_IMPLEMENTED,
+              "not_implemented"
+            )
+          );
+        });
     }
   )
 );
@@ -64,33 +75,8 @@ export const actions: Middleware[] = [
   wrapMiddleware(passport.session()),
 ];
 
-export const passportAuth: Middleware = (req, res, next) =>
-  new Promise<void>((resolve, reject) => {
-    passport.authenticate("local", (err: any, user: any, info: any) => {
-      if (err) return reject(err);
-
-      if (!user) {
-        return reject(
-          new ControllerException(
-            info.message,
-            StatusCodes.UNAUTHORIZED,
-            info.code
-          )
-        );
-      }
-
-      req.logIn(user, (error: any) => {
-        if (error) return reject(error);
-        next().then(resolve).catch(reject);
-      });
-    })(req, res);
-  });
-// export const passportAuth: Middleware = (req, res, next) =>
-//   new Promise<void>((resolve, reject) => {
-//     passport.authenticate("local")(req, res, (err?: any) => {
-//       if (err) return reject(err);
-//       next().then(resolve).catch(reject);
-//     });
-//   });
+export const passportAuth: Middleware = wrapMiddleware(
+  passport.authenticate("local")
+);
 
 export default passport;

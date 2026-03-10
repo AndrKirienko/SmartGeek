@@ -39,6 +39,10 @@ export default function LoginPage() {
                   setStatus(res.message);
                   return;
                 }
+                if (res.code === "not_implemented") {
+                  setStatus(res.message);
+                  return;
+                }
               } catch (error) {
                 setStatus("Something went wrong. Please try again.");
               } finally {
