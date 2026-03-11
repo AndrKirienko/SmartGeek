@@ -1,6 +1,6 @@
 import { GET, POST, PUT, DELETE } from "@server/decorators";
 import BaseController from "@utils/BaseController";
-import { saveUserSchema } from "@utils/validation/userSchema";
+import { registerSchema } from "@/utils/validation/authSchema";
 import { idQuerySchema } from "@utils/validation/commonSchemas";
 import { QUERY, BODY } from "@server/decorators/request";
 
@@ -29,7 +29,7 @@ export class UserController extends BaseController {
 
   @POST("/api/users")
   @PUT("/api/users/[id]")
-  @BODY(saveUserSchema)
+  @BODY(registerSchema)
   public save({ body }) {
     return this.di.UserService.save(body);
   }

@@ -1,4 +1,5 @@
 import { Model, DataTypes } from "sequelize";
+import bcrypt from "bcrypt";
 import { IServerContainer } from "@server/di/container";
 import { IModelContainer } from "@server/models/index";
 
@@ -95,8 +96,18 @@ export default ({ database }: IServerContainer) => {
       sequelize: database.sequelize,
       timestamps: false,
       hooks: {
-        beforeUpdate(instance: User) {
+        beforeCreate: async (instance: User) => {
+          if (instance.password) {
+            const salt = await bcrypt.genSalt(10);
+            instance.password = await bcrypt.hash(instance.password, salt);
+          }
+        },
+        beforeUpdate: async (instance: User) => {
           instance.updated_at = Date.now();
+          if (instance.changed("password")) {
+            const salt = await bcrypt.genSalt(10);
+            instance.password = await bcrypt.hash(instance.password, salt);
+          }
         },
       },
     }
