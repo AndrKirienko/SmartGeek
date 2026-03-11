@@ -90,8 +90,6 @@ export default abstract class BaseController extends BaseContext {
 
     return await (this as any)[methodName]({
       ...payload,
-      req,
-      res,
       user: req.user,
       session: req.session,
     });
