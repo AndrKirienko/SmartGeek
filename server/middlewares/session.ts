@@ -37,17 +37,11 @@ export default async function sessionMiddleware(
   await getSession(req, res);
 
   if (req.session && !req.session.regenerate) {
-    req.session.regenerate = (cb: (err?: any) => void) => {
-      cb();
-    };
+    req.session.regenerate = (cb: (err?: any) => void) => cb();
   }
+
   if (req.session && !req.session.save) {
-    req.session.save = (cb: (err?: any) => void) => {
-      req.session
-        .commit()
-        .then(() => cb())
-        .catch((err: any) => cb(err));
-    };
+    req.session.save = (cb: (err?: any) => void) => cb();
   }
 
   await next();
