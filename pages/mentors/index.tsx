@@ -1,57 +1,66 @@
 import { GetServerSideProps } from "next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
+import { useAppDispatch, useAppSelector } from "@store/hooks/redux";
+import { fetchMentor } from "@store/slices/mentorReducer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorsPage({ UserController: { data } }) {
-  const [mentors, setMentors] = useState(data);
-  const [loading, setLoading] = useState(false);
-  const [editingMentor, setEditingMentor] = useState<number | null>(null);
+export default function MentorsPage({ UserController: { data: ssrData } }) {
+  const dispatch = useAppDispatch();
 
+  const { mentors, loading, error } = useAppSelector((state) => state.mentor);
+
+  const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
     email: "",
   });
 
+  useEffect(() => {
+    if (ssrData?.length) {
+      dispatch({ type: "mentor/FETCH_SUCCESS", payload: ssrData });
+    } else {
+      dispatch(fetchMentor());
+    }
+  }, []);
+
   async function refreshMentors() {
-    setLoading(true);
-    const { data } = await MentorsAPI.readAll();
-    setMentors(data as any[]);
-    setLoading(false);
+    dispatch(fetchMentor());
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const error = await MentorsAPI.save({
+    const res = await MentorsAPI.save({
       id: editingMentor ?? undefined,
       ...form,
     });
 
-    if (error.code !== "success") {
+    if (res.code !== "success") {
       alert("Failed to save mentor");
       return;
     }
 
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
-    // await refreshMentors();
+
+    dispatch(fetchMentor());
   }
 
-  async function deleteMentor(id: number | string) {
-    const error = await MentorsAPI.delete(Number(id));
-    if (error.code !== "success") {
+  async function handleDelete(id: number | string) {
+    const res = await MentorsAPI.delete(Number(id));
+    if (res.code !== "success") {
       alert("Failed to delete mentor");
       return;
     }
 
-    // await refreshMentors();
+    dispatch(fetchMentor());
   }
 
   function handleEdit(mentor: any) {
@@ -62,6 +71,8 @@ export default function MentorsPage({ UserController: { data } }) {
     });
     setEditingMentor(mentor.id);
   }
+
+  if (error) return <p>Error: {error}</p>;
 
   return (
     <>
@@ -128,7 +139,7 @@ export default function MentorsPage({ UserController: { data } }) {
             <UserCard
               key={u.id}
               user={u}
-              onDelete={deleteMentor}
+              onDelete={handleDelete}
               onEdit={handleEdit}
             />
           ))}
