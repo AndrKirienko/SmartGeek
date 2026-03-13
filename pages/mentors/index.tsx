@@ -1,66 +1,63 @@
 import { GetServerSideProps } from "next";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { MentorsAPI } from "@utils/api/mentors.api";
-import { useAppDispatch, useAppSelector } from "@store/hooks/redux";
-import { fetchMentor } from "@store/slices/mentorReducer";
+import { useSelector, useDispatch } from "react-redux";
+import { RootState } from "@/store";
+import { CountActionType } from "@/store/slices/counterReducer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorsPage({ UserController: { data: ssrData } }) {
-  const dispatch = useAppDispatch();
+export default function MentorsPage({ UserController: { data } }) {
+  const count = useSelector((state: RootState) => state.count);
+  const dispatch = useDispatch();
 
-  const { mentors, loading, error } = useAppSelector((state) => state.mentor);
-
+  const [mentors, setMentors] = useState(data);
+  const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
+
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
     email: "",
   });
 
-  useEffect(() => {
-    if (ssrData?.length) {
-      dispatch({ type: "mentor/FETCH_SUCCESS", payload: ssrData });
-    } else {
-      dispatch(fetchMentor());
-    }
-  }, []);
-
   async function refreshMentors() {
-    dispatch(fetchMentor());
+    setLoading(true);
+    const { data } = await MentorsAPI.readAll();
+    setMentors(data as any[]);
+    setLoading(false);
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const res = await MentorsAPI.save({
+    const error = await MentorsAPI.save({
       id: editingMentor ?? undefined,
       ...form,
     });
 
-    if (res.code !== "success") {
+    if (error.code !== "success") {
       alert("Failed to save mentor");
       return;
     }
 
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
-
-    dispatch(fetchMentor());
+    // await refreshMentors();
   }
 
-  async function handleDelete(id: number | string) {
-    const res = await MentorsAPI.delete(Number(id));
-    if (res.code !== "success") {
+  async function deleteMentor(id: number | string) {
+    const error = await MentorsAPI.delete(Number(id));
+    if (error.code !== "success") {
       alert("Failed to delete mentor");
       return;
     }
 
-    dispatch(fetchMentor());
+    // await refreshMentors();
   }
 
   function handleEdit(mentor: any) {
@@ -72,8 +69,6 @@ export default function MentorsPage({ UserController: { data: ssrData } }) {
     setEditingMentor(mentor.id);
   }
 
-  if (error) return <p>Error: {error}</p>;
-
   return (
     <>
       <Meta
@@ -81,9 +76,30 @@ export default function MentorsPage({ UserController: { data: ssrData } }) {
         description="Meet the experts at SmartGeek. Get personalized guidance and professional insights from our experienced mentors."
       />
 
-      <div className="container py-10">
+      <div className="container py-12">
+        <div>
+          <div>Count is: {count}</div>
+          <div className="flex gap-4">
+            <button
+              onClick={() => {
+                dispatch({ type: CountActionType.INCREMENT });
+              }}
+              className="w-10 h-10 bg-blue-400 p-2 rounded-lg active:-scale-95 hover:bg-blue-500"
+            >
+              +
+            </button>
+            <button
+              onClick={() => {
+                dispatch({ type: CountActionType.DECREMENT });
+              }}
+              className="w-10 h-10 bg-blue-400 p-2 rounded-lg active:-scale-95 hover:bg-blue-500"
+            >
+              -
+            </button>
+          </div>
+        </div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-3xl">Our Mentors</h2>
+          <h2 className="font-bold text-2xl">Our Mentors</h2>
           <button
             onClick={refreshMentors}
             disabled={loading}
@@ -139,7 +155,7 @@ export default function MentorsPage({ UserController: { data: ssrData } }) {
             <UserCard
               key={u.id}
               user={u}
-              onDelete={handleDelete}
+              onDelete={deleteMentor}
               onEdit={handleEdit}
             />
           ))}

@@ -1,6 +1,6 @@
 import { createStore, applyMiddleware } from "redux";
 import { thunk } from "redux-thunk";
-import { rootReducer } from "./rootReducer";
+import { countReducer } from "./slices/counterReducer";
 
 const composeEnhancers =
   (typeof window !== "undefined" &&
@@ -8,6 +8,8 @@ const composeEnhancers =
   ((f) => f);
 
 export const store = createStore(
-  rootReducer,
+  countReducer,
   composeEnhancers(applyMiddleware(thunk))
 );
+
+export type RootState = ReturnType<typeof store.getState>;
