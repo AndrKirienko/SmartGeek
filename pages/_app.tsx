@@ -1,14 +1,16 @@
-import { Provider } from 'react-redux'
+import { Provider } from "react-redux";
 import "@styles/globals.css";
 import { Layout } from "@components/Layout";
-import { store } from '@/store';
+import { wrapper } from "@store/index";
 
 export default function App({ Component, pageProps }) {
-	return (
-		<Provider store={store}>
-			<Layout>
-				<Component {...pageProps} />
-			</Layout>
-		</Provider>
+  const { store, props } = wrapper.useWrappedStore({ pageProps });
+
+  return (
+    <Provider store={store}>
+      <Layout>
+        <Component {...props.pageProps} />
+      </Layout>
+    </Provider>
   );
 }

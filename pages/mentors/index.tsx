@@ -3,20 +3,30 @@ import { useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
+import { useAppDispatch, useAppSelector } from "@store/hooks/reduxHooks";
+import { mentorsActions } from "@store/slices/mentors/mentorsSlice";
+import {
+  selectMentorsList,
+  selectMentorsLoading,
+} from "@store/slices/mentors/mentorsSelectors";
+
 import { MentorsAPI } from "@utils/api/mentors.api";
-import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "@/store";
-import { CountActionType } from "@/store/slices/counterReducer";
+// import { useSelector, useDispatch } from "react-redux";
+// import { RootState } from "@/store";
+// import { CountActionType } from "@/store/slices/counterReducer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
 
 export default function MentorsPage({ UserController: { data } }) {
-  const count = useSelector((state: RootState) => state.count);
-  const dispatch = useDispatch();
+  // const count = useSelector((state: RootState) => state.count);
+  const dispatch = useAppDispatch();
 
-  const [mentors, setMentors] = useState(data);
-  const [loading, setLoading] = useState(false);
+  const mentors = useAppSelector(selectMentorsList);
+  const loading = useAppSelector(selectMentorsLoading);
+
+  // const [mentors, setMentors] = useState(data);
+  // const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 
   const [form, setForm] = useState({
@@ -25,11 +35,10 @@ export default function MentorsPage({ UserController: { data } }) {
     email: "",
   });
 
+  const displayMentors = mentors.length > 0 ? mentors : data;
+
   async function refreshMentors() {
-    setLoading(true);
-    const { data } = await MentorsAPI.readAll();
-    setMentors(data as any[]);
-    setLoading(false);
+    dispatch(mentorsActions.readMentorsRequest());
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -77,7 +86,7 @@ export default function MentorsPage({ UserController: { data } }) {
       />
 
       <div className="container py-12">
-        <div>
+        {/* <div>
           <div>Count is: {count}</div>
           <div className="flex gap-4">
             <button
@@ -97,7 +106,7 @@ export default function MentorsPage({ UserController: { data } }) {
               -
             </button>
           </div>
-        </div>
+        </div> */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold text-2xl">Our Mentors</h2>
           <button
@@ -151,10 +160,10 @@ export default function MentorsPage({ UserController: { data } }) {
         </p>
 
         <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-          {mentors.map((u) => (
+          {displayMentors.map((m) => (
             <UserCard
-              key={u.id}
-              user={u}
+              key={m.id}
+              user={m}
               onDelete={deleteMentor}
               onEdit={handleEdit}
             />

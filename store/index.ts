@@ -1,15 +1,33 @@
-import { createStore, applyMiddleware } from "redux";
-import { thunk } from "redux-thunk";
-import { countReducer } from "./slices/counterReducer";
+import { configureStore, EnhancedStore } from "@reduxjs/toolkit";
+import { createWrapper } from "next-redux-wrapper";
+import createSagaMiddleware, { Task } from "redux-saga";
+import rootReducer from "@store/rootReducer";
+import { rootSaga } from "@store/rootSaga";
 
-const composeEnhancers =
-  (typeof window !== "undefined" &&
-    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) ||
-  ((f) => f);
+export interface SagaStore extends EnhancedStore {
+  sagaTask: Task;
+}
 
-export const store = createStore(
-  countReducer,
-  composeEnhancers(applyMiddleware(thunk))
-);
+const makeStore = () => {
+  const sagaMiddleware = createSagaMiddleware();
 
-export type RootState = ReturnType<typeof store.getState>;
+  const store = configureStore({
+    reducer: rootReducer,
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),
+    devTools: process.env.NODE_ENV !== "production",
+  });
+
+  (store as SagaStore).sagaTask = sagaMiddleware.run(rootSaga);
+
+  return store;
+};
+
+export type AppStore = ReturnType<typeof makeStore>;
+export type RootState = ReturnType<AppStore["getState"]>;
+export type AppDispatch = AppStore["dispatch"];
+
+export const wrapper = createWrapper<AppStore>(makeStore, {
+  // debug: process.env.NODE_ENV === "development",
+  debug: false,
+});
