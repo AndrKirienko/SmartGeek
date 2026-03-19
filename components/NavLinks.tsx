@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store";
 
 const links = [
   { name: "Home", href: "/" },
@@ -14,7 +12,6 @@ const links = [
 ];
 
 export function NavLinks() {
-  const count = useSelector((state: RootState) => state.count);
   const router = useRouter();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -134,8 +131,6 @@ export function NavLinks() {
         >
           Login
         </Link>
-
-        <div className="text-white">{count}</div>
       </nav>
     </div>
   );

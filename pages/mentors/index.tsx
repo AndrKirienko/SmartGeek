@@ -11,22 +11,16 @@ import {
 } from "@store/slices/mentors/mentorsSelectors";
 
 import { MentorsAPI } from "@utils/api/mentors.api";
-// import { useSelector, useDispatch } from "react-redux";
-// import { RootState } from "@/store";
-// import { CountActionType } from "@/store/slices/counterReducer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
 
 export default function MentorsPage({ UserController: { data } }) {
-  // const count = useSelector((state: RootState) => state.count);
   const dispatch = useAppDispatch();
 
   const mentors = useAppSelector(selectMentorsList);
   const loading = useAppSelector(selectMentorsLoading);
 
-  // const [mentors, setMentors] = useState(data);
-  // const [loading, setLoading] = useState(false);
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 
   const [form, setForm] = useState({
@@ -86,27 +80,6 @@ export default function MentorsPage({ UserController: { data } }) {
       />
 
       <div className="container py-12">
-        {/* <div>
-          <div>Count is: {count}</div>
-          <div className="flex gap-4">
-            <button
-              onClick={() => {
-                dispatch({ type: CountActionType.INCREMENT });
-              }}
-              className="w-10 h-10 bg-blue-400 p-2 rounded-lg active:-scale-95 hover:bg-blue-500"
-            >
-              +
-            </button>
-            <button
-              onClick={() => {
-                dispatch({ type: CountActionType.DECREMENT });
-              }}
-              className="w-10 h-10 bg-blue-400 p-2 rounded-lg active:-scale-95 hover:bg-blue-500"
-            >
-              -
-            </button>
-          </div>
-        </div> */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold text-2xl">Our Mentors</h2>
           <button
