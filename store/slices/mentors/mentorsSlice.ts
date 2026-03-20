@@ -1,15 +1,7 @@
 import { createSlice, createAction, PayloadAction } from "@reduxjs/toolkit";
 
-export interface Mentor {
-  id: number;
-  avatar: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-}
-
 interface MentorsState {
-  list: Mentor[];
+  list: [];
   loading: boolean;
   error: string | null;
 }
@@ -21,9 +13,7 @@ const initialState: MentorsState = {
 };
 
 export const MENTORS_READ_REQUESTED = "MENTORS_READ_REQUEST";
-export const MENTORS_READ_SUCCESS = createAction<Mentor[]>(
-  "MENTORS_READ_SUCCESS"
-);
+export const MENTORS_READ_SUCCESS = createAction<[]>("MENTORS_READ_SUCCESS");
 
 const mentorsSlice = createSlice({
   name: "mentors",
