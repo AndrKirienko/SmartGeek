@@ -13,16 +13,16 @@ const mentorsSlice = createSlice({
   name: "mentors",
   initialState,
   reducers: {
-    readMentorsRequest(state) {
-      state.loading = true;
-      state.error = null;
-    },
     readMentorsFailure(state, action: PayloadAction<string>) {
       state.loading = false;
       state.error = action.payload;
     },
   },
   extraReducers: (builder) => {
+    builder.addCase(MENTORS_READ_REQUESTED, (state) => {
+      state.loading = true;
+      state.error = null;
+    });
     builder.addCase(MENTORS_READ_SUCCESS, (state, action) => {
       state.list = action.payload;
       state.loading = false;
