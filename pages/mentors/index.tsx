@@ -4,7 +4,7 @@ import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/hooks/reduxHooks";
-import { mentorsActions } from "@store/slices/mentors/mentorsSlice";
+import { MENTORS_READ_REQUESTED } from "@store/slices/mentors/mentorsSlice";
 import {
   selectMentorsList,
   selectMentorsLoading,
@@ -31,8 +31,8 @@ export default function MentorsPage({ UserController: { data } }) {
 
   const displayMentors = mentors.length > 0 ? mentors : data;
 
-  async function refreshMentors() {
-    dispatch(mentorsActions.readMentorsRequest());
+  function refreshMentors() {
+    dispatch({ type: MENTORS_READ_REQUESTED, payload: {} });
   }
 
   async function handleSubmit(e: React.FormEvent) {
