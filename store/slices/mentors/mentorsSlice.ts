@@ -1,15 +1,9 @@
 import { createSlice, createAction, PayloadAction } from "@reduxjs/toolkit";
 
-interface MentorsState {
-  list: [];
-  loading: boolean;
-  error: string | null;
-}
-
-const initialState: MentorsState = {
+const initialState = {
   list: [],
   loading: false,
-  error: null,
+  error: null as string,
 };
 
 export const MENTORS_READ_REQUESTED = "MENTORS_READ_REQUEST";
