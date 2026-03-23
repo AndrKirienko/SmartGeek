@@ -8,8 +8,7 @@ import {
   selectMentorsList,
   selectMentorsLoading,
 } from "@store/reducers/mentors";
-
-import { MentorsAPI } from "@utils/api/mentors.api";
+import { xDelete, xSave } from "@utils/xFetch";
 import { actionReadMentorsRequested } from "@store/actions";
 
 export const getServerSideProps: GetServerSideProps =
@@ -38,10 +37,10 @@ export default function MentorsPage({ UserController: { data } }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const error = await MentorsAPI.save({
-      id: editingMentor ?? undefined,
-      ...form,
-    });
+    const error = await xSave(
+      `/api/users${editingMentor ? `/${editingMentor}` : ""}`,
+      { id: editingMentor ?? undefined, ...form }
+    );
 
     if (error.code !== "success") {
       alert("Failed to save mentor");
@@ -54,7 +53,7 @@ export default function MentorsPage({ UserController: { data } }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const error = await MentorsAPI.delete(Number(id));
+    const error = await xDelete(`/api/users/${Number(id)}`);
     if (error.code !== "success") {
       alert("Failed to delete mentor");
       return;

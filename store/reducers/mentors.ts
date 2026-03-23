@@ -1,5 +1,5 @@
 import { take, call, put, fork } from "redux-saga/effects";
-import { MentorsAPI } from "@utils/api/mentors.api";
+import { xRead } from "@utils/xFetch";
 import { RootState } from "@store/index";
 import {
   MENTORS_READ_REQUESTED,
@@ -36,7 +36,7 @@ export function mentorsReducer(
 function* sagaReadMentors() {
   while (true) {
     yield take(MENTORS_READ_REQUESTED);
-    const { data } = yield call([MentorsAPI, MentorsAPI.readAll]);
+    const { data } = yield call(xRead, "/api/users/mentors");
     yield put(actionReadMentorsSuccess(data));
   }
 }
