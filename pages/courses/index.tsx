@@ -4,7 +4,7 @@ import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
-import { CoursesAPI } from "@utils/api/courses.api";
+import { xRead } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["CourseController"]);
@@ -27,7 +27,7 @@ export default function CoursesPage({ CourseController: { data } }) {
   async function refreshCourses() {
     setLoading(true);
 
-    const { data, error } = await CoursesAPI.readAll();
+    const { data, error } = await xRead("/api/courses");
 
     if (error) {
       alert("Failed to refresh courses");
