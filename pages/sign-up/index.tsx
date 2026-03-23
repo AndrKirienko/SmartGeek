@@ -1,7 +1,7 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { AuthAPI } from "@utils/api/auth.api";
+import { xSave } from "@utils/xFetch";
 import Meta from "@components/Meta";
 
 export default function SignUpPage() {
@@ -26,7 +26,7 @@ export default function SignUpPage() {
               { setSubmitting, setErrors, resetForm }
             ) => {
               try {
-                const res = await AuthAPI.register(values);
+                const res = await xSave("/api/sign-up", values);
 
                 if (res.code === "email_already_exists") {
                   setErrors({ email: res.message });

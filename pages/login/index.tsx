@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { AuthAPI } from "@utils/api/auth.api";
+import { xSave } from "@utils/xFetch";
 import Meta from "@components/Meta";
 import Link from "next/link";
 
@@ -26,7 +26,7 @@ export default function LoginPage() {
             ) => {
               try {
                 setStatus(null);
-                const res = await AuthAPI.login(values);
+                const res = await xSave("/api/login", values);
                 if (res.code === "validation_error") {
                   setErrors(res.message);
                   return;
