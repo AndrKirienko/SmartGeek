@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
   selectMentorsList,
   selectMentorsLoading,
-} from "@store/reducers/mentors";
+} from "@store/features/mentors";
 import { xDelete, xSave } from "@utils/xFetch";
 import { actionReadMentorsRequested } from "@store/actions";
 
