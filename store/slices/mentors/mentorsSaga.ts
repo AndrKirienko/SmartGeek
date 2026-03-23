@@ -1,20 +1,13 @@
-import { actionChannel, take, fork, call, put } from "redux-saga/effects";
-import {
-  mentorsActions,
-  MENTORS_READ_REQUESTED,
-} from "@store/slices/mentors/mentorsSlice";
+import { take, call, put, fork } from "redux-saga/effects";
 import { MentorsAPI } from "@utils/api/mentors.api";
+import { actionReadMentorsOk, MENTORS_READ_REQUESTED } from "@store/actions";
 
-function* handleReadMentors(_payload?: unknown) {
-  const { data } = yield call(MentorsAPI.readAll);
-  yield put(mentorsActions.MENTORS_READ_SUCCESS(data));
-}
-
-export function* mentorsSaga() {
-  const requestChannel = yield actionChannel(MENTORS_READ_REQUESTED);
-
+export function* sagaReadMentors() {
   while (true) {
-    const { payload } = yield take(requestChannel);
-    yield fork(handleReadMentors, payload);
+    const { payload } = yield take(MENTORS_READ_REQUESTED);
+    const { data } = yield call([MentorsAPI, MentorsAPI.readAll]);
+    yield put(actionReadMentorsOk(data));
   }
 }
+
+export const mentorsSagas = [fork(sagaReadMentors)];

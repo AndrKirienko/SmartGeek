@@ -3,14 +3,14 @@ import { useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
-import { useAppDispatch, useAppSelector } from "@store/hooks/reduxHooks";
-import { MENTORS_READ_REQUESTED } from "@store/slices/mentors/mentorsSlice";
+import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
   selectMentorsList,
   selectMentorsLoading,
 } from "@store/slices/mentors/mentorsSelectors";
 
 import { MentorsAPI } from "@utils/api/mentors.api";
+import { actionReadMentors } from "@store/actions";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -31,9 +31,9 @@ export default function MentorsPage({ UserController: { data } }) {
 
   const displayMentors = mentors.length > 0 ? mentors : data;
 
-  function refreshMentors() {
-    dispatch({ type: MENTORS_READ_REQUESTED, payload: {} });
-  }
+	function refreshMentors() {
+		dispatch(actionReadMentors());
+	}
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

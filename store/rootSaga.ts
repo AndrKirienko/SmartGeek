@@ -1,6 +1,6 @@
-import { all, fork } from "redux-saga/effects";
-import { mentorsSaga } from "@store/slices/mentors/mentorsSaga";
+import { all } from "redux-saga/effects";
+import { mentorsSagas } from "@store/slices/mentors/mentorsSaga";
 
 export function* rootSaga() {
-  yield all([fork(mentorsSaga)]);
+  yield all([...mentorsSagas]);
 }
