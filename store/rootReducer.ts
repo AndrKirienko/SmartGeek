@@ -1,5 +1,5 @@
 import { combineReducers } from "@reduxjs/toolkit";
-import { mentorsReducer } from "@store/slices/mentors/mentorsReducer";
+import { mentorsReducer } from "@store/reducers/mentors";
 
 const rootReducer = combineReducers({
   mentors: mentorsReducer,

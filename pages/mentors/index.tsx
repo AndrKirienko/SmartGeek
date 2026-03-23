@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
   selectMentorsList,
   selectMentorsLoading,
-} from "@store/slices/mentors/mentorsSelectors";
+} from "@store/reducers/mentors";
 
 import { MentorsAPI } from "@utils/api/mentors.api";
 import { actionReadMentors } from "@store/actions";
@@ -31,9 +31,9 @@ export default function MentorsPage({ UserController: { data } }) {
 
   const displayMentors = mentors.length > 0 ? mentors : data;
 
-	function refreshMentors() {
-		dispatch(actionReadMentors());
-	}
+  function refreshMentors() {
+    dispatch(actionReadMentors());
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
