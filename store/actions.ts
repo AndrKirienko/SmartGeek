@@ -12,9 +12,9 @@ export const MENTORS_READ_REQUESTED = "MENTORS_READ_REQUEST";
 export const MENTORS_READ_SUCCESS = "MENTORS_READ_SUCCESS";
 export const MENTORS_READ_FAILURE = "MENTORS_READ_FAILURE";
 
-export const actionReadMentors = (payload?: any) =>
+export const actionReadMentorsRequested = (payload?: any) =>
   action(MENTORS_READ_REQUESTED, payload);
-export const actionReadMentorsOk = (data: any[]) =>
+export const actionReadMentorsSuccess = (data: any[]) =>
   action(MENTORS_READ_SUCCESS, data);
-export const actionReadMentorsFail = (error: string) =>
+export const actionReadMentorsFailure = (error: string) =>
   action(MENTORS_READ_FAILURE, error);

@@ -10,7 +10,7 @@ import {
 } from "@store/reducers/mentors";
 
 import { MentorsAPI } from "@utils/api/mentors.api";
-import { actionReadMentors } from "@store/actions";
+import { actionReadMentorsRequested } from "@store/actions";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -32,7 +32,7 @@ export default function MentorsPage({ UserController: { data } }) {
   const displayMentors = mentors.length > 0 ? mentors : data;
 
   function refreshMentors() {
-    dispatch(actionReadMentors());
+    dispatch(actionReadMentorsRequested());
   }
 
   async function handleSubmit(e: React.FormEvent) {
