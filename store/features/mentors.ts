@@ -2,9 +2,9 @@ import { take, call, put, fork } from "redux-saga/effects";
 import { xRead } from "@utils/xFetch";
 import { RootState } from "@store/index";
 import {
-  MENTORS_READ_REQUESTED,
-  MENTORS_READ_SUCCESS,
-  MENTORS_READ_FAILURE,
+  MENTORS_READ_PENDING,
+  MENTORS_READ_FULFILLED,
+  MENTORS_READ_REJECTED,
   actionReadMentorsSuccess,
 } from "@store/actions";
 
@@ -19,13 +19,13 @@ export function mentorsReducer(
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
-    case MENTORS_READ_REQUESTED:
+    case MENTORS_READ_PENDING:
       return { ...state, loading: true, error: null };
 
-    case MENTORS_READ_SUCCESS:
+    case MENTORS_READ_FULFILLED:
       return { ...state, loading: false, list: action.payload };
 
-    case MENTORS_READ_FAILURE:
+    case MENTORS_READ_REJECTED:
       return { ...state, loading: false, error: action.payload };
 
     default:
@@ -35,7 +35,7 @@ export function mentorsReducer(
 
 function* sagaReadMentors() {
   while (true) {
-    yield take(MENTORS_READ_REQUESTED);
+    yield take(MENTORS_READ_PENDING);
     const { data } = yield call(xRead, "/api/users/mentors");
     yield put(actionReadMentorsSuccess(data));
   }
