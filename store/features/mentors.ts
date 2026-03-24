@@ -9,9 +9,9 @@ import {
 } from "@store/actions";
 
 const initialState = {
-  list: [],
+  list: [] as any[],
   loading: false,
-  error: null as string,
+  error: null as string | null,
 };
 
 export function mentorsReducer(
