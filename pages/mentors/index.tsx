@@ -9,7 +9,7 @@ import {
   selectMentorsLoading,
 } from "@store/features/mentors";
 import { xDelete, xSave } from "@utils/xFetch";
-import { actionReadMentorsRequested } from "@store/actions";
+import { actionReadMentorsPending } from "@store/actions";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -31,7 +31,7 @@ export default function MentorsPage({ UserController: { data } }) {
   const displayMentors = mentors.length > 0 ? mentors : data;
 
   function refreshMentors() {
-    dispatch(actionReadMentorsRequested());
+    dispatch(actionReadMentorsPending());
   }
 
   async function handleSubmit(e: React.FormEvent) {

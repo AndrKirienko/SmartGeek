@@ -5,7 +5,7 @@ import {
   MENTORS_READ_PENDING,
   MENTORS_READ_FULFILLED,
   MENTORS_READ_REJECTED,
-  actionReadMentorsSuccess,
+  actionReadMentorsFulfilled,
 } from "@store/actions";
 
 const initialState = {
@@ -37,7 +37,7 @@ function* sagaReadMentors() {
   while (true) {
     yield take(MENTORS_READ_PENDING);
     const { data } = yield call(xRead, "/api/users/mentors");
-    yield put(actionReadMentorsSuccess(data));
+    yield put(actionReadMentorsFulfilled(data));
   }
 }
 
