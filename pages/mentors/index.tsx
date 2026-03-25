@@ -5,11 +5,12 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
+  actionReadMentorsPending,
+  selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
 } from "@store/features/mentors";
 import { xDelete, xSave } from "@utils/xFetch";
-import { actionReadMentorsPending } from "@store/features/mentors";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -19,6 +20,7 @@ export default function MentorsPage({ UserController: { data } }) {
 
   const mentors = useAppSelector(selectMentorsList);
   const loading = useAppSelector(selectMentorsLoading);
+  const error = useAppSelector(selectMentorsError);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 
@@ -80,7 +82,10 @@ export default function MentorsPage({ UserController: { data } }) {
 
       <div className="container py-12">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-2xl">Our Mentors</h2>
+          <h2 className="font-bold text-2xl">
+            <span>Our Mentors</span>
+            {error && <span className="ml-3">{error}</span>}
+          </h2>
           <button
             onClick={refreshMentors}
             disabled={loading}
