@@ -1,11 +1,12 @@
 import { GetServerSideProps } from "next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
   actionReadMentorsPending,
+  actionReadMentorsFulfilled,
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
@@ -22,6 +23,10 @@ export default function MentorsPage({ UserController: { data } }) {
   const loading = useAppSelector(selectMentorsLoading);
   const error = useAppSelector(selectMentorsError);
 
+  useEffect(() => {
+    dispatch(actionReadMentorsFulfilled(data));
+  }, []);
+
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
 
   const [form, setForm] = useState({
@@ -29,8 +34,6 @@ export default function MentorsPage({ UserController: { data } }) {
     last_name: "",
     email: "",
   });
-
-  const displayMentors = mentors.length > 0 ? mentors : data;
 
   function refreshMentors() {
     dispatch(actionReadMentorsPending());
@@ -137,7 +140,7 @@ export default function MentorsPage({ UserController: { data } }) {
         </p>
 
         <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-          {displayMentors.map((m) => (
+          {mentors.map((m) => (
             <UserCard
               key={m.id}
               user={m}
