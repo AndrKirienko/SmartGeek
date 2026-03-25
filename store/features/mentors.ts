@@ -31,8 +31,12 @@ export function mentorsReducer(
 function* sagaReadMentors() {
   while (true) {
     yield take(MENTORS_READ_PENDING);
-    const { data } = yield call(xRead, "/api/users/mentors");
-    yield put(actionReadMentorsFulfilled(data));
+    try {
+      const { data } = yield call(xRead, "/api/users/mentors");
+      yield put(actionReadMentorsFulfilled(data));
+    } catch (error: any) {
+      yield put(actionReadMentorsRejected(error.message));
+    }
   }
 }
 
