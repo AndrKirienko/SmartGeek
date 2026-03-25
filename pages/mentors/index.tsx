@@ -13,7 +13,6 @@ import {
   selectMentorsList,
   selectMentorsLoading,
 } from "@store/features/mentors";
-import { xSave } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
