@@ -1,5 +1,5 @@
 import { take, call, put, fork } from "redux-saga/effects";
-import { xDelete, xRead } from "@utils/xFetch";
+import { xDelete, xRead, xSave } from "@utils/xFetch";
 import { RootState } from "@store/index";
 import { action } from "@store/actions";
 
@@ -14,6 +14,20 @@ export function mentorsReducer(
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
+    //SAVE
+    case MENTORS_SAVE_PENDING:
+      return { ...state, loading: true, error: null };
+    case MENTORS_SAVE_FULFILLED:
+      return {
+        ...state,
+        loading: false,
+        list: state.list.map((mentor) =>
+          mentor.id === action.payload.id ? action.payload : mentor
+        ),
+      };
+    case MENTORS_SAVE_REJECTED:
+      return { ...state, loading: false, error: action.payload };
+
     // READ
     case MENTORS_READ_PENDING:
       return { ...state, loading: true, error: null };
@@ -36,6 +50,18 @@ export function mentorsReducer(
 
     default:
       return state;
+  }
+}
+
+function* sagaSaveMentors() {
+  while (true) {
+    const { payload } = yield take(MENTORS_SAVE_PENDING);
+    try {
+      const { data } = yield call(xSave, `/api/users/${payload.id}`, payload);
+      yield put(actionSaveMentorsFulfilled(data));
+    } catch (error: any) {
+      yield put(actionSaveMentorsRejected(error.message));
+    }
   }
 }
 
@@ -63,7 +89,23 @@ function* sagaDeleteMentor() {
   }
 }
 
-export const mentorsSagas = [fork(sagaReadMentors), fork(sagaDeleteMentor)];
+export const mentorsSagas = [
+  fork(sagaSaveMentors),
+  fork(sagaReadMentors),
+  fork(sagaDeleteMentor),
+];
+
+//------SAVE------
+export const MENTORS_SAVE_PENDING = "MENTORS_SAVE_PENDING";
+export const MENTORS_SAVE_FULFILLED = "MENTORS_SAVE_FULFILLED";
+export const MENTORS_SAVE_REJECTED = "MENTORS_SAVE_REJECTED";
+
+export const actionSaveMentorsPending = (payload: any) =>
+  action(MENTORS_SAVE_PENDING, payload);
+export const actionSaveMentorsFulfilled = (payload: any) =>
+  action(MENTORS_SAVE_FULFILLED, payload);
+export const actionSaveMentorsRejected = (error: string) =>
+  action(MENTORS_SAVE_REJECTED, error);
 
 //------READ------
 export const MENTORS_READ_FULFILLED = "MENTORS_READ_FULFILLED";

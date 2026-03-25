@@ -5,6 +5,7 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
+	actionSaveMentorsPending,
   actionReadMentorsPending,
   actionDeleteMentorsPending,
   actionReadMentorsFulfilled,
@@ -43,19 +44,15 @@ export default function MentorsPage({ UserController: { data } }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const error = await xSave(`/api/users/${editingMentor}`, {
-      id: editingMentor,
-      ...form,
-    });
+		if (!editingMentor) return;
 
-    if (error.code !== "success") {
-      alert("Failed to save mentor");
-      return;
-    }
+    dispatch(actionSaveMentorsPending({
+      id: editingMentor,
+      ...form
+    }));
 
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
-    // await refreshMentors();
   }
 
   async function deleteMentor(id: number | string) {
@@ -125,7 +122,7 @@ export default function MentorsPage({ UserController: { data } }) {
             type="submit"
             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
           >
-            Update Mentor
+            {loading ? "Saving..." : "Update Mentor"}
           </button>
         </form>
 
