@@ -12,13 +12,15 @@ export async function xFetch(url: string, options: any = {}): Promise<any> {
     body: body ? JSON.stringify(body) : undefined,
   });
 
+  const result = await res.json();
+
   if (!res.ok) {
-    return res.json();
+    throw result;
   }
 
   if (res.status === StatusCodes.NO_CONTENT) return null;
 
-  return res.json();
+  return result;
 }
 
 export function xRead(url: string) {
