@@ -6,12 +6,13 @@ import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
   actionReadMentorsPending,
+  actionDeleteMentorsPending,
   actionReadMentorsFulfilled,
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
 } from "@store/features/mentors";
-import { xDelete, xSave } from "@utils/xFetch";
+import { xSave } from "@utils/xFetch";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -58,13 +59,7 @@ export default function MentorsPage({ UserController: { data } }) {
   }
 
   async function deleteMentor(id: number | string) {
-    const error = await xDelete(`/api/users/${Number(id)}`);
-    if (error.code !== "success") {
-      alert("Failed to delete mentor");
-      return;
-    }
-
-    // await refreshMentors();
+    dispatch(actionDeleteMentorsPending(id));
   }
 
   function handleEdit(mentor: any) {
