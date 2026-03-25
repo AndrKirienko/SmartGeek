@@ -9,7 +9,7 @@ import {
   selectMentorsLoading,
 } from "@store/features/mentors";
 import { xDelete, xSave } from "@utils/xFetch";
-import { actionReadMentorsPending } from "@store/actions";
+import { actionReadMentorsPending } from "@store/features/mentors";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);

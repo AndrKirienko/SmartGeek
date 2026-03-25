@@ -1,12 +1,7 @@
 import { take, call, put, fork } from "redux-saga/effects";
 import { xRead } from "@utils/xFetch";
 import { RootState } from "@store/index";
-import {
-  MENTORS_READ_PENDING,
-  MENTORS_READ_FULFILLED,
-  MENTORS_READ_REJECTED,
-  actionReadMentorsFulfilled,
-} from "@store/actions";
+import { action } from "@store/actions";
 
 const initialState = {
   list: [] as any[],
@@ -42,6 +37,18 @@ function* sagaReadMentors() {
 }
 
 export const mentorsSagas = [fork(sagaReadMentors)];
+
+//------READ------
+export const MENTORS_READ_FULFILLED = "MENTORS_READ_FULFILLED";
+export const MENTORS_READ_REJECTED = "MENTORS_READ_REJECTED";
+export const MENTORS_READ_PENDING = "MENTORS_READ_PENDING";
+
+export const actionReadMentorsPending = (payload?: any) =>
+  action(MENTORS_READ_PENDING, payload);
+export const actionReadMentorsFulfilled = (data: any[]) =>
+  action(MENTORS_READ_FULFILLED, data);
+export const actionReadMentorsRejected = (error: string) =>
+  action(MENTORS_READ_REJECTED, error);
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;
