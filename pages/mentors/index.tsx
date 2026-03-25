@@ -43,10 +43,10 @@ export default function MentorsPage({ UserController: { data } }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const error = await xSave(
-      `/api/users${editingMentor ? `/${editingMentor}` : ""}`,
-      { id: editingMentor ?? undefined, ...form }
-    );
+    const error = await xSave(`/api/users/${editingMentor}`, {
+      id: editingMentor,
+      ...form,
+    });
 
     if (error.code !== "success") {
       alert("Failed to save mentor");
@@ -125,7 +125,7 @@ export default function MentorsPage({ UserController: { data } }) {
             type="submit"
             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
           >
-            {editingMentor ? "Update Mentor" : "Create Mentor"}
+            Update Mentor
           </button>
         </form>
 
