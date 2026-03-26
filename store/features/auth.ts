@@ -17,33 +17,8 @@ export function authReducer(
 ) {
   switch (action.type) {
     // LOGIN
+    // SIGN_UP
     case LOGIN_PENDING:
-      return {
-        ...state,
-        loading: true,
-        error: null,
-        code: null,
-        message: null,
-      };
-    case LOGIN_FULFILLED:
-      return {
-        ...state,
-        loading: false,
-        user: action.payload.data,
-        code: action.payload.code,
-        error: null,
-        message: action.payload.message,
-      };
-    case LOGIN_REJECTED:
-      return {
-        ...state,
-        loading: false,
-        code: action.payload.code,
-        error: action.payload.message,
-        message: action.payload.message,
-      };
-
-    //SIGN_UP
     case SIGN_UP_PENDING:
       return {
         ...state,
@@ -52,6 +27,7 @@ export function authReducer(
         code: null,
         message: null,
       };
+    case LOGIN_FULFILLED:
     case SIGN_UP_FULFILLED:
       return {
         ...state,
@@ -61,6 +37,7 @@ export function authReducer(
         error: null,
         message: action.payload.message,
       };
+    case LOGIN_REJECTED:
     case SIGN_UP_REJECTED:
       return {
         ...state,
@@ -92,7 +69,7 @@ function* sagaSignUp() {
     const { payload } = yield take(SIGN_UP_PENDING);
     try {
       const result = yield call(xSave, "/api/sign-up", payload);
-      yield put(actionLoginFulfilled(result));
+      yield put(actionSignUpFulfilled(result));
     } catch (error: any) {
       yield put(actionSignUpRejected(error));
     }
