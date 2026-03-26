@@ -16,8 +16,9 @@ export function mentorsReducer(
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
-    //SAVE
     case MENTOR_SAVE_PENDING:
+    case MENTORS_READ_PENDING:
+    case MENTOR_DELETE_PENDING:
       return {
         ...state,
         loading: true,
@@ -25,6 +26,19 @@ export function mentorsReducer(
         code: null,
         message: null,
       };
+
+    case MENTOR_SAVE_REJECTED:
+    case MENTORS_READ_REJECTED:
+    case MENTOR_DELETE_REJECTED:
+      return {
+        ...state,
+        loading: false,
+        error: action.payload.message,
+        code: action.payload.code,
+        message: action.payload.message,
+      };
+
+    //SAVE
     case MENTOR_SAVE_FULFILLED:
       return {
         ...state,
@@ -36,24 +50,8 @@ export function mentorsReducer(
         error: null,
         message: action.payload.message,
       };
-    case MENTOR_SAVE_REJECTED:
-      return {
-        ...state,
-        loading: false,
-        error: action.payload.message,
-        code: action.payload.code,
-        message: action.payload.message,
-      };
 
     // READ
-    case MENTORS_READ_PENDING:
-      return {
-        ...state,
-        loading: true,
-        error: null,
-        code: null,
-        message: null,
-      };
     case MENTORS_READ_FULFILLED:
       return {
         ...state,
@@ -63,24 +61,8 @@ export function mentorsReducer(
         error: null,
         message: action.payload.message,
       };
-    case MENTORS_READ_REJECTED:
-      return {
-        ...state,
-        loading: false,
-        error: action.payload.message,
-        code: action.payload.code,
-        message: action.payload.message,
-      };
 
     //DELETE
-    case MENTOR_DELETE_PENDING:
-      return {
-        ...state,
-        loading: true,
-        error: null,
-        code: null,
-        message: null,
-      };
     case MENTOR_DELETE_FULFILLED:
       return {
         ...state,
@@ -88,14 +70,6 @@ export function mentorsReducer(
         list: state.list.filter((mentor) => mentor.id !== action.payload.id),
         code: action.payload.code,
         error: null,
-        message: action.payload.message,
-      };
-    case MENTOR_DELETE_REJECTED:
-      return {
-        ...state,
-        loading: false,
-        error: action.payload.message,
-        code: action.payload.code,
         message: action.payload.message,
       };
 
