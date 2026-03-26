@@ -5,7 +5,7 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-	actionSaveMentorPending,
+  actionSaveMentorPending,
   actionReadMentorsPending,
   actionDeleteMentorPending,
   actionReadMentorsFulfilled,
@@ -17,7 +17,7 @@ import {
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
 
-export default function MentorsPage({ UserController: { data } }) {
+export default function MentorsPage({ UserController: data }) {
   const dispatch = useAppDispatch();
 
   const mentors = useAppSelector(selectMentorsList);
@@ -43,10 +43,10 @@ export default function MentorsPage({ UserController: { data } }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-		if (!editingMentor) return;
+    if (!editingMentor) return;
 
     dispatch(actionSaveMentorPending({
-      id: editingMentor,
+        id: editingMentor,
       ...form
     }));
 
