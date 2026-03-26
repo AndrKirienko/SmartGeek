@@ -9,7 +9,7 @@ import {
   actionReadCoursesFulfilled,
   actionReadCoursesPending,
   selectCoursesList,
-	selectCoursesLoading,
+  selectCoursesLoading,
 } from "@store/features/courses";
 
 export const getServerSideProps: GetServerSideProps =
@@ -19,10 +19,10 @@ export default function CoursesPage({ CourseController: { data } }) {
   const dispatch = useAppDispatch();
 
   const courses = useAppSelector(selectCoursesList);
-	const loading = useAppSelector(selectCoursesLoading)
+  const loading = useAppSelector(selectCoursesLoading);
 
   useEffect(() => {
-    dispatch(actionReadCoursesFulfilled(data));
+    dispatch(actionReadCoursesFulfilled({ data }));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
