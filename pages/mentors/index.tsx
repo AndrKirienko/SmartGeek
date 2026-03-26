@@ -5,7 +5,7 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-	actionSaveMentorsPending,
+	actionSaveMentorPending,
   actionReadMentorsPending,
   actionDeleteMentorsPending,
   actionReadMentorsFulfilled,
@@ -45,7 +45,7 @@ export default function MentorsPage({ UserController: { data } }) {
 
 		if (!editingMentor) return;
 
-    dispatch(actionSaveMentorsPending({
+    dispatch(actionSaveMentorPending({
       id: editingMentor,
       ...form
     }));
