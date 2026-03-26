@@ -1,57 +1,61 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
-import { xRead } from "@utils/xFetch";
+import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import {
+  actionReadCoursesFulfilled,
+  actionReadCoursesPending,
+  selectCoursesList,
+	selectCoursesLoading,
+} from "@store/features/courses";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["CourseController"]);
 
 export default function CoursesPage({ CourseController: { data } }) {
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
-  const [coursesState, setCoursesState] = useState(data);
-  const [loading, setLoading] = useState(false);
+  const dispatch = useAppDispatch();
 
-  const categories = useMemo(() => {
-    const unique = new Map(
-      coursesState
-        .filter((c) => c.Category)
-        .map((c) => [c.Category.id, c.Category])
-    );
+  const courses = useAppSelector(selectCoursesList);
+	const loading = useAppSelector(selectCoursesLoading)
 
-    return [...unique.values()];
-  }, [coursesState]);
+  useEffect(() => {
+    dispatch(actionReadCoursesFulfilled(data));
+  }, []);
+
+  // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
+  // const [coursesState, setCoursesState] = useState(data);
+
+  // const categories = useMemo(() => {
+  //   const unique = new Map(
+  //     coursesState
+  //       .filter((c) => c.Category)
+  //       .map((c) => [c.Category.id, c.Category])
+  //   );
+
+  //   return [...unique.values()];
+  // }, [coursesState]);
 
   async function refreshCourses() {
-    setLoading(true);
-
-    const { data, error } = await xRead("/api/courses");
-
-    if (error) {
-      alert("Failed to refresh courses");
-    } else {
-      setCoursesState(data as any[]);
-    }
-
-    setLoading(false);
+    dispatch(actionReadCoursesPending());
   }
 
-  const toggleCategory = (id: number) => {
-    setSelectedCategoryIds((prev) =>
-      prev.includes(id) ? prev.filter((catId) => catId !== id) : [...prev, id]
-    );
-  };
+  // const toggleCategory = (id: number) => {
+  //   setSelectedCategoryIds((prev) =>
+  //     prev.includes(id) ? prev.filter((catId) => catId !== id) : [...prev, id]
+  //   );
+  // };
 
-  const resetFilters = () => setSelectedCategoryIds([]);
-  const filteredCourses = useMemo(() => {
-    if (selectedCategoryIds.length === 0) return coursesState;
+  // const resetFilters = () => setSelectedCategoryIds([]);
+  // const filteredCourses = useMemo(() => {
+  //   if (selectedCategoryIds.length === 0) return coursesState;
 
-    return coursesState.filter((course: any) =>
-      selectedCategoryIds.includes(course.category_id)
-    );
-  }, [selectedCategoryIds, coursesState]);
+  //   return coursesState.filter((course: any) =>
+  //     selectedCategoryIds.includes(course.category_id)
+  //   );
+  // }, [selectedCategoryIds, coursesState]);
 
   return (
     <>
@@ -68,7 +72,7 @@ export default function CoursesPage({ CourseController: { data } }) {
           </button>
         </div>
 
-        <section className="mb-12">
+        {/* <section className="mb-12">
           <p className="text-xl font-bold text-gray-900 mt-10 mb-6">
             Popular Categories
           </p>
@@ -91,26 +95,26 @@ export default function CoursesPage({ CourseController: { data } }) {
                 </div>
               ))}
           </div>
-        </section>
+        </section> */}
 
         <section className="mt-10">
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-lg font-medium">
-              Found {filteredCourses.length} courses
+              Found {courses.length} courses
             </h3>
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
-            {filteredCourses.map((c: any) => (
+            {courses.map((c: any) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>
 
-          {filteredCourses.length === 0 && (
+          {/* {courses.length === 0 && (
             <div className="text-center py-20 text-gray-500">
               No courses found in selected categories.
             </div>
-          )}
+          )} */}
         </section>
       </div>
     </>
