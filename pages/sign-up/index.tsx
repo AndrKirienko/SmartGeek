@@ -1,11 +1,23 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import Link from "next/link";
+import { useEffect } from "react";
 import { useRouter } from "next/router";
-import { xSave } from "@utils/xFetch";
 import Meta from "@components/Meta";
+import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import {
+  actionSignUpPending,
+  selectAuthCode,
+  selectAuthError,
+  selectAuthLoading,
+} from "@store/features/auth";
 
 export default function SignUpPage() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const loading = useAppSelector(selectAuthLoading);
+  const error = useAppSelector(selectAuthError);
+  const code = useAppSelector(selectAuthCode);
 
   return (
     <>
@@ -21,100 +33,101 @@ export default function SignUpPage() {
               email: "",
               password: "",
             }}
-            onSubmit={async (
-              values,
-              { setSubmitting, setErrors, resetForm }
-            ) => {
-              try {
-                const res = await xSave("/api/sign-up", values);
-
-                if (res.code === "email_already_exists") {
-                  setErrors({ email: res.message });
-                  return;
-                }
-
-                if (res.code === "validation_error") {
-                  setErrors(res.message);
-                  return;
-                }
-                if (res.code === "success") {
-                  resetForm();
-                  router.push("/");
-                }
-              } finally {
-                setSubmitting(false);
-              }
+            onSubmit={(values, { setSubmitting }) => {
+              dispatch(actionSignUpPending(values));
+              setSubmitting(false);
             }}
           >
-            {({ isSubmitting }) => (
-              <Form className="flex flex-col gap-6 bg-white p-6 rounded-lg shadow-md text-left">
-                <div className="relative">
-                  <label className="text-gray-700">First Name</label>
-                  <Field
-                    name="first_name"
-                    placeholder="John"
-                    className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
-                  />
-                  <ErrorMessage
-                    name="first_name"
-                    component="div"
-                    className="text-red-500 text-xs absolute"
-                  />
-                </div>
+            {({ setErrors, resetForm }) => {
+              useEffect(() => {
+                if (!code) return;
 
-                <div className="relative">
-                  <label className="text-gray-700">Last Name</label>
-                  <Field
-                    name="last_name"
-                    placeholder="Doe"
-                    className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
-                  />
-                  <ErrorMessage
-                    name="last_name"
-                    component="div"
-                    className="text-red-500 text-xs absolute"
-                  />
-                </div>
+                if (code === "success") {
+                  resetForm();
+                  router.push("/");
+                  return;
+                }
 
-                <div className="relative">
-                  <label className="text-gray-700">Email</label>
-                  <Field
-                    name="email"
-                    type="email"
-                    placeholder="user@example.com"
-                    className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
-                  />
-                  <ErrorMessage
-                    name="email"
-                    component="div"
-                    className="text-red-500 text-xs absolute"
-                  />
-                </div>
+                if (code === "validation_error") {
+                  setErrors(error as Record<string, string>);
+                  return;
+                }
 
-                <div className="relative">
-                  <label className="text-gray-700">Password</label>
-                  <Field
-                    name="password"
-                    type="password"
-                    placeholder="Enter your password"
-                    className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
-                  />
-                  <ErrorMessage
-                    name="password"
-                    component="div"
-                    className="text-red-500 text-xs absolute"
-                  />
-                </div>
+                if (code === "email_already_exists") {
+                  setErrors({ email: error as string });
+                }
+              }, [code]);
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg mt-2 disabled:bg-gray-400"
-                >
-                  {isSubmitting ? "Creating account..." : "Sign up"}
-                </button>
-              </Form>
-            )}
+              return (
+                <Form className="flex flex-col gap-6 bg-white p-6 rounded-lg shadow-md text-left">
+                  <div className="relative">
+                    <label className="text-gray-700">First Name</label>
+                    <Field
+                      name="first_name"
+                      placeholder="John"
+                      className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
+                    />
+                    <ErrorMessage
+                      name="first_name"
+                      component="div"
+                      className="text-red-500 text-xs absolute"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <label className="text-gray-700">Last Name</label>
+                    <Field
+                      name="last_name"
+                      placeholder="Doe"
+                      className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
+                    />
+                    <ErrorMessage
+                      name="last_name"
+                      component="div"
+                      className="text-red-500 text-xs absolute"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <label className="text-gray-700">Email</label>
+                    <Field
+                      name="email"
+                      type="email"
+                      placeholder="user@example.com"
+                      className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
+                    />
+                    <ErrorMessage
+                      name="email"
+                      component="div"
+                      className="text-red-500 text-xs absolute"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <label className="text-gray-700">Password</label>
+                    <Field
+                      name="password"
+                      type="password"
+                      placeholder="Enter your password"
+                      className="w-full mt-1 border border-gray-300 rounded-lg px-4 py-2"
+                    />
+                    <ErrorMessage
+                      name="password"
+                      component="div"
+                      className="text-red-500 text-xs absolute"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg mt-2 disabled:bg-gray-400"
+                  >
+                    {loading ? "Creating account..." : "Sign up"}
+                  </button>
+                </Form>
+              );
+            }}
           </Formik>
 
           <p className="mt-4 text-gray-500">

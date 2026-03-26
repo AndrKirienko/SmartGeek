@@ -43,6 +43,33 @@ export function authReducer(
         message: action.payload.message,
       };
 
+    //SIGN_UP
+    case SIGN_UP_PENDING:
+      return {
+        ...state,
+        loading: true,
+        error: null,
+        code: null,
+        message: null,
+      };
+    case SIGN_UP_FULFILLED:
+      return {
+        ...state,
+        loading: false,
+        user: action.payload.data,
+        code: action.payload.code,
+        error: null,
+        message: action.payload.message,
+      };
+    case SIGN_UP_REJECTED:
+      return {
+        ...state,
+        loading: false,
+        code: action.payload.code,
+        error: action.payload.message,
+        message: action.payload.message,
+      };
+
     default:
       return state;
   }
@@ -60,7 +87,19 @@ function* sagaLogin() {
   }
 }
 
-export const authSagas = [fork(sagaLogin)];
+function* sagaSignUp() {
+  while (true) {
+    const { payload } = yield take(SIGN_UP_PENDING);
+    try {
+      const result = yield call(xSave, "/api/sign-up", payload);
+      yield put(actionLoginFulfilled(result));
+    } catch (error: any) {
+      yield put(actionSignUpRejected(error));
+    }
+  }
+}
+
+export const authSagas = [fork(sagaLogin), fork(sagaSignUp)];
 
 //------LOGIN------
 export const LOGIN_PENDING = "LOGIN_PENDING";
@@ -73,6 +112,18 @@ export const actionLoginFulfilled = (payload: any) =>
   action(LOGIN_FULFILLED, payload);
 export const actionLoginRejected = (error: any) =>
   action(LOGIN_REJECTED, error);
+
+//------SIGN_UP------
+export const SIGN_UP_PENDING = "SIGN_UP_PENDING";
+export const SIGN_UP_FULFILLED = "SIGN_UP_FULFILLED";
+export const SIGN_UP_REJECTED = "SIGN_UP_REJECTED";
+
+export const actionSignUpPending = (payload: any) =>
+  action(SIGN_UP_PENDING, payload);
+export const actionSignUpFulfilled = (payload: any) =>
+  action(SIGN_UP_FULFILLED, payload);
+export const actionSignUpRejected = (payload: any) =>
+  action(SIGN_UP_REJECTED, payload);
 
 export const selectAuthUser = (state: RootState) => state.auth.user;
 export const selectAuthLoading = (state: RootState) => state.auth.loading;
