@@ -37,15 +37,15 @@ export function mentorsReducer(
       return { ...state, loading: false, error: action.payload };
 
     //DELETE
-    case MENTORS_DELETE_PENDING:
+    case MENTOR_DELETE_PENDING:
       return { ...state, loading: true, error: null };
-    case MENTORS_DELETE_FULFILLED:
+    case MENTOR_DELETE_FULFILLED:
       return {
         ...state,
         loading: false,
         list: state.list.filter((mentor) => mentor.id !== action.payload),
       };
-    case MENTORS_DELETE_REJECTED:
+    case MENTOR_DELETE_REJECTED:
       return { ...state, loading: false, error: action.payload };
 
     default:
@@ -79,12 +79,12 @@ function* sagaReadMentors() {
 
 function* sagaDeleteMentor() {
   while (true) {
-    const { payload } = yield take(MENTORS_DELETE_PENDING);
+    const { payload } = yield take(MENTOR_DELETE_PENDING);
     try {
       yield call(xDelete, `/api/users/${payload}`);
-      yield put(actionDeleteMentorsFulfilled(payload));
+      yield put(actionDeleteMentorFulfilled(payload));
     } catch (error: any) {
-      yield put(actionDeleteMentorsRejected(error.message));
+      yield put(actionDeleteMentorRejected(error.message));
     }
   }
 }
@@ -120,16 +120,16 @@ export const actionReadMentorsRejected = (error: string) =>
   action(MENTORS_READ_REJECTED, error);
 
 //------DELETE------
-export const MENTORS_DELETE_PENDING = "MENTORS_DELETE_PENDING";
-export const MENTORS_DELETE_FULFILLED = "MENTORS_DELETE_FULFILLED";
-export const MENTORS_DELETE_REJECTED = "MENTORS_DELETE_REJECTED";
+export const MENTOR_DELETE_PENDING = "MENTOR_DELETE_PENDING";
+export const MENTOR_DELETE_FULFILLED = "MENTOR_DELETE_FULFILLED";
+export const MENTOR_DELETE_REJECTED = "MENTOR_DELETE_REJECTED";
 
-export const actionDeleteMentorsPending = (payload: string | number) =>
-  action(MENTORS_DELETE_PENDING, payload);
-export const actionDeleteMentorsFulfilled = (payload: string | number) =>
-  action(MENTORS_DELETE_FULFILLED, payload);
-export const actionDeleteMentorsRejected = (error: string) =>
-  action(MENTORS_DELETE_REJECTED, error);
+export const actionDeleteMentorPending = (payload: string | number) =>
+  action(MENTOR_DELETE_PENDING, payload);
+export const actionDeleteMentorFulfilled = (payload: string | number) =>
+  action(MENTOR_DELETE_FULFILLED, payload);
+export const actionDeleteMentorRejected = (error: string) =>
+  action(MENTOR_DELETE_REJECTED, error);
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;

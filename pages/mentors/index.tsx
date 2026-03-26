@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
 	actionSaveMentorPending,
   actionReadMentorsPending,
-  actionDeleteMentorsPending,
+  actionDeleteMentorPending,
   actionReadMentorsFulfilled,
   selectMentorsError,
   selectMentorsList,
@@ -55,7 +55,7 @@ export default function MentorsPage({ UserController: { data } }) {
   }
 
   async function deleteMentor(id: number | string) {
-    dispatch(actionDeleteMentorsPending(id));
+    dispatch(actionDeleteMentorPending(id));
   }
 
   function handleEdit(mentor: any) {
