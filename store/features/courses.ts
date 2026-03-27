@@ -26,7 +26,6 @@ export function coursesReducer(
         message: null,
       };
     case COURSES_READ_FULFILLED:
-      console.log(action);
       return {
         ...state,
         loading: false,
