@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import { actionLogoutPending, selectAuthUser } from "@store/features/auth";
 
 const links = [
   { name: "Home", href: "/" },
@@ -13,8 +15,11 @@ const links = [
 
 export function NavLinks() {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const dispatch = useAppDispatch();
 
+  const user = useAppSelector(selectAuthUser);
+
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -25,6 +30,13 @@ export function NavLinks() {
   const close = (): void => {
     setIsOpen(false);
   };
+
+  function handleLogout(): void {
+    close();
+    dispatch(actionLogoutPending({}));
+    router.push("/");
+    return;
+  }
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -123,14 +135,29 @@ export function NavLinks() {
           </Link>
         ))}
 
-        <Link
-          key={"login"}
+        {user ? (
+          <>
+            <h3 className="px-3 py-1 flex gap-1 text-gray-800 sm:text-white items-center sm:text-xl font-medium">
+              <span>{user.first_name}</span>
+              <span>{user.last_name}</span>
+            </h3>
+            <button
+              onClick={handleLogout}
+              className="block border-t border-gray-300 sm:border-none text-gray-800 text-start sm:bg-red-500 sm:text-white w-full sm:rounded-lg px-3 py-1 hover:bg-red-400 hover:text-white sm:inline-block sm:w-auto flex sm:items-center sm:justify-center"
+            >
+              Logout
+            </button>
+          </>
+        ) : (
+          <Link
+					key={"login"}
           href={"/login"}
-          onClick={close}
-          className="block border-t border-gray-300 sm:border-none text-gray-800 text-start sm:bg-indigo-500 sm:text-white w-full sm:rounded-lg px-3 py-1 hover:bg-indigo-400 hover:text-white sm:inline-block sm:w-auto flex sm:items-center sm:justify-center"
-        >
-          Login
-        </Link>
+            onClick={close}
+            className="block border-t border-gray-300 sm:border-none text-gray-800 text-start sm:bg-indigo-500 sm:text-white w-full sm:rounded-lg px-3 py-1 hover:bg-indigo-400 hover:text-white sm:inline-block sm:w-auto flex sm:items-center sm:justify-center"
+          >
+            Login
+          </Link>
+        )}
       </nav>
     </div>
   );
