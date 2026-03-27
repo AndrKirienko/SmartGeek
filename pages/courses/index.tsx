@@ -23,17 +23,17 @@ export const getServerSideProps: GetServerSideProps =
   ]);
 
 export default function CoursesPage({
-  CourseController: data,
+  CourseController: coursesData,
   CategoryController: categoriesData,
 }) {
   const dispatch = useAppDispatch();
   const courses = useAppSelector(selectCoursesList);
-  const loading = useAppSelector(selectCoursesLoading);
+  const coursesLoading = useAppSelector(selectCoursesLoading);
 
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch(actionReadCoursesFulfilled(data));
+    dispatch(actionReadCoursesFulfilled(coursesData));
     dispatch(actionReadCategoriesFulfilled(categoriesData));
   }, []);
 
@@ -77,10 +77,10 @@ export default function CoursesPage({
           <h2 className="text-3xl font-bold">Courses</h2>
           <button
             onClick={refreshCourses}
-            disabled={loading}
+            disabled={coursesLoading}
             className="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
           >
-            {loading ? "Refreshing..." : "Refresh courses"}
+            {coursesLoading ? "Refreshing..." : "Refresh courses"}
           </button>
         </div>
 
