@@ -11,18 +11,30 @@ import {
   selectCoursesList,
   selectCoursesLoading,
 } from "@store/features/courses";
+import {
+  actionReadCategoriesFulfilled,
+  selectCategoriesList,
+} from "@store/features/categories";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps(["CourseController"]);
+  container.cradle.composeServerSideProps([
+    "CourseController",
+    "CategoryController",
+  ]);
 
-export default function CoursesPage({ CourseController: data }) {
+export default function CoursesPage({
+  CourseController: data,
+  CategoryController: categoriesData,
+}) {
   const dispatch = useAppDispatch();
-
   const courses = useAppSelector(selectCoursesList);
   const loading = useAppSelector(selectCoursesLoading);
 
+  const categories = useAppSelector(selectCategoriesList);
+
   useEffect(() => {
     dispatch(actionReadCoursesFulfilled(data));
+    dispatch(actionReadCategoriesFulfilled(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
@@ -72,30 +84,34 @@ export default function CoursesPage({ CourseController: data }) {
           </button>
         </div>
 
-        {/* <section className="mb-12">
+        <section className="mb-12">
           <p className="text-xl font-bold text-gray-900 mt-10 mb-6">
             Popular Categories
           </p>
 
           <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
-            <div onClick={resetFilters}>
+            {/* <div onClick={resetFilters}>
               <CategoryCard
                 category={{ id: 0, title: "All Courses", cover_image: null }}
                 isActive={selectedCategoryIds.length === 0}
               />
-            </div>
+            </div> */}
 
             {categories &&
               categories.map((cat: any) => (
-                <div key={cat.id} onClick={() => toggleCategory(cat.id)}>
+                <div
+                  key={cat.id}
+                  // onClick={() => toggleCategory(cat.id)}
+                >
                   <CategoryCard
                     category={cat}
-                    isActive={selectedCategoryIds.includes(cat.id)}
+                    //  isActive={selectedCategoryIds.includes(cat.id)}
+                    isActive={false}
                   />
                 </div>
               ))}
           </div>
-        </section> */}
+        </section>
 
         <section className="mt-10">
           <div className="flex justify-between items-center mb-6">
