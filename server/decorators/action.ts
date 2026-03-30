@@ -1,12 +1,8 @@
 import "reflect-metadata";
 import { fork, take, call, put } from "redux-saga/effects";
 
-function toActionPrefix(camelCase: string): string {
-  return camelCase
-    .replace(/([A-Z])/g, "_$1")
-    .toUpperCase()
-    .replace(/^_/, "");
-}
+const toActionPrefix = (key: string) =>
+  key.replace(/([A-Z])/g, "_$1").toUpperCase();
 
 const SAGA_ACTIONS_KEY = "saga:actions";
 
