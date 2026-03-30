@@ -14,34 +14,35 @@ export function action() {
   ): any {
     const prefix = toActionPrefix(propertyKey);
 
-    const PENDING = `${prefix}_PENDING`;
-    const FULFILLED = `${prefix}_FULFILLED`;
-    const REJECTED = `${prefix}_REJECTED`;
-
-    const bundle = {
-      PENDING,
-      FULFILLED,
-      REJECTED,
-      pending: (payload?) => ({ type: PENDING, payload }),
-      fulfilled: (payload?) => ({ type: FULFILLED, payload }),
-      rejected: (error) => ({ type: REJECTED, payload: error }),
+    const types = {
+      PENDING: `${prefix}_PENDING`,
+      FULFILLED: `${prefix}_FULFILLED`,
+      REJECTED: `${prefix}_REJECTED`,
     };
 
-    target[propertyKey] = Object.assign(target[propertyKey] ?? {}, bundle);
+    const actions = {
+      pending: (payload?: any) => ({ type: types.PENDING, payload }),
+      fulfilled: (payload?: any) => ({ type: types.FULFILLED, payload }),
+      rejected: (error: any) => ({ type: types.REJECTED, payload: error }),
+    };
 
     const originalMethod: (...args: any[]) => Generator = descriptor.value;
 
     function* sagaLoop() {
       while (true) {
-        const { payload } = yield take(PENDING);
+        const { payload } = yield take(types.PENDING);
         try {
           const result = yield call(originalMethod.bind(target), payload);
-          yield put(bundle.fulfilled(result));
+          yield put(actions.fulfilled(result));
         } catch (error: any) {
-          yield put(bundle.rejected(error));
+          yield put(actions.rejected(error));
         }
       }
     }
+
+    const bundle = { ...types, ...actions };
+
+    target[propertyKey] = Object.assign(target[propertyKey] ?? {}, bundle);
 
     Object.assign(sagaLoop, bundle);
 
