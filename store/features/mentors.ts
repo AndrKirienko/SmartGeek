@@ -1,7 +1,7 @@
-import { take, call, put, fork } from "redux-saga/effects";
+import { call } from "redux-saga/effects";
 import { xDelete, xRead, xSave } from "@utils/xFetch";
 import { RootState } from "@store/index";
-import { action } from "@store/actions";
+import { sagaClass, action } from "@/server/decorators/action";
 
 const initialState = {
   list: [] as any[],
@@ -16,9 +16,9 @@ export function mentorsReducer(
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
-    case MENTOR_SAVE_PENDING:
-    case MENTORS_READ_PENDING:
-    case MENTOR_DELETE_PENDING:
+    case "SAVE_MENTOR_PENDING":
+    case "READ_MENTORS_PENDING":
+    case "DELETE_MENTOR_PENDING":
       return {
         ...state,
         loading: true,
@@ -27,9 +27,9 @@ export function mentorsReducer(
         message: null,
       };
 
-    case MENTOR_SAVE_REJECTED:
-    case MENTORS_READ_REJECTED:
-    case MENTOR_DELETE_REJECTED:
+    case "SAVE_MENTOR_REJECTED":
+    case "READ_MENTORS_REJECTED":
+    case "DELETE_MENTOR_REJECTED":
       return {
         ...state,
         loading: false,
@@ -39,7 +39,7 @@ export function mentorsReducer(
       };
 
     //SAVE
-    case MENTOR_SAVE_FULFILLED:
+    case "SAVE_MENTOR_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -52,7 +52,7 @@ export function mentorsReducer(
       };
 
     // READ
-    case MENTORS_READ_FULFILLED:
+    case "READ_MENTORS_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -63,7 +63,7 @@ export function mentorsReducer(
       };
 
     //DELETE
-    case MENTOR_DELETE_FULFILLED:
+    case "DELETE_MENTOR_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -78,83 +78,28 @@ export function mentorsReducer(
   }
 }
 
-function* sagaSaveMentors() {
-  while (true) {
-    const { payload } = yield take(MENTOR_SAVE_PENDING);
-    try {
-      const result = yield call(xSave, `/api/users/${payload.id}`, payload);
-      yield put(actionSaveMentorFulfilled(result));
-    } catch (error: any) {
-      yield put(actionSaveMentorRejected(error));
-    }
+@sagaClass
+export class MentorsSaga {
+  @action()
+  static *readMentors(_payload: void) {
+    return yield call(xRead, "/api/users/mentors");
   }
+
+  @action()
+  static *saveMentor(payload: any) {
+    return yield call(xSave, `/api/users/${payload.id}`, payload);
+  }
+
+  @action()
+  static *deleteMentor(id: number | string) {
+    const result = yield call(xDelete, `/api/users/${id}`);
+    return { ...result, id };
+  }
+
+  static sagas: ReturnType<typeof import("redux-saga/effects").fork>[];
 }
 
-function* sagaReadMentors() {
-  while (true) {
-    yield take(MENTORS_READ_PENDING);
-    try {
-      const result = yield call(xRead, "/api/users/mentors");
-      yield put(actionReadMentorsFulfilled(result));
-    } catch (error: any) {
-      yield put(actionReadMentorsRejected(error));
-    }
-  }
-}
-
-function* sagaDeleteMentor() {
-  while (true) {
-    const { payload: id } = yield take(MENTOR_DELETE_PENDING);
-    try {
-      const result = yield call(xDelete, `/api/users/${id}`);
-      yield put(actionDeleteMentorFulfilled({ ...result, id }));
-    } catch (error: any) {
-      yield put(actionDeleteMentorRejected(error));
-    }
-  }
-}
-
-export const mentorsSagas = [
-  fork(sagaSaveMentors),
-  fork(sagaReadMentors),
-  fork(sagaDeleteMentor),
-];
-
-//------SAVE------
-export const MENTOR_SAVE_PENDING = "MENTOR_SAVE_PENDING";
-export const MENTOR_SAVE_FULFILLED = "MENTOR_SAVE_FULFILLED";
-export const MENTOR_SAVE_REJECTED = "MENTOR_SAVE_REJECTED";
-
-export const actionSaveMentorPending = (payload: any) =>
-  action(MENTOR_SAVE_PENDING, payload);
-export const actionSaveMentorFulfilled = (payload: any) =>
-  action(MENTOR_SAVE_FULFILLED, payload);
-export const actionSaveMentorRejected = (error: string) =>
-  action(MENTOR_SAVE_REJECTED, error);
-
-//------READ------
-export const MENTORS_READ_FULFILLED = "MENTORS_READ_FULFILLED";
-export const MENTORS_READ_REJECTED = "MENTORS_READ_REJECTED";
-export const MENTORS_READ_PENDING = "MENTORS_READ_PENDING";
-
-export const actionReadMentorsPending = (payload?: any) =>
-  action(MENTORS_READ_PENDING, payload);
-export const actionReadMentorsFulfilled = (payload?: any) =>
-  action(MENTORS_READ_FULFILLED, payload);
-export const actionReadMentorsRejected = (error: string) =>
-  action(MENTORS_READ_REJECTED, error);
-
-//------DELETE------
-export const MENTOR_DELETE_PENDING = "MENTOR_DELETE_PENDING";
-export const MENTOR_DELETE_FULFILLED = "MENTOR_DELETE_FULFILLED";
-export const MENTOR_DELETE_REJECTED = "MENTOR_DELETE_REJECTED";
-
-export const actionDeleteMentorPending = (payload: string | number) =>
-  action(MENTOR_DELETE_PENDING, payload);
-export const actionDeleteMentorFulfilled = (payload: string | number) =>
-  action(MENTOR_DELETE_FULFILLED, payload);
-export const actionDeleteMentorRejected = (error: string) =>
-  action(MENTOR_DELETE_REJECTED, error);
+export const Mentors = MentorsSaga as any;
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;
