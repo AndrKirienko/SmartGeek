@@ -33,13 +33,9 @@ export function action() {
 
     function* sagaLoop() {
       while (true) {
-        const action: { type: string; payload: any } = yield take(PENDING);
-
+        const { payload } = yield take(PENDING);
         try {
-          const result = yield call(
-            originalMethod.bind(target),
-            action.payload
-          );
+          const result = yield call(originalMethod.bind(target), payload);
           yield put(bundle.fulfilled(result));
         } catch (error: any) {
           yield put(bundle.rejected(error));
