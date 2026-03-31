@@ -80,23 +80,24 @@ export function mentorsReducer(
 
 export class MentorsSaga extends BaseEntity {
   @action()
-  static *readMentors(_payload: void) {
+  *readMentors(_payload: void) {
     return yield call(this.xRead, "/api/users/mentors");
   }
 
   @action()
-  static *saveMentor(payload: any) {
+  *saveMentor(payload: any) {
     return yield call(this.xSave, `/api/users/${payload.id}`, payload);
   }
 
   @action()
-  static *deleteMentor(id: number | string) {
+  *deleteMentor(id: number | string) {
     const result = yield call(this.xDelete, `/api/users/${id}`);
     return { ...result, id };
   }
 }
 
-export const Mentors = MentorsSaga as any;
+const mentorsInstance = new MentorsSaga();
+export const Mentors = mentorsInstance as any;
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;

@@ -6,13 +6,13 @@ export default class BaseEntity {
   private static toActionPrefix = (key: string) =>
     key.replace(/([A-Z])/g, "_$1").toUpperCase();
 
-  static getSagas() {
+  getSagas() {
     const keys: string[] =
-      Reflect.getMetadata(this.SAGA_ACTIONS_KEY, this) ?? [];
+      Reflect.getMetadata(BaseEntity.SAGA_ACTIONS_KEY, this) ?? [];
 
     return keys.map((key) => {
       const originalMethod = (this as any)[key];
-      const prefix = this.toActionPrefix(key);
+      const prefix = BaseEntity.toActionPrefix(key);
 
       const types = {
         PENDING: `${prefix}_PENDING`,
@@ -28,11 +28,11 @@ export default class BaseEntity {
 
       Object.assign(originalMethod, { ...types, ...actions });
 
-      const sagaLoop = function* () {
+      const sagaLoop = function* (instance: any) {
         while (true) {
           const { payload } = yield take(types.PENDING);
           try {
-            const result = yield call(originalMethod.bind(this), payload);
+            const result = yield call(originalMethod.bind(instance), payload);
             yield put(actions.fulfilled(result));
           } catch (error: any) {
             yield put(actions.rejected(error));
@@ -40,14 +40,11 @@ export default class BaseEntity {
         }
       };
 
-      return fork(sagaLoop.bind(this));
+      return fork(sagaLoop, this);
     });
   }
 
-  private static xFetch = async (
-    url: string,
-    options: any = {}
-  ): Promise<any> => {
+  private xFetch = async (url: string, options: any = {}): Promise<any> => {
     const { method = "GET", body, headers = {} } = options;
 
     const res = await fetch(url, {
@@ -65,18 +62,18 @@ export default class BaseEntity {
     return result;
   };
 
-  protected static xRead = (url: string) => {
+  protected xRead = (url: string) => {
     return this.xFetch(url);
   };
 
-  protected static xSave = (url: string, body: any) => {
+  protected xSave = (url: string, body: any) => {
     return this.xFetch(url, {
       method: body.id ? "PUT" : "POST",
       body,
     });
   };
 
-  protected static xDelete = (url: string) => {
+  protected xDelete = (url: string) => {
     return this.xFetch(url, { method: "DELETE" });
   };
 }
