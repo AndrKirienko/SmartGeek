@@ -1,7 +1,7 @@
 import { call } from "redux-saga/effects";
-import { xDelete, xRead, xSave } from "@utils/xFetch";
 import { RootState } from "@store/index";
 import { sagaClass, action } from "@server/decorators/action";
+import BaseEntity from "@utils/BaseEntity";
 
 const initialState = {
   list: [] as any[],
@@ -79,20 +79,20 @@ export function mentorsReducer(
 }
 
 @sagaClass
-export class MentorsSaga {
+export class MentorsSaga extends BaseEntity {
   @action()
   static *readMentors(_payload: void) {
-    return yield call(xRead, "/api/users/mentors");
+    return yield call(this.xRead, "/api/users/mentors");
   }
 
   @action()
   static *saveMentor(payload: any) {
-    return yield call(xSave, `/api/users/${payload.id}`, payload);
+    return yield call(this.xSave, `/api/users/${payload.id}`, payload);
   }
 
   @action()
   static *deleteMentor(id: number | string) {
-    const result = yield call(xDelete, `/api/users/${id}`);
+    const result = yield call(this.xDelete, `/api/users/${id}`);
     return { ...result, id };
   }
 
