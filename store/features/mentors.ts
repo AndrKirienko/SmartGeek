@@ -1,6 +1,6 @@
 import { call } from "redux-saga/effects";
 import { RootState } from "@store/index";
-import { sagaClass, action } from "@server/decorators/action";
+import { action } from "@server/decorators/action";
 import BaseEntity from "@utils/BaseEntity";
 
 const initialState = {
@@ -78,7 +78,6 @@ export function mentorsReducer(
   }
 }
 
-@sagaClass
 export class MentorsSaga extends BaseEntity {
   @action()
   static *readMentors(_payload: void) {
@@ -95,8 +94,6 @@ export class MentorsSaga extends BaseEntity {
     const result = yield call(this.xDelete, `/api/users/${id}`);
     return { ...result, id };
   }
-
-  static sagas: ReturnType<typeof import("redux-saga/effects").fork>[];
 }
 
 export const Mentors = MentorsSaga as any;

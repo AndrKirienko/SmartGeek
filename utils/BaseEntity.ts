@@ -1,6 +1,8 @@
 import { StatusCodes } from "http-status-codes";
+import { fork } from "redux-saga/effects";
 
 export default class BaseEntity {
+  private static readonly SAGA_ACTIONS_KEY: string = "saga:actions";
   private static xFetch = async (
     url: string,
     options: any = {}
@@ -36,4 +38,10 @@ export default class BaseEntity {
   protected static xDelete = (url: string) => {
     return this.xFetch(url, { method: "DELETE" });
   };
+
+  static getSagas() {
+    const keys: string[] =
+      Reflect.getMetadata(this.SAGA_ACTIONS_KEY, this) ?? [];
+    return keys.map((key) => fork((this as any)[key]));
+  }
 }

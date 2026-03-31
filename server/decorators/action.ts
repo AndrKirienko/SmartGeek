@@ -58,12 +58,3 @@ export function action() {
     return descriptor;
   };
 }
-
-export function sagaClass(constructor: Function): void {
-  const keys: string[] =
-    Reflect.getMetadata(SAGA_ACTIONS_KEY, constructor) ?? [];
-
-  (constructor as any).sagas = keys.map((key) =>
-    fork((constructor as any)[key])
-  );
-}

@@ -6,7 +6,7 @@ import { categoriesSagas } from "@store/features/categories";
 
 export function* rootSaga() {
   yield all([
-    ...MentorsSaga.sagas,
+    ...MentorsSaga.getSagas(),
     ...coursesSagas,
     ...authSagas,
     ...categoriesSagas,
