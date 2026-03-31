@@ -1,7 +1,7 @@
 import { call } from "redux-saga/effects";
 import { xDelete, xRead, xSave } from "@utils/xFetch";
 import { RootState } from "@store/index";
-import { sagaClass, action } from "@/server/decorators/action";
+import { sagaClass, action } from "@server/decorators/action";
 
 const initialState = {
   list: [] as any[],
