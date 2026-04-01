@@ -1,5 +1,5 @@
 import { StatusCodes } from "http-status-codes";
-import { call, fork, put, take } from "redux-saga/effects";
+import { fork, put, take } from "redux-saga/effects";
 
 export default class BaseEntity {
   private static readonly SAGA_ACTIONS_KEY: string = "saga:actions";
