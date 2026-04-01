@@ -1,6 +1,5 @@
 import "reflect-metadata";
-
-const SAGA_ACTIONS_KEY = "saga:actions";
+import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 
 export function action() {
   return function (
