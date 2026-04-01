@@ -6,6 +6,23 @@ export default class BaseEntity {
   private static toActionPrefix = (key: string) =>
     key.replace(/([A-Z])/g, "_$1").toUpperCase();
 
+  private *runGenerator(
+    method: (payload: unknown) => Generator,
+    payload: unknown
+  ): Generator<unknown, unknown, unknown> {
+    const gen = method(payload);
+
+    let next = gen.next();
+    let lastResult: unknown;
+
+    while (!next.done) {
+      lastResult = yield next.value;
+      next = gen.next(lastResult);
+    }
+
+    return next.value !== undefined ? next.value : lastResult;
+  }
+
   getSagas() {
     const keys: string[] =
       Reflect.getMetadata(BaseEntity.SAGA_ACTIONS_KEY, this) ?? [];
@@ -31,10 +48,15 @@ export default class BaseEntity {
       const sagaLoop = function* (instance: any) {
         while (true) {
           const { payload } = yield take(types.PENDING);
+
           try {
-            const result = yield call(originalMethod.bind(instance), payload);
-            yield put(actions.fulfilled(result));
-          } catch (error: any) {
+            const finalResult: unknown = yield* instance.runGenerator(
+              originalMethod.bind(instance),
+              payload
+            );
+        
+            yield put(actions.fulfilled(finalResult));
+          } catch (error: unknown) {
             yield put(actions.rejected(error));
           }
         }
