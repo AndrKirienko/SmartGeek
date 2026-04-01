@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
-import { actionLogoutPending, selectAuthUser } from "@store/features/auth";
+import { actionLogoutPending, selectAuthUser } from "@store/entities/auth";
 
 const links = [
   { name: "Home", href: "/" },

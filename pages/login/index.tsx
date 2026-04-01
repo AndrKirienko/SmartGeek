@@ -9,7 +9,7 @@ import {
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
-} from "@store/features/auth";
+} from "@store/entities/auth";
 
 export default function LoginPage() {
   const router = useRouter();

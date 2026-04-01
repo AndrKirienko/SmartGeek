@@ -9,7 +9,7 @@ import {
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
-} from "@store/features/mentors";
+} from "@store/entities/mentors";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);

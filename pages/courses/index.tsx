@@ -10,11 +10,11 @@ import {
   actionReadCoursesPending,
   selectCoursesList,
   selectCoursesLoading,
-} from "@store/features/courses";
+} from "@store/entities/courses";
 import {
   actionReadCategoriesFulfilled,
   selectCategoriesList,
-} from "@store/features/categories";
+} from "@store/entities/categories";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([
