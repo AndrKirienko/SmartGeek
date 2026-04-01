@@ -3,9 +3,9 @@ import { fork, put, take } from "redux-saga/effects";
 import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 
 export default class BaseEntity {
-  private static toActionPrefix = (key: string) =>
-    key.replace(/([A-Z])/g, "_$1").toUpperCase();
-
+  private static toActionPrefix = (className: string, key: string): string =>
+    `${key.toUpperCase()}_${className.toUpperCase()}`;
+	
   private *runGenerator(
     method: (payload: unknown) => Generator,
     payload: unknown
@@ -28,7 +28,7 @@ export default class BaseEntity {
 
     return keys.map((key) => {
       const originalMethod = (this as any)[key];
-      const prefix = BaseEntity.toActionPrefix(key);
+      const prefix = BaseEntity.toActionPrefix(this.constructor.name, key);
 
       const types = {
         PENDING: `${prefix}_PENDING`,

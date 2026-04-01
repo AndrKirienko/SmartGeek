@@ -17,7 +17,7 @@ export function mentorsReducer(
 ) {
   switch (action.type) {
     case "SAVE_MENTOR_PENDING":
-    case "READ_MENTORS_PENDING":
+    case "READ_MENTOR_PENDING":
     case "DELETE_MENTOR_PENDING":
       return {
         ...state,
@@ -28,7 +28,7 @@ export function mentorsReducer(
       };
 
     case "SAVE_MENTOR_REJECTED":
-    case "READ_MENTORS_REJECTED":
+    case "READ_MENTOR_REJECTED":
     case "DELETE_MENTOR_REJECTED":
       return {
         ...state,
@@ -52,7 +52,7 @@ export function mentorsReducer(
       };
 
     // READ
-    case "READ_MENTORS_FULFILLED":
+    case "READ_MENTOR_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -80,17 +80,17 @@ export function mentorsReducer(
 
 export class Mentor extends BaseEntity {
   @action()
-  *readMentors(_payload: void) {
+  *read(_payload: void) {
     yield call(this.xRead, "/api/users/mentors");
   }
 
   @action()
-  *saveMentor(payload: any) {
+  *save(payload: any) {
     yield call(this.xSave, `/api/users/${payload.id}`, payload);
   }
 
   @action()
-  *deleteMentor(id: number | string) {
+  *delete(id: number | string) {
     yield call(this.xDelete, `/api/users/${id}`);
   }
 }
