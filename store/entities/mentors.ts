@@ -78,7 +78,7 @@ export function mentorsReducer(
   }
 }
 
-export class MentorsSaga extends BaseEntity {
+export class Mentor extends BaseEntity {
   @action()
   *readMentors(_payload: void) {
     yield call(this.xRead, "/api/users/mentors");
@@ -95,7 +95,7 @@ export class MentorsSaga extends BaseEntity {
   }
 }
 
-const mentorsInstance = new MentorsSaga();
+const mentorsInstance = new Mentor();
 export const Mentors = mentorsInstance as any;
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
