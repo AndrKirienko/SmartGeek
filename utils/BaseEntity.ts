@@ -13,14 +13,14 @@ export default class BaseEntity {
     const gen = method(payload);
 
     let next = gen.next();
-    let lastResult: unknown;
+    let result: unknown;
 
     while (!next.done) {
-      lastResult = yield next.value;
-      next = gen.next(lastResult);
+      result = yield next.value;
+      next = gen.next(result);
     }
 
-    return next.value !== undefined ? next.value : lastResult;
+    return next.value !== undefined ? next.value : result;
   }
 
   getSagas() {
@@ -50,12 +50,12 @@ export default class BaseEntity {
           const { payload } = yield take(types.PENDING);
 
           try {
-            const finalResult: unknown = yield* instance.runGenerator(
+            const result: unknown = yield* instance.runGenerator(
               originalMethod.bind(instance),
               payload
             );
-        
-            yield put(actions.fulfilled(finalResult));
+
+            yield put(actions.fulfilled(result));
           } catch (error: unknown) {
             yield put(actions.rejected(error));
           }
