@@ -67,7 +67,7 @@ export function mentorsReducer(
       return {
         ...state,
         loading: false,
-        list: state.list.filter((mentor) => mentor.id !== action.payload.id),
+        list: state.list.filter((mentor) => mentor.id !== action.payload.data.id),
         code: action.payload.code,
         error: null,
         message: action.payload.message,
@@ -91,8 +91,7 @@ export class MentorsSaga extends BaseEntity {
 
   @action()
   *deleteMentor(id: number | string) {
-    const result = yield call(this.xDelete, `/api/users/${id}`);
-    return { ...result, id };
+    yield call(this.xDelete, `/api/users/${id}`);
   }
 }
 

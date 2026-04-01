@@ -136,6 +136,6 @@ export class UserService extends BaseContext {
       );
     }
 
-    return {};
+    return { id };
   }
 }
