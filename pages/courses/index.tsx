@@ -10,10 +10,7 @@ import {
   selectCoursesList,
   selectCoursesLoading,
 } from "@store/entities/courses";
-import {
-  actionReadCategoriesFulfilled,
-  selectCategoriesList,
-} from "@store/entities/categories";
+import { Categories, selectCategoriesList } from "@store/entities/categories";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([
@@ -33,7 +30,7 @@ export default function CoursesPage({
 
   useEffect(() => {
     dispatch(Courses.read.fulfilled(coursesData));
-    dispatch(actionReadCategoriesFulfilled(categoriesData));
+    dispatch(Categories.read.fulfilled(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);

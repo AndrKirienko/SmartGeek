@@ -1,7 +1,7 @@
-import { call, fork, put, take } from "redux-saga/effects";
-import { xRead } from "@utils/xFetch";
+import { call } from "redux-saga/effects";
 import { RootState } from "@store/index";
-import { action } from "@store/actions";
+import BaseEntity from "@utils/BaseEntity";
+import { action } from "@server/decorators/action";
 
 const initialState = {
   list: [] as any[],
@@ -17,7 +17,7 @@ export function categoriesReducer(
 ) {
   switch (action.type) {
     // READ
-    case CATEGORIES_READ_PENDING:
+    case "READ_CATEGORY_PENDING":
       return {
         ...state,
         loading: true,
@@ -26,7 +26,7 @@ export function categoriesReducer(
         message: null,
       };
 
-    case CATEGORIES_READ_FULFILLED:
+    case "READ_CATEGORY_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -36,7 +36,7 @@ export function categoriesReducer(
         message: action.payload.message,
       };
 
-    case CATEGORIES_READ_REJECTED:
+    case "READ_CATEGORY_REJECTED":
       return {
         ...state,
         loading: false,
@@ -49,31 +49,14 @@ export function categoriesReducer(
   }
 }
 
-function* sagaReadCategories() {
-  while (true) {
-    yield take(CATEGORIES_READ_PENDING);
-    try {
-      const result = yield call(xRead, "/api/categories");
-      yield put(actionReadCategoriesFulfilled(result));
-    } catch (error: any) {
-      yield put(actionReadCategoriesRejected(error));
-    }
+class Category extends BaseEntity {
+  @action()
+  *read(_payload: void) {
+    yield call(this.xRead, "/api/categories");
   }
 }
 
-export const categoriesSagas = [fork(sagaReadCategories)];
-
-//------READ------
-export const CATEGORIES_READ_PENDING = "CATEGORIES_READ_PENDING";
-export const CATEGORIES_READ_FULFILLED = "CATEGORIES_READ_FULFILLED";
-export const CATEGORIES_READ_REJECTED = "CATEGORIES_READ_REJECTED";
-
-export const actionReadCategoriesPending = (payload?: any) =>
-  action(CATEGORIES_READ_PENDING, payload);
-export const actionReadCategoriesFulfilled = (payload?: any) =>
-  action(CATEGORIES_READ_FULFILLED, payload);
-export const actionReadCategoriesRejected = (error: any) =>
-  action(CATEGORIES_READ_REJECTED, error);
+export const Categories = new Category() as any;
 
 export const selectCategoriesList = (state: RootState) => state.categories.list;
 export const selectCategoriesLoading = (state: RootState) =>
