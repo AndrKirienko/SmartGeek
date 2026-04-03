@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import Meta from "@components/Meta";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-  actionSignUpPending,
+  auth,
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
@@ -34,7 +34,7 @@ export default function SignUpPage() {
               password: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(actionSignUpPending(values));
+              dispatch(auth.signUp.pending(values));
               setSubmitting(false);
             }}
           >

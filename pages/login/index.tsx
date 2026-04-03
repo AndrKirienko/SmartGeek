@@ -5,7 +5,7 @@ import Meta from "@components/Meta";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-  actionLoginPending,
+  auth,
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
@@ -30,7 +30,7 @@ export default function LoginPage() {
           <Formik
             initialValues={{ email: "", password: "" }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(actionLoginPending(values));
+              dispatch(auth.login.pending(values));
               setSubmitting(false);
             }}
           >
