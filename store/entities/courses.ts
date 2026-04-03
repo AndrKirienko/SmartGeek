@@ -1,7 +1,7 @@
-import { call, fork, put, take } from "redux-saga/effects";
-import { xRead } from "@utils/xFetch";
+import { call } from "redux-saga/effects";
 import { RootState } from "@store/index";
-import { action } from "@store/actions";
+import BaseEntity from "@utils/BaseEntity";
+import { action } from "@server/decorators/action";
 
 const initialState = {
   list: [] as any[],
@@ -17,7 +17,7 @@ export function coursesReducer(
 ) {
   switch (action.type) {
     // READ
-    case COURSES_READ_PENDING:
+    case "READ_COURSE_PENDING":
       return {
         ...state,
         loading: true,
@@ -25,7 +25,7 @@ export function coursesReducer(
         code: null,
         message: null,
       };
-    case COURSES_READ_FULFILLED:
+    case "READ_COURSE_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -34,7 +34,7 @@ export function coursesReducer(
         code: action.payload.code,
         message: action.payload.message,
       };
-    case COURSES_READ_REJECTED:
+    case "READ_COURSE_REJECTED":
       return {
         ...state,
         loading: false,
@@ -48,31 +48,14 @@ export function coursesReducer(
   }
 }
 
-function* sagaReadCourses() {
-  while (true) {
-    yield take(COURSES_READ_PENDING);
-    try {
-      const result = yield call(xRead, "/api/courses");
-      yield put(actionReadCoursesFulfilled(result));
-    } catch (error: any) {
-      yield put(actionReadCoursesRejected(error));
-    }
+class Course extends BaseEntity {
+  @action()
+  *read(_payload: void) {
+    yield call(this.xRead, "/api/courses");
   }
 }
 
-export const coursesSagas = [fork(sagaReadCourses)];
-
-//------READ------
-export const COURSES_READ_PENDING = "COURSES_READ_PENDING";
-export const COURSES_READ_FULFILLED = "COURSES_READ_FULFILLED";
-export const COURSES_READ_REJECTED = "COURSES_READ_REJECTED";
-
-export const actionReadCoursesPending = (payload?: any) =>
-  action(COURSES_READ_PENDING, payload);
-export const actionReadCoursesFulfilled = (payload?: any) =>
-  action(COURSES_READ_FULFILLED, payload);
-export const actionReadCoursesRejected = (error: string) =>
-  action(COURSES_READ_REJECTED, error);
+export const Courses = new Course() as any;
 
 export const selectCoursesList = (state: RootState) => state.courses.list;
 export const selectCoursesLoading = (state: RootState) => state.courses.loading;

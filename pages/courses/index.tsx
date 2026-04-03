@@ -6,8 +6,7 @@ import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-  actionReadCoursesFulfilled,
-  actionReadCoursesPending,
+  Courses,
   selectCoursesList,
   selectCoursesLoading,
 } from "@store/entities/courses";
@@ -33,7 +32,7 @@ export default function CoursesPage({
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch(actionReadCoursesFulfilled(coursesData));
+    dispatch(Courses.read.fulfilled(coursesData));
     dispatch(actionReadCategoriesFulfilled(categoriesData));
   }, []);
 
@@ -51,7 +50,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch(actionReadCoursesPending());
+    dispatch(Courses.read.pending());
   }
 
   // const toggleCategory = (id: number) => {
