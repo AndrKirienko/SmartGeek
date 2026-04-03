@@ -55,7 +55,7 @@ class Course extends BaseEntity {
   }
 }
 
-export const Courses = new Course() as any;
+export const course = new Course() as any;
 
 export const selectCoursesList = (state: RootState) => state.courses.list;
 export const selectCoursesLoading = (state: RootState) => state.courses.loading;

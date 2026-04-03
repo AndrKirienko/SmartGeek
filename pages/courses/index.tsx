@@ -6,11 +6,11 @@ import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-  Courses,
+  course,
   selectCoursesList,
   selectCoursesLoading,
 } from "@store/entities/courses";
-import { Categories, selectCategoriesList } from "@store/entities/categories";
+import { category, selectCategoriesList } from "@store/entities/categories";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([
@@ -29,8 +29,8 @@ export default function CoursesPage({
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch(Courses.read.fulfilled(coursesData));
-    dispatch(Categories.read.fulfilled(categoriesData));
+    dispatch(course.read.fulfilled(coursesData));
+    dispatch(category.read.fulfilled(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
@@ -47,7 +47,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch(Courses.read.pending());
+    dispatch(course.read.pending());
   }
 
   // const toggleCategory = (id: number) => {

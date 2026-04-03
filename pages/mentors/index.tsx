@@ -5,7 +5,7 @@ import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
 import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
 import {
-  Mentors,
+  mentor,
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
@@ -22,7 +22,7 @@ export default function MentorsPage({ UserController: data }) {
   const error = useAppSelector(selectMentorsError);
 
   useEffect(() => {
-    dispatch(Mentors.read.fulfilled(data));
+    dispatch(mentor.read.fulfilled(data));
   }, []);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
@@ -34,7 +34,7 @@ export default function MentorsPage({ UserController: data }) {
   });
 
   function refreshMentors() {
-    dispatch(Mentors.read.pending());
+    dispatch(mentor.read.pending());
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -43,7 +43,7 @@ export default function MentorsPage({ UserController: data }) {
     if (!editingMentor) return;
 
     dispatch(
-      Mentors.save.pending({
+      mentor.save.pending({
         id: editingMentor,
         ...form,
       })
@@ -54,7 +54,7 @@ export default function MentorsPage({ UserController: data }) {
   }
 
   async function deleteMentor(id: number | string) {
-    dispatch(Mentors.delete.pending(id));
+    dispatch(mentor.delete.pending(id));
   }
 
   function handleEdit(mentor: any) {

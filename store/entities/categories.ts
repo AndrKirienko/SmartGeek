@@ -56,7 +56,7 @@ class Category extends BaseEntity {
   }
 }
 
-export const Categories = new Category() as any;
+export const category = new Category() as any;
 
 export const selectCategoriesList = (state: RootState) => state.categories.list;
 export const selectCategoriesLoading = (state: RootState) =>
