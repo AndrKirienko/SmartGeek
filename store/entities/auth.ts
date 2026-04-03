@@ -20,7 +20,7 @@ export function authReducer(
     // LOGIN
     // SIGN_UP
     case "LOGIN_AUTH_PENDING":
-    case "SIGNUP_AUTH_PENDING":
+    case "SIGN_UP_AUTH_PENDING":
     case "LOGOUT_AUTH_PENDING":
       return {
         ...state,
@@ -30,7 +30,7 @@ export function authReducer(
         message: null,
       };
     case "LOGIN_AUTH_FULFILLED":
-    case "SIGNUP_AUTH_FULFILLED":
+    case "SIGN_UP_AUTH_FULFILLED":
       return {
         ...state,
         loading: false,
@@ -40,7 +40,7 @@ export function authReducer(
         message: action.payload.message,
       };
     case "LOGIN_AUTH_REJECTED":
-    case "SIGNUP_AUTH_REJECTED":
+    case "SIGN_UP_AUTH_REJECTED":
     case "LOGOUT_AUTH_REJECTED":
       return {
         ...state,
@@ -64,16 +64,16 @@ export function authReducer(
 }
 
 class Auth extends BaseEntity {
+	@action()
+	*signUp(payload: any) {
+		yield call(xSave, "/api/sign-up", payload);
+	}
   @action()
   *login(payload: any) {
     yield call(xSave, "/api/login", payload);
   }
-
-  @action()
-  *signUp(payload: any) {
-    yield call(xSave, "/api/sign-up", payload);
-  }
-
+	
+	
   @action()
   *logout(_payload: any) {
     yield call(xSave, "/api/logout", {});

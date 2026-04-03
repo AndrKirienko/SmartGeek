@@ -4,8 +4,10 @@ import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 
 export default class BaseEntity {
   private static toActionPrefix = (className: string, key: string): string =>
-    `${key.toUpperCase()}_${className.toUpperCase()}`;
-	
+    `${key.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}_${className
+      .replace(/([a-z])([A-Z])/g, "$1_$2")
+      .toUpperCase()}`;
+
   private *runGenerator(
     method: (payload: unknown) => Generator,
     payload: unknown
