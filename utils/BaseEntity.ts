@@ -2,18 +2,18 @@ import { StatusCodes } from "http-status-codes";
 import { fork, put, take } from "redux-saga/effects";
 import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 
-export default class BaseEntity {
-  private static toActionPrefix = (className: string, key: string): string =>
+const toActionPrefix = (className: string, key: string): string =>
   `${key.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}_${className
     .replace(/([a-z])([A-Z])/g, "$1_$2")
     .toUpperCase()}`;
 
+export default class BaseEntity {
   public getSagas() {
     const keys: string[] = Reflect.getMetadata(SAGA_ACTIONS_KEY, this) ?? [];
 
     return keys.map((key) => {
       const originalMethod = (this as any)[key];
-      const prefix = BaseEntity.toActionPrefix(this.constructor.name, key);
+      const prefix = toActionPrefix(this.constructor.name, key);
 
       const types = {
         PENDING: `${prefix}_PENDING`,
