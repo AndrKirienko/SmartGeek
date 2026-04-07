@@ -16,9 +16,9 @@ export function mentorsReducer(
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
-    case "SAVE_MENTOR_PENDING":
-    case "READ_MENTOR_PENDING":
-    case "DELETE_MENTOR_PENDING":
+    case "SAVE_MENTOR_REQUEST":
+    case "READ_MENTOR_REQUEST":
+    case "DELETE_MENTOR_REQUEST":
       return {
         ...state,
         loading: true,
@@ -27,9 +27,9 @@ export function mentorsReducer(
         message: null,
       };
 
-    case "SAVE_MENTOR_REJECTED":
-    case "READ_MENTOR_REJECTED":
-    case "DELETE_MENTOR_REJECTED":
+    case "SAVE_MENTOR_ERROR":
+    case "READ_MENTOR_ERROR":
+    case "DELETE_MENTOR_ERROR":
       return {
         ...state,
         loading: false,
@@ -39,7 +39,7 @@ export function mentorsReducer(
       };
 
     //SAVE
-    case "SAVE_MENTOR_FULFILLED":
+    case "SAVE_MENTOR_RESULT":
       return {
         ...state,
         loading: false,
@@ -52,7 +52,7 @@ export function mentorsReducer(
       };
 
     // READ
-    case "READ_MENTOR_FULFILLED":
+    case "READ_MENTOR_RESULT":
       return {
         ...state,
         loading: false,
@@ -63,7 +63,7 @@ export function mentorsReducer(
       };
 
     //DELETE
-    case "DELETE_MENTOR_FULFILLED":
+    case "DELETE_MENTOR_RESULT":
       return {
         ...state,
         loading: false,

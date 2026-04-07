@@ -19,9 +19,9 @@ export function authReducer(
   switch (action.type) {
     // LOGIN
     // SIGN_UP
-    case "LOGIN_AUTH_PENDING":
-    case "SIGN_UP_AUTH_PENDING":
-    case "LOGOUT_AUTH_PENDING":
+    case "LOGIN_AUTH_REQUEST":
+    case "SIGN_UP_AUTH_REQUEST":
+    case "LOGOUT_AUTH_REQUEST":
       return {
         ...state,
         loading: true,
@@ -29,8 +29,8 @@ export function authReducer(
         code: null,
         message: null,
       };
-    case "LOGIN_AUTH_FULFILLED":
-    case "SIGN_UP_AUTH_FULFILLED":
+    case "LOGIN_AUTH_RESULT":
+    case "SIGN_UP_AUTH_RESULT":
       return {
         ...state,
         loading: false,
@@ -39,9 +39,9 @@ export function authReducer(
         error: null,
         message: action.payload.message,
       };
-    case "LOGIN_AUTH_REJECTED":
-    case "SIGN_UP_AUTH_REJECTED":
-    case "LOGOUT_AUTH_REJECTED":
+    case "LOGIN_AUTH_ERROR":
+    case "SIGN_UP_AUTH_ERROR":
+    case "LOGOUT_AUTH_ERROR":
       return {
         ...state,
         loading: false,
@@ -51,7 +51,7 @@ export function authReducer(
       };
 
     // LOGOUT
-    case "LOGOUT_AUTH_FULFILLED":
+    case "LOGOUT_AUTH_RESULT":
       return {
         ...initialState,
         code: action.payload.code,

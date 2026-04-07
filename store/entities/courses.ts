@@ -17,7 +17,7 @@ export function coursesReducer(
 ) {
   switch (action.type) {
     // READ
-    case "READ_COURSE_PENDING":
+    case "READ_COURSE_REQUEST":
       return {
         ...state,
         loading: true,
@@ -25,7 +25,7 @@ export function coursesReducer(
         code: null,
         message: null,
       };
-    case "READ_COURSE_FULFILLED":
+    case "READ_COURSE_RESULT":
       return {
         ...state,
         loading: false,
@@ -34,7 +34,7 @@ export function coursesReducer(
         code: action.payload.code,
         message: action.payload.message,
       };
-    case "READ_COURSE_REJECTED":
+    case "READ_COURSE_ERROR":
       return {
         ...state,
         loading: false,

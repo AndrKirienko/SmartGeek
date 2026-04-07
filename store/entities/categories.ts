@@ -17,7 +17,7 @@ export function categoriesReducer(
 ) {
   switch (action.type) {
     // READ
-    case "READ_CATEGORY_PENDING":
+    case "READ_CATEGORY_REQUEST":
       return {
         ...state,
         loading: true,
@@ -26,7 +26,7 @@ export function categoriesReducer(
         message: null,
       };
 
-    case "READ_CATEGORY_FULFILLED":
+    case "READ_CATEGORY_RESULT":
       return {
         ...state,
         loading: false,
@@ -36,7 +36,7 @@ export function categoriesReducer(
         message: action.payload.message,
       };
 
-    case "READ_CATEGORY_REJECTED":
+    case "READ_CATEGORY_ERROR":
       return {
         ...state,
         loading: false,

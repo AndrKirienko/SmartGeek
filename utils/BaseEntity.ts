@@ -16,22 +16,22 @@ export default class BaseEntity {
       const prefix = toActionPrefix(this.constructor.name, key);
 
       const types = {
-        PENDING: `${prefix}_PENDING`,
-        FULFILLED: `${prefix}_FULFILLED`,
-        REJECTED: `${prefix}_REJECTED`,
+        REQUEST: `${prefix}_REQUEST`,
+        RESULT: `${prefix}_RESULT`,
+        ERROR: `${prefix}_ERROR`,
       };
 
       const actions = {
-        pending: (payload?: any) => ({ type: types.PENDING, payload }),
-        fulfilled: (payload?: any) => ({ type: types.FULFILLED, payload }),
-        rejected: (error: any) => ({ type: types.REJECTED, payload: error }),
+        pending: (payload?: any) => ({ type: types.REQUEST, payload }),
+        fulfilled: (payload?: any) => ({ type: types.RESULT, payload }),
+        rejected: (error: any) => ({ type: types.ERROR, payload: error }),
       };
 
       Object.assign(originalMethod, { ...types, ...actions });
 
       const sagaLoop = function* (instance: any) {
         while (true) {
-          const { payload } = yield take(types.PENDING);
+          const { payload } = yield take(types.REQUEST);
 
           try {
             const gen = originalMethod.call(instance, payload);
