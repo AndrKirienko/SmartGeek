@@ -30,7 +30,7 @@ export default function LoginPage() {
           <Formik
             initialValues={{ email: "", password: "" }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(auth.login.pending(values));
+              dispatch(auth.login.request(values));
               setSubmitting(false);
             }}
           >

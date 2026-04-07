@@ -22,9 +22,9 @@ export default class BaseEntity {
       };
 
       const actions = {
-        pending: (payload?: any) => ({ type: types.REQUEST, payload }),
-        fulfilled: (payload?: any) => ({ type: types.RESULT, payload }),
-        rejected: (error: any) => ({ type: types.ERROR, payload: error }),
+        request: (payload?: any) => ({ type: types.REQUEST, payload }),
+        result: (payload?: any) => ({ type: types.RESULT, payload }),
+        error: (error: any) => ({ type: types.ERROR, payload: error }),
       };
 
       Object.assign(originalMethod, { ...types, ...actions });
@@ -44,9 +44,9 @@ export default class BaseEntity {
               next = gen.next(result);
             }
 
-            yield put(actions.fulfilled(result));
+            yield put(actions.result(result));
           } catch (error: unknown) {
-            yield put(actions.rejected(error));
+            yield put(actions.error(error));
           }
         }
       };

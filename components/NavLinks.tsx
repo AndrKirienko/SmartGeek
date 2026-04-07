@@ -33,7 +33,7 @@ export function NavLinks() {
 
   function handleLogout(): void {
     close();
-    dispatch(auth.logout.pending({}));
+    dispatch(auth.logout.request({}));
     router.push("/");
     return;
   }

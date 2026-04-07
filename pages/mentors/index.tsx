@@ -22,7 +22,7 @@ export default function MentorsPage({ UserController: data }) {
   const error = useAppSelector(selectMentorsError);
 
   useEffect(() => {
-    dispatch(mentor.read.fulfilled(data));
+    dispatch(mentor.read.result(data));
   }, []);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
@@ -34,7 +34,7 @@ export default function MentorsPage({ UserController: data }) {
   });
 
   function refreshMentors() {
-    dispatch(mentor.read.pending());
+    dispatch(mentor.read.request());
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -43,7 +43,7 @@ export default function MentorsPage({ UserController: data }) {
     if (!editingMentor) return;
 
     dispatch(
-      mentor.save.pending({
+      mentor.save.request({
         id: editingMentor,
         ...form,
       })
@@ -54,7 +54,7 @@ export default function MentorsPage({ UserController: data }) {
   }
 
   async function deleteMentor(id: number | string) {
-    dispatch(mentor.delete.pending(id));
+    dispatch(mentor.delete.request(id));
   }
 
   function handleEdit(mentor: any) {

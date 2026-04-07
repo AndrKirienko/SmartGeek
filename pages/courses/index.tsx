@@ -29,8 +29,8 @@ export default function CoursesPage({
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch(course.read.fulfilled(coursesData));
-    dispatch(category.read.fulfilled(categoriesData));
+    dispatch(course.read.result(coursesData));
+    dispatch(category.read.result(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
@@ -47,7 +47,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch(course.read.pending());
+    dispatch(course.read.request());
   }
 
   // const toggleCategory = (id: number) => {

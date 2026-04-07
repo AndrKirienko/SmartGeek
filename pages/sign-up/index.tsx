@@ -34,7 +34,7 @@ export default function SignUpPage() {
               password: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(auth.signUp.pending(values));
+              dispatch(auth.signUp.request(values));
               setSubmitting(false);
             }}
           >
