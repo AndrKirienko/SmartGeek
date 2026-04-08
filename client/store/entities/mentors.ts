@@ -1,6 +1,6 @@
 import { call } from "redux-saga/effects";
 import { RootState } from "@/client/store/index";
-import { action } from "@server/decorators/action";
+import { action } from "@/client/decorators/action";
 import BaseEntity from "@utils/BaseEntity";
 
 const initialState = {
