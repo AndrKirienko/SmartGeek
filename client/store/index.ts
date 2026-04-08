@@ -1,8 +1,8 @@
 import { configureStore, EnhancedStore } from "@reduxjs/toolkit";
 import { createWrapper } from "next-redux-wrapper";
 import createSagaMiddleware, { Task } from "redux-saga";
-import rootReducer from "@store/rootReducer";
-import { rootSaga } from "@store/rootSaga";
+import rootReducer from "@/client/store/rootReducer";
+import { rootSaga } from "@/client/store/rootSaga";
 
 export interface SagaStore extends EnhancedStore {
   sagaTask: Task;

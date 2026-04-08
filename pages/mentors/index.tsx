@@ -3,13 +3,13 @@ import { useEffect, useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import UserCard from "@components/UserCard";
-import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   mentor,
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
-} from "@store/entities/mentors";
+} from "@/client/store/entities/mentors";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);

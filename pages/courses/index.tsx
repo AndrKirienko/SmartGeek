@@ -4,13 +4,13 @@ import { container } from "@server/di/container";
 import Meta from "@components/Meta";
 import CourseCard from "@components/CourseCard";
 import CategoryCard from "@components/CategoryCard";
-import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   course,
   selectCoursesList,
   selectCoursesLoading,
-} from "@store/entities/courses";
-import { category, selectCategoriesList } from "@store/entities/categories";
+} from "@/client/store/entities/courses";
+import { category, selectCategoriesList } from "@/client/store/entities/categories";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([

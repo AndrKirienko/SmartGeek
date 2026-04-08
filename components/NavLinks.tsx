@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
-import { auth, selectAuthUser } from "@store/entities/auth";
+import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
+import { auth, selectAuthUser } from "@/client/store/entities/auth";
 
 const links = [
   { name: "Home", href: "/" },

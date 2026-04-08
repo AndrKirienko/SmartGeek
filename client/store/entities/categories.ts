@@ -1,5 +1,5 @@
 import { call } from "redux-saga/effects";
-import { RootState } from "@store/index";
+import { RootState } from "@/client/store/index";
 import BaseEntity from "@utils/BaseEntity";
 import { action } from "@server/decorators/action";
 

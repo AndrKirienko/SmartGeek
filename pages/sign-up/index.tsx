@@ -3,13 +3,13 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import Meta from "@components/Meta";
-import { useAppDispatch, useAppSelector } from "@store/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   auth,
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
-} from "@store/entities/auth";
+} from "@/client/store/entities/auth";
 
 export default function SignUpPage() {
   const router = useRouter();
