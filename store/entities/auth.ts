@@ -1,5 +1,4 @@
 import { call } from "redux-saga/effects";
-import { xSave } from "@utils/xFetch";
 import { RootState } from "@store/index";
 import BaseEntity from "@utils/BaseEntity";
 import { action } from "@server/decorators/action";
@@ -66,17 +65,17 @@ export function authReducer(
 class Auth extends BaseEntity {
 	@action()
 	*signUp(payload: any) {
-		yield call(xSave, "/api/sign-up", payload);
+		yield call(this.xSave, "/api/sign-up", payload);
 	}
   @action()
   *login(payload: any) {
-    yield call(xSave, "/api/login", payload);
+    yield call(this.xSave, "/api/login", payload);
   }
 	
 	
   @action()
   *logout(_payload: any) {
-    yield call(xSave, "/api/logout", {});
+    yield call(this.xSave, "/api/logout", {});
   }
 }
 
