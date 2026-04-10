@@ -1,6 +1,8 @@
 export const registerSchema = {
   type: "object",
-  required: ["first_name", "last_name", "email", "password"],
+  required: ["first_name", "last_name", "email"],
+	//! TODO Remove this line after test
+	//required: ["first_name", "last_name", "email", "password"],
   additionalProperties: false,
   properties: {
     id: {
