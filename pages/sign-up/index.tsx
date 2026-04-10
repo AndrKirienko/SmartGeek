@@ -5,15 +5,17 @@ import { useRouter } from "next/router";
 import Meta from "@/client/components/Meta";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
-  auth,
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
 } from "@/client/store/entities/auth";
+import { useContainer } from "@/client/di/ContainerContext";
 
 export default function SignUpPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+	const { Auth } = useContainer().cradle;
 
   const loading = useAppSelector(selectAuthLoading);
   const error = useAppSelector(selectAuthError);
@@ -34,7 +36,7 @@ export default function SignUpPage() {
               password: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(auth.signUp.request(values));
+              dispatch((Auth.signUp as any).request(values));
               setSubmitting(false);
             }}
           >

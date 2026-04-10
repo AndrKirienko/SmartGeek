@@ -5,7 +5,8 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
-import { auth, selectAuthUser } from "@/client/store/entities/auth";
+import { selectAuthUser } from "@/client/store/entities/auth";
+import { useContainer } from "@/client/di/ContainerContext";
 
 const links = [
   { name: "Home", href: "/" },
@@ -16,6 +17,8 @@ const links = [
 export function NavLinks() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+	const { Auth } = useContainer().cradle;
 
   const user = useAppSelector(selectAuthUser);
 
@@ -33,7 +36,7 @@ export function NavLinks() {
 
   function handleLogout(): void {
     close();
-    dispatch(auth.logout.request({}));
+    dispatch((Auth.logout as any).request({}));
     router.push("/");
     return;
   }

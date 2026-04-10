@@ -5,15 +5,17 @@ import Meta from "@/client/components/Meta";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
-  auth,
   selectAuthCode,
   selectAuthError,
   selectAuthLoading,
 } from "@/client/store/entities/auth";
+import { useContainer } from "@/client/di/ContainerContext";
 
 export default function LoginPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+	const { Auth } = useContainer().cradle;
 
   const loading = useAppSelector(selectAuthLoading);
   const error = useAppSelector(selectAuthError);
@@ -30,7 +32,7 @@ export default function LoginPage() {
           <Formik
             initialValues={{ email: "", password: "" }}
             onSubmit={(values, { setSubmitting }) => {
-              dispatch(auth.login.request(values));
+              dispatch((Auth.login as any).request(values));
               setSubmitting(false);
             }}
           >

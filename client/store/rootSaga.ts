@@ -1,14 +1,13 @@
 import { all } from "redux-saga/effects";
-import { mentor } from "@/client/store/entities/mentors";
-import { course } from "@/client/store/entities/courses";
-import { auth } from "@/client/store/entities/auth";
-import { category } from "@/client/store/entities/categories";
+import clientContainer from "@/client/di/ClientContainer";
 
 export function* rootSaga() {
+  const { Mentor, Course, Auth, Category } = clientContainer.cradle;
+ 
   yield all([
-    ...mentor.getSagas(),
-    ...course.getSagas(),
-    ...auth.getSagas(),
-    ...category.getSagas(),
+    ...Mentor.getSagas(),
+    ...Course.getSagas(),
+    ...Auth.getSagas(),
+    ...Category.getSagas(),
   ]);
 }

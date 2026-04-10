@@ -5,11 +5,11 @@ import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
-  mentor,
   selectMentorsError,
   selectMentorsList,
   selectMentorsLoading,
 } from "@/client/store/entities/mentors";
+import { useContainer } from "@/client/di/ContainerContext";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);
@@ -17,44 +17,37 @@ export const getServerSideProps: GetServerSideProps =
 export default function MentorsPage({ UserController: data }) {
   const dispatch = useAppDispatch();
 
+  const { Mentor } = useContainer().cradle;
+
   const mentors = useAppSelector(selectMentorsList);
   const loading = useAppSelector(selectMentorsLoading);
   const error = useAppSelector(selectMentorsError);
 
-  useEffect(() => {
-    dispatch(mentor.read.result(data));
-  }, []);
-
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
-
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
     email: "",
   });
 
+  useEffect(() => {
+    dispatch((Mentor.read as any).result(data));
+  }, []);
+
   function refreshMentors() {
-    dispatch(mentor.read.request());
+    dispatch((Mentor.read as any).request());
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-
     if (!editingMentor) return;
-
-    dispatch(
-      mentor.save.request({
-        id: editingMentor,
-        ...form,
-      })
-    );
-
+    dispatch((Mentor.save as any).request({ id: editingMentor, ...form }));
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
   }
 
-  async function deleteMentor(id: number | string) {
-    dispatch(mentor.delete.request(id));
+  function deleteMentor(id: number | string) {
+    dispatch((Mentor.delete as any).request(id));
   }
 
   function handleEdit(mentor: any) {

@@ -49,14 +49,12 @@ export function categoriesReducer(
   }
 }
 
-class Category extends BaseEntity {
+export class Category extends BaseEntity {
   @action()
   *read(_payload: void) {
     yield call(this.xRead, "/api/categories");
   }
 }
-
-export const category = new Category() as any;
 
 export const selectCategoriesList = (state: RootState) => state.categories.list;
 export const selectCategoriesLoading = (state: RootState) =>

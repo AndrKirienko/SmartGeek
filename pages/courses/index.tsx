@@ -6,11 +6,11 @@ import CourseCard from "@/client/components/CourseCard";
 import CategoryCard from "@/client/components/CategoryCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
-  course,
   selectCoursesList,
   selectCoursesLoading,
 } from "@/client/store/entities/courses";
-import { category, selectCategoriesList } from "@/client/store/entities/categories";
+import { selectCategoriesList } from "@/client/store/entities/categories";
+import { useContainer } from "@/client/di/ContainerContext";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([
@@ -23,14 +23,17 @@ export default function CoursesPage({
   CategoryController: categoriesData,
 }) {
   const dispatch = useAppDispatch();
+
+  const { Course, Category } = useContainer().cradle;
+
   const courses = useAppSelector(selectCoursesList);
   const coursesLoading = useAppSelector(selectCoursesLoading);
 
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch(course.read.result(coursesData));
-    dispatch(category.read.result(categoriesData));
+    dispatch((Course.read as any).result(coursesData));
+    dispatch((Category.read as any).result(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
@@ -47,7 +50,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch(course.read.request());
+    dispatch((Course.read as any).request());
   }
 
   // const toggleCategory = (id: number) => {

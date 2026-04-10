@@ -62,7 +62,7 @@ export function authReducer(
   }
 }
 
-class Auth extends BaseEntity {
+export class Auth extends BaseEntity {
 	@action()
 	*signUp(payload: any) {
 		yield call(this.xSave, "/api/sign-up", payload);
@@ -78,8 +78,6 @@ class Auth extends BaseEntity {
     yield call(this.xSave, "/api/logout", {});
   }
 }
-
-export const auth = new Auth() as any;
 
 export const selectAuthUser = (state: RootState) => state.auth.user;
 export const selectAuthLoading = (state: RootState) => state.auth.loading;

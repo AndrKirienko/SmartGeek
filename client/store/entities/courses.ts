@@ -48,14 +48,12 @@ export function coursesReducer(
   }
 }
 
-class Course extends BaseEntity {
+export class Course extends BaseEntity {
   @action()
   *read(_payload: void) {
     yield call(this.xRead, "/api/courses");
   }
 }
-
-export const course = new Course() as any;
 
 export const selectCoursesList = (state: RootState) => state.courses.list;
 export const selectCoursesLoading = (state: RootState) => state.courses.loading;

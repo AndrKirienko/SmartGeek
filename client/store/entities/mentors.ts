@@ -95,7 +95,6 @@ export class Mentor extends BaseEntity {
   }
 }
 
-export const mentor = new Mentor() as any;
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;
