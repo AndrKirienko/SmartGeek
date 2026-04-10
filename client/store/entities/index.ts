@@ -4,16 +4,22 @@ import { Auth } from "@/client/store/entities/auth";
 import { Category } from "@/client/store/entities/categories";
 import { Course } from "@/client/store/entities/courses";
 
-export interface IEntityContainer {
-  Mentor: Mentor;
-  Auth: Auth;
-  Category: Category;
-  Course: Course;
-}
+const entityClasses = {
+  Mentor,
+  Auth,
+  Category,
+  Course,
+} as const;
 
-export default {
-  Mentor: asClass(Mentor).singleton(),
-  Auth: asClass(Auth).singleton(),
-  Category: asClass(Category).singleton(),
-  Course: asClass(Course).singleton(),
+type EntityClasses = typeof entityClasses;
+
+export type IEntityContainer = {
+  [key in keyof EntityClasses]: InstanceType<EntityClasses[key]>;
 };
+
+export default Object.fromEntries(
+  Object.entries(entityClasses).map(([name, cls]) => [
+    name,
+    asClass(cls as any).singleton(),
+  ])
+);
