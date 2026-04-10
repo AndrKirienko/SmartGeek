@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from "react";
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
-import Meta from "@components/Meta";
-import CourseCard from "@components/CourseCard";
-import CategoryCard from "@components/CategoryCard";
+import Meta from "@/client/components/Meta";
+import CourseCard from "@/client/components/CourseCard";
+import CategoryCard from "@/client/components/CategoryCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   course,

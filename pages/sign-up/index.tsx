@@ -2,7 +2,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
-import Meta from "@components/Meta";
+import Meta from "@/client/components/Meta";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   auth,

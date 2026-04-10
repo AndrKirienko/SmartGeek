@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
-import SiteHeader from "@components/SiteHeader";
-import Meta from "@components/Meta";
-import SiteFooter from "@components/SiteFooter";
+import SiteHeader from "@/client/components/SiteHeader";
+import Meta from "@/client/components/Meta";
+import SiteFooter from "@/client/components/SiteFooter";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

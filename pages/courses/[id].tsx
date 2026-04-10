@@ -1,8 +1,8 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 import Link from "next/link";
-import ModuleAccordion from "@components/ModuleAccordion";
-import Meta from "@components/Meta";
+import ModuleAccordion from "@/client/components/ModuleAccordion";
+import Meta from "@/client/components/Meta";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["CourseController"]);

@@ -1,8 +1,8 @@
 import { GetServerSideProps } from "next";
 import { useEffect, useState } from "react";
 import { container } from "@server/di/container";
-import Meta from "@components/Meta";
-import UserCard from "@components/UserCard";
+import Meta from "@/client/components/Meta";
+import UserCard from "@/client/components/UserCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
   mentor,

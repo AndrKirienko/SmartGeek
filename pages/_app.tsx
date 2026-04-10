@@ -1,6 +1,6 @@
 import { Provider } from "react-redux";
 import "@styles/globals.css";
-import { Layout } from "@components/Layout";
+import { Layout } from "@/client/components/Layout";
 import { wrapper } from "@/client/store/index";
 
 export default function App({ Component, pageProps }) {

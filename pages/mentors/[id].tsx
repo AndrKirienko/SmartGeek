@@ -1,6 +1,6 @@
 import { GetServerSideProps } from "next";
 import Link from "next/link";
-import Meta from "@components/Meta";
+import Meta from "@/client/components/Meta";
 import { container } from "@server/di/container";
 
 export const getServerSideProps: GetServerSideProps =
