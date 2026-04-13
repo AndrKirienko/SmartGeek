@@ -37,20 +37,11 @@ export default class BaseEntity {
       const sagaLoop = function* (instance: any) {
         while (true) {
           const { payload } = yield take(types.REQUEST);
-
           try {
-            const gen = originalMethod.call(instance, payload);
-
-            let next = gen.next();
-            let result: unknown;
-
-            while (!next.done) {
-              result = yield next.value;
-              next = gen.next(result);
-            }
-
-            yield put(actions.result(result));
-          } catch (error: unknown) {
+            yield put(
+              actions.result(yield* originalMethod.call(instance, payload))
+            );
+          } catch (error: any) {
             yield put(actions.error(error));
           }
         }

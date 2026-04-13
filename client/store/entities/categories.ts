@@ -52,7 +52,7 @@ export function categoriesReducer(
 export class Category extends BaseEntity {
   @action()
   *read(_payload: void) {
-    yield call(this.xRead, "/api/categories");
+    return yield call(this.xRead, "/api/categories");
   }
 }
 

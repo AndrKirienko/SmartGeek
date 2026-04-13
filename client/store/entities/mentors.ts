@@ -67,7 +67,9 @@ export function mentorsReducer(
       return {
         ...state,
         loading: false,
-        list: state.list.filter((mentor) => mentor.id !== action.payload.data.id),
+        list: state.list.filter(
+          (mentor) => mentor.id !== action.payload.data.id
+        ),
         code: action.payload.code,
         error: null,
         message: action.payload.message,
@@ -81,20 +83,19 @@ export function mentorsReducer(
 export class Mentor extends BaseEntity {
   @action()
   *read(_payload: void) {
-    yield call(this.xRead, "/api/users/mentors");
+    return yield call(this.xRead, "/api/users/mentors");
   }
 
   @action()
   *save(payload: any) {
-    yield call(this.xSave, `/api/users/${payload.id}`, payload);
+    return yield call(this.xSave, `/api/users/${payload.id}`, payload);
   }
 
   @action()
   *delete(id: number | string) {
-    yield call(this.xDelete, `/api/users/${id}`);
+    return yield call(this.xDelete, `/api/users/${id}`);
   }
 }
-
 
 export const selectMentorsList = (state: RootState) => state.mentors.list;
 export const selectMentorsLoading = (state: RootState) => state.mentors.loading;

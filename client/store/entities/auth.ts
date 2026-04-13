@@ -63,19 +63,18 @@ export function authReducer(
 }
 
 export class Auth extends BaseEntity {
-	@action()
-	*signUp(payload: any) {
-		yield call(this.xSave, "/api/sign-up", payload);
-	}
+  @action()
+  *signUp(payload: any) {
+    return yield call(this.xSave, "/api/sign-up", payload);
+  }
   @action()
   *login(payload: any) {
-    yield call(this.xSave, "/api/login", payload);
+    return yield call(this.xSave, "/api/login", payload);
   }
-	
-	
+
   @action()
   *logout(_payload: any) {
-    yield call(this.xSave, "/api/logout", {});
+    return yield call(this.xSave, "/api/logout", {});
   }
 }
 
