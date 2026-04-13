@@ -9,7 +9,12 @@ const toActionPrefix = (className: string, key: string): string =>
 
 export default class BaseEntity {
   public getSagas() {
-    const keys: string[] = Reflect.getMetadata(SAGA_ACTIONS_KEY, this) ?? [];
+    const allEntries: Array<{ className: string; methodName: string }> =
+      Reflect.getMetadata(SAGA_ACTIONS_KEY, BaseEntity) ?? [];
+
+    const keys = allEntries
+      .filter((entry) => entry.className === this.constructor.name)
+      .map((entry) => entry.methodName);
 
     return keys.map((key) => {
       const originalMethod = (this as any)[key];
