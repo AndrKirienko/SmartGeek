@@ -1,12 +1,12 @@
-import * as awilix from "awilix";
-import entities from "@/client/store/entities";
+import { createContainer, InjectionMode } from "awilix";
+import { entities, type IEntityContainer } from "@/client/store/entities";
 
-const clientContainer = awilix.createContainer({
-  injectionMode: awilix.InjectionMode.PROXY,
+export interface IClientContainer extends IEntityContainer {}
+
+const clientContainer = createContainer<IEntityContainer>({
+  injectionMode: InjectionMode.PROXY,
 });
 
-clientContainer.register({
-  ...entities,
-});
+clientContainer.register({ ...entities });
 
-export default clientContainer;
+export { clientContainer };
