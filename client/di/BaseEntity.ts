@@ -14,13 +14,11 @@ export default class BaseEntity extends BaseClientContext {
     super(cradle);
   }
 
-  public static getSagas() {
-    const { clientContainer } = require("@/client/di/ClientContainer");
-    const allEntries: Array<{ className: string; methodName: string }> =
-      Reflect.getMetadata(SAGA_ACTIONS_KEY, BaseEntity) ?? [];
+  public static getSagas(container: any) {
+    const entries = Reflect.getMetadata(SAGA_ACTIONS_KEY, BaseEntity);
 
-    return allEntries.map(({ className, methodName }) => {
-      const instance = clientContainer.resolve(
+    return entries.map(({ className, methodName }) => {
+      const instance = container.resolve(
         className as keyof IEntityContainer
       );
       const originalMethod = (instance as any)[methodName];
