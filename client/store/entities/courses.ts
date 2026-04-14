@@ -50,7 +50,7 @@ export function coursesReducer(
 
 export class Course extends BaseEntity {
   @action()
-  *read(_payload: void) {
+  public *read(_payload: void) {
     return yield call(this.xRead, "/api/courses");
   }
 }

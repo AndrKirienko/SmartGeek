@@ -82,17 +82,17 @@ export function mentorsReducer(
 
 export class Mentor extends BaseEntity {
   @action()
-  *read(_payload: void) {
+  public *read(_payload: void) {
     return yield call(this.xRead, "/api/users/mentors");
   }
 
   @action()
-  *save(payload: any) {
+  public *save(payload: any) {
     return yield call(this.xSave, `/api/users/${payload.id}`, payload);
   }
 
   @action()
-  *delete(id: number | string) {
+  public *delete(id: number | string) {
     return yield call(this.xDelete, `/api/users/${id}`);
   }
 }
