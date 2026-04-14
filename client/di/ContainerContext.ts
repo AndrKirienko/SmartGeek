@@ -6,6 +6,5 @@ export const ContainerContext =
   createContext<AwilixContainer<IEntityContainer> | null>(null);
 
 export function useContainer(): AwilixContainer<IEntityContainer> {
-  const container = useContext(ContainerContext);
-  return container;
+  return useContext(ContainerContext);
 }
