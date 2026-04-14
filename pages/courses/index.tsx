@@ -10,7 +10,7 @@ import {
   selectCoursesLoading,
 } from "@/client/store/entities/courses";
 import { selectCategoriesList } from "@/client/store/entities/categories";
-import { useContainer } from "@/client/di/ContainerContext";
+import { useContainer } from "@/client/di/ClientContainer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps([

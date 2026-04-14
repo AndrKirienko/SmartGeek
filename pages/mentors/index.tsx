@@ -9,7 +9,7 @@ import {
   selectMentorsList,
   selectMentorsLoading,
 } from "@/client/store/entities/mentors";
-import { useContainer } from "@/client/di/ContainerContext";
+import { useContainer } from "@/client/di/ClientContainer";
 
 export const getServerSideProps: GetServerSideProps =
   container.cradle.composeServerSideProps(["UserController"]);

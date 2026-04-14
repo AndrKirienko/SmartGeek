@@ -9,7 +9,7 @@ import {
   selectAuthError,
   selectAuthLoading,
 } from "@/client/store/entities/auth";
-import { useContainer } from "@/client/di/ContainerContext";
+import { useContainer } from "@/client/di/ClientContainer";
 
 export default function LoginPage() {
   const router = useRouter();

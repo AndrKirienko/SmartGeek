@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import { selectAuthUser } from "@/client/store/entities/auth";
-import { useContainer } from "@/client/di/ContainerContext";
+import { useContainer } from "@/client/di/ClientContainer";
 
 const links = [
   { name: "Home", href: "/" },
