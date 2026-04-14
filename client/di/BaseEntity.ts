@@ -14,17 +14,18 @@ export default class BaseEntity extends BaseClientContext {
     super(cradle);
   }
 
-  public getSagas() {
+  public static getSagas() {
+    const { clientContainer } = require("@/client/di/ClientContainer");
     const allEntries: Array<{ className: string; methodName: string }> =
       Reflect.getMetadata(SAGA_ACTIONS_KEY, BaseEntity) ?? [];
 
-    const keys = allEntries
-      .filter((entry) => entry.className === this.constructor.name)
-      .map((entry) => entry.methodName);
-
-    return keys.map((key) => {
-      const originalMethod = (this as any)[key];
-      const prefix = toActionPrefix(this.constructor.name, key);
+    return allEntries.map(({ className, methodName }) => {
+      const instance = clientContainer.resolve(
+        className as keyof IEntityContainer
+      );
+      const originalMethod = (instance as any)[methodName];
+      const boundMethod = originalMethod.bind(instance);
+      const prefix = toActionPrefix(className, methodName);
 
       const types = {
         REQUEST: `${prefix}_REQUEST`,
@@ -40,20 +41,18 @@ export default class BaseEntity extends BaseClientContext {
 
       Object.assign(originalMethod, { ...types, ...actions });
 
-      const sagaLoop = function* (instance: any) {
+      const sagaLoop = function* () {
         while (true) {
           const { payload } = yield take(types.REQUEST);
           try {
-            yield put(
-              actions.result(yield* originalMethod.call(instance, payload))
-            );
+            yield put(actions.result(yield* boundMethod(payload)));
           } catch (error: any) {
             yield put(actions.error(error));
           }
         }
       };
 
-      return fork(sagaLoop, this);
+      return fork(sagaLoop);
     });
   }
 
