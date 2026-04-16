@@ -3,6 +3,7 @@ import { fork, put, take } from "redux-saga/effects";
 import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 import BaseClientContext from "./BaseClientContext";
 import { IEntityContainer } from "../store/entities";
+import { clientContainer } from "./ClientContainer";
 
 const toActionPrefix = (className: string, key: string): string =>
   `${key.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}_${className
@@ -14,11 +15,11 @@ export default class BaseEntity extends BaseClientContext {
     super(cradle);
   }
 
-  public static getSagas(container: any) {
+  public static getSagas() {
     const entries = Reflect.getMetadata(SAGA_ACTIONS_KEY, BaseEntity);
 
     return entries.map(({ className, methodName }) => {
-      const instance = container.resolve(
+      const instance = clientContainer.resolve(
         className as keyof IEntityContainer
       );
       const originalMethod = (instance as any)[methodName];

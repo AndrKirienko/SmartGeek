@@ -1,8 +1,8 @@
 import { Provider } from "react-redux";
 import "@styles/globals.css";
-import { Layout } from "@/client/components/Layout";
-import { wrapper } from "@/client/store/index";
 import { clientContainer, ContainerContext } from "@/client/di/ClientContainer";
+import { wrapper } from "@/client/store/index";
+import { Layout } from "@/client/components/Layout";
 
 export default function App({ Component, pageProps }) {
   const { store, props } = wrapper.useWrappedStore({ pageProps });
