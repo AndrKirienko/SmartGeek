@@ -32,8 +32,8 @@ export default function CoursesPage({
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch((Course.read as any).result(coursesData));
-    dispatch((Category.read as any).result(categoriesData));
+    dispatch((Course.read as any).request(coursesData));
+    dispatch((Category.read as any).request(categoriesData));
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);

@@ -4,6 +4,7 @@ import { SAGA_ACTIONS_KEY } from "@utils/constants/metadata";
 import BaseClientContext from "./BaseClientContext";
 import { IEntityContainer } from "../store/entities";
 import { clientContainer } from "./ClientContainer";
+import { normalize, schema } from "normalizr";
 
 const toActionPrefix = (className: string, key: string): string =>
   `${key.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}_${className
@@ -11,8 +12,18 @@ const toActionPrefix = (className: string, key: string): string =>
     .toUpperCase()}`;
 
 export default class BaseEntity extends BaseClientContext {
+  private _schema: schema.Entity;
+
   constructor(cradle: IEntityContainer) {
     super(cradle);
+  }
+
+  protected initSchema(key, definition?, options?): void {
+    this._schema = new schema.Entity(key as string, definition, options);
+  }
+
+  protected normalizeData(data: any[]): { entities; result } {
+    return normalize(data, [this._schema]);
   }
 
   public static getSagas() {
