@@ -45,11 +45,3 @@ export const selectCoursesList = (state: RootState) => {
   if (!entries.courses) return [];
   return Object.values(entries.courses);
 };
-// export const selectCoursesList = createSelector(
-//   (state: RootState) => state.courses.entries,
-//   (state: RootState) => state.courses.result,
-//   (entries, result) => {
-//     if (!entries.courses) return [];
-//     return result.map((id) => entries.courses![id]);
-//   }
-// );
