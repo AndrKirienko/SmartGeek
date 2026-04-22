@@ -5,10 +5,7 @@ import Meta from "@/client/components/Meta";
 import CourseCard from "@/client/components/CourseCard";
 import CategoryCard from "@/client/components/CategoryCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
-import {
-  selectCoursesList,
-  selectCoursesLoading,
-} from "@/client/store/entities/courses";
+import { selectCoursesList } from "@/client/store/entities/courses";
 import { selectCategoriesList } from "@/client/store/entities/categories";
 import { useContainer } from "@/client/di/ClientContainer";
 
@@ -27,7 +24,6 @@ export default function CoursesPage({
   const { Course, Category } = useContainer().cradle;
 
   const courses = useAppSelector(selectCoursesList);
-  const coursesLoading = useAppSelector(selectCoursesLoading);
 
   const categories = useAppSelector(selectCategoriesList);
 
@@ -76,10 +72,9 @@ export default function CoursesPage({
           <h2 className="text-3xl font-bold">Courses</h2>
           <button
             onClick={refreshCourses}
-            disabled={coursesLoading}
             className="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
           >
-            {coursesLoading ? "Refreshing..." : "Refresh courses"}
+            Refresh courses
           </button>
         </div>
 
