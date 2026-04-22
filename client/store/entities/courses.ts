@@ -4,24 +4,6 @@ import { RootState } from "@/client/store/index";
 import BaseEntity from "@/client/di/BaseEntity";
 import { action } from "@/client/decorators/action";
 
-const initialState = {
-  entries: {},
-};
-
-export function coursesReducer(
-  state = initialState,
-  action: { type: string; payload?: any }
-) {
-  switch (action.type) {
-    case "READ_COURSE_RESULT":
-      return {
-        ...state,
-        entries: action.payload.entities,
-      };
-    default:
-      return state;
-  }
-}
 
 export class Course extends BaseEntity {
   constructor(opts: any) {
@@ -36,12 +18,9 @@ export class Course extends BaseEntity {
   @action()
   public *read(_payload: void) {
     const response = yield call(this.xRead, "/api/courses");
-    return { ...this.normalizeData(response.data) };
+    return this.normalizeData(response.data);
   }
 }
 
-export const selectCoursesList = (state: RootState) => {
-  const { entries } = state.courses;
-  if (!entries.courses) return [];
-  return Object.values(entries.courses);
-};
+export const selectCoursesList = (state: RootState) =>
+  Object.values(state.entities.courses ?? {});
