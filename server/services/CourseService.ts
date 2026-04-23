@@ -14,7 +14,6 @@ export class CourseService extends BaseContext {
       include: [
         {
           model: CategoryModel,
-          attributes: ["id", "title", "cover_image"],
         },
         {
           model: UserModel,
