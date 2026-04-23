@@ -1,10 +1,7 @@
-import { call, put } from "redux-saga/effects";
 import { schema } from "normalizr";
 import { RootState } from "@/client/store/index";
 import BaseEntity from "@/client/di/BaseEntity";
 import { action } from "@/client/decorators/action";
-import { ADD_ENTITIES } from "../entitiesReducer";
-
 
 export class Course extends BaseEntity {
   constructor(opts: any) {
