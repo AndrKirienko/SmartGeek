@@ -17,7 +17,7 @@ export class CourseService extends BaseContext {
         },
         {
           model: UserModel,
-          attributes: ["id", "first_name", "last_name", "avatar"],
+					attributes: { exclude: ["password"] },
         },
         {
           model: ModuleModel,

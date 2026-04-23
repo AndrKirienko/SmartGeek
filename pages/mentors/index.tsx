@@ -4,11 +4,7 @@ import { container } from "@server/di/container";
 import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
-import {
-  selectUsersError,
-  selectUsersList,
-  selectUsersLoading,
-} from "@/client/store/entities/users";
+import { selectUsersList } from "@/client/store/entities/users";
 import { useContainer } from "@/client/di/ClientContainer";
 
 export const getServerSideProps: GetServerSideProps =
@@ -20,8 +16,6 @@ export default function MentorsPage({ UserController: data }) {
   const { User } = useContainer().cradle;
 
   const mentors = useAppSelector(selectUsersList);
-  const loading = useAppSelector(selectUsersLoading);
-  const error = useAppSelector(selectUsersError);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -31,8 +25,8 @@ export default function MentorsPage({ UserController: data }) {
   });
 
   useEffect(() => {
-    dispatch((User.read as any).result(data));
-  }, []);
+    dispatch((User.read as any).request(data));
+  }, [selectUsersList]);
 
   function refreshMentors() {
     dispatch((User.read as any).request());
@@ -70,14 +64,12 @@ export default function MentorsPage({ UserController: data }) {
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold text-2xl">
             <span>Our Mentors</span>
-            {error && <span className="ml-3">{error}</span>}
           </h2>
           <button
             onClick={refreshMentors}
-            disabled={loading}
             className="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
           >
-            {loading ? "Refreshing..." : "Refresh mentors"}
+            Refresh mentors
           </button>
         </div>
 
@@ -113,7 +105,7 @@ export default function MentorsPage({ UserController: data }) {
             type="submit"
             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
           >
-            {loading ? "Saving..." : "Update Mentor"}
+            Update Mentor
           </button>
         </form>
 
