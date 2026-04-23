@@ -18,10 +18,7 @@ export class Course extends BaseEntity {
 
   @action()
   public *read(_payload: void) {
-    const response = yield call(this.xRead, "/api/courses");
-    const normalized = this.normalizeData(response.data);
-    yield put({ type: ADD_ENTITIES, payload: normalized.entities });
-    return normalized.result;
+    yield* this.xRead("/api/courses");
   }
 }
 
