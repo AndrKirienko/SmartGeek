@@ -69,30 +69,12 @@ export default class BaseEntity extends BaseClientContext {
       );
       const originalMethod = (instance as any)[methodName];
       const boundMethod = originalMethod.bind(instance);
-      const prefix = toActionPrefix(className, methodName);
-
-      const types = {
-        REQUEST: `${prefix}_REQUEST`,
-        RESULT: `${prefix}_RESULT`,
-        ERROR: `${prefix}_ERROR`,
-      };
-
-      const actions = {
-        request: (payload?: any) => ({ type: types.REQUEST, payload }),
-        result: (payload?: any) => ({ type: types.RESULT, payload }),
-        error: (error: any) => ({ type: types.ERROR, payload: error }),
-      };
-
-      Object.assign(originalMethod, { ...types, ...actions });
+      const actionName = toActionPrefix(className, methodName);
 
       const sagaLoop = function* () {
         while (true) {
-          const { payload } = yield take(types.REQUEST);
-          try {
-            yield call(boundMethod, payload);
-          } catch (error: any) {
-            yield put(actions.error(error));
-          }
+          const { payload } = yield take(actionName);
+          yield call(boundMethod, payload);
         }
       };
 

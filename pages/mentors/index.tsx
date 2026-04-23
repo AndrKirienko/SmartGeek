@@ -25,23 +25,23 @@ export default function MentorsPage({ UserController: data }) {
   });
 
   useEffect(() => {
-    dispatch((User.read as any).request(data));
-  }, [selectUsersList]);
+    dispatch({ type: "READ_USER", payload: data });
+  }, []);
 
   function refreshMentors() {
-    dispatch((User.read as any).request());
+    dispatch({ type: "READ_USER" });
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!editingMentor) return;
-    dispatch((User.save as any).request({ id: editingMentor, ...form }));
+    dispatch({ type: "SAVE_USER", payload: { id: editingMentor, ...form } });
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
   }
 
   function deleteMentor(id: number | string) {
-    dispatch((User.delete as any).request(id));
+    dispatch({ type: "DELETE_USER", payload: id });
   }
 
   function handleEdit(mentor: any) {

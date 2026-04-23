@@ -28,8 +28,8 @@ export default function CoursesPage({
   const categories = useAppSelector(selectCategoriesList);
 
   useEffect(() => {
-    dispatch((Course.read as any).request(coursesData));
-    dispatch((Category.read as any).request(categoriesData));
+		dispatch({ type: "READ_COURSE", payload: coursesData});
+		dispatch({ type: "READ_CATEGORY", payload: categoriesData});
   }, []);
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
@@ -46,7 +46,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch((Course.read as any).request());
+    dispatch({ type: "READ_COURSE" });
   }
 
   // const toggleCategory = (id: number) => {
