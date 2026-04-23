@@ -11,14 +11,14 @@ const initialState = {
   message: null as string | null,
 };
 
-export function mentorsReducer(
+export function usersReducer(
   state = initialState,
   action: { type: string; payload?: any }
 ) {
   switch (action.type) {
-    case "SAVE_MENTOR_REQUEST":
-    case "READ_MENTOR_REQUEST":
-    case "DELETE_MENTOR_REQUEST":
+    case "SAVE_USER_REQUEST":
+    case "READ_USER_REQUEST":
+    case "DELETE_USER_REQUEST":
       return {
         ...state,
         loading: true,
@@ -27,9 +27,9 @@ export function mentorsReducer(
         message: null,
       };
 
-    case "SAVE_MENTOR_ERROR":
-    case "READ_MENTOR_ERROR":
-    case "DELETE_MENTOR_ERROR":
+    case "SAVE_USER_ERROR":
+    case "READ_USER_ERROR":
+    case "DELETE_USER_ERROR":
       return {
         ...state,
         loading: false,
@@ -39,12 +39,12 @@ export function mentorsReducer(
       };
 
     //SAVE
-    case "SAVE_MENTOR_RESULT":
+    case "SAVE_USER_RESULT":
       return {
         ...state,
         loading: false,
-        list: state.list.map((mentor) =>
-          mentor.id === action.payload.data.id ? action.payload.data : mentor
+        list: state.list.map((user) =>
+          user.id === action.payload.data.id ? action.payload.data : user
         ),
         code: action.payload.code,
         error: null,
@@ -52,7 +52,7 @@ export function mentorsReducer(
       };
 
     // READ
-    case "READ_MENTOR_RESULT":
+    case "READ_USER_RESULT":
       return {
         ...state,
         loading: false,
@@ -63,12 +63,12 @@ export function mentorsReducer(
       };
 
     //DELETE
-    case "DELETE_MENTOR_RESULT":
+    case "DELETE_USER_RESULT":
       return {
         ...state,
         loading: false,
         list: state.list.filter(
-          (mentor) => mentor.id !== action.payload.data.id
+          (user) => user.id !== action.payload.data.id
         ),
         code: action.payload.code,
         error: null,
@@ -80,7 +80,7 @@ export function mentorsReducer(
   }
 }
 
-export class Mentor extends BaseEntity {
+export class User extends BaseEntity {
   @action()
   public *read(_payload: void) {
     return yield call(this.xRead, "/api/users/mentors");
@@ -97,8 +97,8 @@ export class Mentor extends BaseEntity {
   }
 }
 
-export const selectMentorsList = (state: RootState) => state.mentors.list;
-export const selectMentorsLoading = (state: RootState) => state.mentors.loading;
-export const selectMentorsError = (state: RootState) => state.mentors.error;
-export const selectMentorsCode = (state: RootState) => state.mentors.code;
-export const selectMentorsMessage = (state: RootState) => state.mentors.message;
+export const selectUsersList = (state: RootState) => state.users.list;
+export const selectUsersLoading = (state: RootState) => state.users.loading;
+export const selectUsersError = (state: RootState) => state.users.error;
+export const selectUsersCode = (state: RootState) => state.users.code;
+export const selectUsersMessage = (state: RootState) => state.users.message;

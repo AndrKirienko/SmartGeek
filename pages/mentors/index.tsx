@@ -5,10 +5,10 @@ import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import {
-  selectMentorsError,
-  selectMentorsList,
-  selectMentorsLoading,
-} from "@/client/store/entities/mentors";
+  selectUsersError,
+  selectUsersList,
+  selectUsersLoading,
+} from "@/client/store/entities/users";
 import { useContainer } from "@/client/di/ClientContainer";
 
 export const getServerSideProps: GetServerSideProps =
@@ -17,11 +17,11 @@ export const getServerSideProps: GetServerSideProps =
 export default function MentorsPage({ UserController: data }) {
   const dispatch = useAppDispatch();
 
-  const { Mentor } = useContainer().cradle;
+  const { User } = useContainer().cradle;
 
-  const mentors = useAppSelector(selectMentorsList);
-  const loading = useAppSelector(selectMentorsLoading);
-  const error = useAppSelector(selectMentorsError);
+  const mentors = useAppSelector(selectUsersList);
+  const loading = useAppSelector(selectUsersLoading);
+  const error = useAppSelector(selectUsersError);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -31,23 +31,23 @@ export default function MentorsPage({ UserController: data }) {
   });
 
   useEffect(() => {
-    dispatch((Mentor.read as any).result(data));
+    dispatch((User.read as any).result(data));
   }, []);
 
   function refreshMentors() {
-    dispatch((Mentor.read as any).request());
+    dispatch((User.read as any).request());
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!editingMentor) return;
-    dispatch((Mentor.save as any).request({ id: editingMentor, ...form }));
+    dispatch((User.save as any).request({ id: editingMentor, ...form }));
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
   }
 
   function deleteMentor(id: number | string) {
-    dispatch((Mentor.delete as any).request(id));
+    dispatch((User.delete as any).request(id));
   }
 
   function handleEdit(mentor: any) {

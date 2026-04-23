@@ -1,18 +1,18 @@
 import { asClass } from "awilix";
-import { Mentor } from "@/client/store/entities/mentors";
+import { User } from "@/client/store/entities/users";
 import { Auth } from "@/client/store/entities/auth";
 import { Category } from "@/client/store/entities/categories";
 import { Course } from "@/client/store/entities/courses";
 
 export interface IEntityContainer {
-  Mentor: Mentor;
+  User: User;
   Auth: Auth;
   Category: Category;
   Course: Course;
 }
 
 const entityClasses = {
-  Mentor,
+  User,
   Auth,
   Category,
   Course,
