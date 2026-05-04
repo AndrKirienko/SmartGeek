@@ -42,22 +42,24 @@ export default class BaseEntity extends BaseClientContext {
     this._schema = new schema.Entity(key as string, definition, options);
   }
 
-  private *normalizedAction(
+  private normalizedAction(
     responseData: any,
     type: ActionType,
     deletedId?: number | string
   ) {
     if (type === ActionType.DELETE) {
-      yield put({
+      return {
         type: DELETE_ENTITIES,
         payload: { [this._entityName as string]: { [deletedId!]: true } },
-      });
-      return;
+      };
     }
 
     const normalized = normalize(responseData, [this._schema]);
-    yield put({ type: ADD_ENTITIES, payload: normalized.entities });
-    return normalized.result;
+
+    return {
+      type: ADD_ENTITIES,
+      payload: normalized.entities,
+    };
   }
 
   public static getSagas() {
@@ -101,18 +103,18 @@ export default class BaseEntity extends BaseClientContext {
     return result;
   };
 
-  public *xRead(uri: string, data: any = {}, method = HTTP_METHOD.GET) {
-    return yield* this.actionRequest(uri, method, ActionType.GET, data);
-  }
+  public xRead = (uri: string, data: any = {}, method = HTTP_METHOD.GET) => {
+    return this.actionRequest(uri, method, ActionType.GET, data);
+  };
 
-  public *xSave(uri: string, data: any = {}) {
+  public xSave(uri: string, data: any = {}) {
     const method = data.id ? HTTP_METHOD.PUT : HTTP_METHOD.POST;
-    return yield* this.actionRequest(uri, method, ActionType.ADD, data);
+    return this.actionRequest(uri, method, ActionType.ADD, data);
   }
 
-  public *xDelete(uri: string, data: any = {}) {
+  public xDelete(uri: string, data: any = {}) {
     const deletedId = uri.split("/").pop();
-    return yield* this.actionRequest(
+    return this.actionRequest(
       uri,
       HTTP_METHOD.DELETE,
       ActionType.DELETE,
@@ -130,7 +132,8 @@ export default class BaseEntity extends BaseClientContext {
   ) {
     try {
       const sdata = yield call(this.xFetch, url, method, data);
-      return yield* this.normalizedAction(sdata.data, type, deletedId);
+      yield put(this.normalizedAction(sdata.data, type, deletedId));
+      return sdata;
     } catch (error) {
       yield put({ type: "ENTITY_ERROR", payload: error });
       return null;
