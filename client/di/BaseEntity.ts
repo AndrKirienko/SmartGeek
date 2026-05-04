@@ -45,12 +45,20 @@ export default class BaseEntity extends BaseClientContext {
   private normalizedAction(
     responseData: any,
     type: ActionType,
-    deletedId?: number | string
+    requestData: any
   ) {
     if (type === ActionType.DELETE) {
+      const idToDelete = requestData?.id || responseData?.id;
+
+      if (!idToDelete) {
+        console.warn("BaseEntity: Could not find ID for deletion");
+      }
+
       return {
         type: DELETE_ENTITIES,
-        payload: { [this._entityName as string]: { [deletedId!]: true } },
+        payload: {
+          [this._entityName as string]: { [idToDelete]: true },
+        },
       };
     }
 
@@ -113,26 +121,18 @@ export default class BaseEntity extends BaseClientContext {
   }
 
   public xDelete(uri: string, data: any = {}) {
-    const deletedId = uri.split("/").pop();
-    return this.actionRequest(
-      uri,
-      HTTP_METHOD.DELETE,
-      ActionType.DELETE,
-      data,
-      deletedId
-    );
+    return this.actionRequest(uri, HTTP_METHOD.DELETE, ActionType.DELETE, data);
   }
 
   private *actionRequest(
     url: string,
     method: HTTP_METHOD,
     type: ActionType,
-    data: any,
-    deletedId?: number | string
+    data: any
   ) {
     try {
       const sdata = yield call(this.xFetch, url, method, data);
-      yield put(this.normalizedAction(sdata.data, type, deletedId));
+      yield put(this.normalizedAction(sdata.data, type, data));
       return sdata;
     } catch (error) {
       yield put({ type: "ENTITY_ERROR", payload: error });
