@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { clientContainer, ContainerContext } from "@/client/di/ClientContainer";
 import type { IEntityContainer } from "@/client/store/entities";
 import { action } from "@/client/store/actions";
+import BaseEntity from "../di/BaseEntity";
 
 export default function useEntity<T extends keyof IEntityContainer>(
   entityName: T
@@ -20,7 +21,7 @@ export function useActions<T extends keyof IEntityContainer>(entityName: T) {
   const dispatch = useDispatch();
   const entity = useEntity(entityName);
 
-  const actions = entity.actions as Record<string, string>;
+  const actions = entity.actions as Omit<IEntityContainer[T], keyof BaseEntity>;
 
   const dispatches: {
     [K in keyof typeof actions]: (data?: FirstParam<any>) => any;
