@@ -1,13 +1,11 @@
 import { GetServerSideProps } from "next";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { container } from "@server/di/container";
 import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
-import { useAppDispatch } from "@/client/store/reduxHooks";
-import { useContainer } from "@/client/di/ClientContainer";
 import CourseCard from "@/client/components/CourseCard";
 import { useActions } from "@/client/store/useEntity";
-import { useSelector } from "react-redux";
 import { RootState } from "@/client/store";
 
 // export const getServerSideProps: GetServerSideProps =
@@ -21,16 +19,17 @@ import { RootState } from "@/client/store";
 //   CourseController: coursesData,
 // }) {
 export default function MentorsPage() {
-  const dispatch = useAppDispatch();
-
-  const { User } = useContainer().cradle;
-
   const {
     read: readUsers,
     save: saveUser,
     delete: deleteUser,
   } = useActions("User");
   const { read: readCourses } = useActions("Course");
+
+  useEffect(() => {
+    readUsers();
+    readCourses();
+  }, []);
 
   const mentors = useSelector((state: RootState) => state.entities.users);
   const courses = useSelector((state: RootState) => state.entities.courses);
@@ -41,12 +40,6 @@ export default function MentorsPage() {
     last_name: "",
     email: "",
   });
-
-  useEffect(() => {
-    readUsers();
-    readCourses();
-    // dispatch({ type: "READ_USER", payload: data });
-  }, []);
 
   function refreshMentors() {
     readUsers();
