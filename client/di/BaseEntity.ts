@@ -28,9 +28,11 @@ const toActionPrefix = (className: string, key: string): string =>
 export default class BaseEntity extends BaseClientContext {
   private _schema: schema.Entity;
   protected _entityName: string | symbol;
+  public actions: Record<string, string>;
 
   constructor(cradle: IEntityContainer) {
     super(cradle);
+    this.actions = {};
   }
 
   protected initSchema(
@@ -80,6 +82,7 @@ export default class BaseEntity extends BaseClientContext {
       const originalMethod = (instance as any)[methodName];
       const boundMethod = originalMethod.bind(instance);
       const actionName = toActionPrefix(className, methodName);
+      (instance as any).actions[methodName] = actionName;
 
       const sagaLoop = function* () {
         while (true) {

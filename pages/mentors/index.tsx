@@ -8,20 +8,29 @@ import { selectUsersList } from "@/client/store/entities/users";
 import { useContainer } from "@/client/di/ClientContainer";
 import { selectCoursesList } from "@/client/store/entities/courses";
 import CourseCard from "@/client/components/CourseCard";
+import { useActions } from "@/client/store/useEntity";
 
-export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps([
-    "UserController",
-    "CourseController",
-  ]);
+// export const getServerSideProps: GetServerSideProps =
+//   container.cradle.composeServerSideProps([
+//     "UserController",
+//     "CourseController",
+//   ]);
 
-export default function MentorsPage({
-  UserController: data,
-  CourseController: coursesData,
-}) {
+// export default function MentorsPage({
+//   UserController: data,
+//   CourseController: coursesData,
+// }) {
+export default function MentorsPage() {
   const dispatch = useAppDispatch();
 
   const { User } = useContainer().cradle;
+
+  const {
+    read: readUsers,
+    save: saveUser,
+    delete: deleteUser,
+  } = useActions("User");
+  const { read: readCourses } = useActions("Course");
 
   const mentors = useAppSelector(selectUsersList);
   const courses = useAppSelector(selectCoursesList);
@@ -34,24 +43,25 @@ export default function MentorsPage({
   });
 
   useEffect(() => {
-    dispatch({ type: "READ_USER", payload: data });
-    dispatch({ type: "READ_COURSE", payload: coursesData });
+    readUsers();
+    readCourses();
+    // dispatch({ type: "READ_USER", payload: data });
   }, []);
 
   function refreshMentors() {
-    dispatch({ type: "READ_USER" });
+    readUsers();
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editingMentor) return;
-    dispatch({ type: "SAVE_USER", payload: { id: editingMentor, ...form } });
+    if (editingMentor === null) return;
+    saveUser({ id: editingMentor, ...form });
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
   }
 
   function deleteMentor(id: number | string) {
-    dispatch({ type: "DELETE_USER", payload: id });
+    deleteUser(id);
   }
 
   function handleEdit(mentor: any) {

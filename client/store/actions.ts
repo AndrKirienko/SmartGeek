@@ -1,4 +1,6 @@
-export interface Action {
+import type { UnknownAction } from "redux";
+
+export interface Action extends UnknownAction {
   type: string;
   payload?: any;
 }
