@@ -6,16 +6,25 @@ import UserCard from "@/client/components/UserCard";
 import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
 import { selectUsersList } from "@/client/store/entities/users";
 import { useContainer } from "@/client/di/ClientContainer";
+import { selectCoursesList } from "@/client/store/entities/courses";
+import CourseCard from "@/client/components/CourseCard";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps(["UserController"]);
+  container.cradle.composeServerSideProps([
+    "UserController",
+    "CourseController",
+  ]);
 
-export default function MentorsPage({ UserController: data }) {
+export default function MentorsPage({
+  UserController: data,
+  CourseController: coursesData,
+}) {
   const dispatch = useAppDispatch();
 
   const { User } = useContainer().cradle;
 
   const mentors = useAppSelector(selectUsersList);
+  const courses = useAppSelector(selectCoursesList);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -26,6 +35,7 @@ export default function MentorsPage({ UserController: data }) {
 
   useEffect(() => {
     dispatch({ type: "READ_USER", payload: data });
+    dispatch({ type: "READ_COURSE", payload: coursesData });
   }, []);
 
   function refreshMentors() {
@@ -113,16 +123,22 @@ export default function MentorsPage({ UserController: data }) {
           Meet the experts at SmartGeek. Get personalized guidance and
           professional insights from our experienced mentors.
         </p>
-
-        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-          {mentors.map((m) => (
-            <UserCard
-              key={m.id}
-              user={m}
-              onDelete={deleteMentor}
-              onEdit={handleEdit}
-            />
-          ))}
+        <div className="flex gap-4">
+          <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
+            {mentors.map((m: any) => (
+              <UserCard
+                key={m.id}
+                user={m}
+                onDelete={deleteMentor}
+                onEdit={handleEdit}
+              />
+            ))}
+          </div>
+          <div className="mt-10 grid max-w-[280px] gap-6">
+            {courses.map((c: any) => (
+              <CourseCard key={c.id} course={c} />
+            ))}
+          </div>
         </div>
       </div>
     </>
