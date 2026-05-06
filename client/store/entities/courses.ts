@@ -1,3 +1,4 @@
+import { createSelector } from "@reduxjs/toolkit";
 import { schema } from "normalizr";
 import { RootState } from "@/client/store/index";
 import BaseEntity from "@/client/di/BaseEntity";
@@ -19,5 +20,7 @@ export class Course extends BaseEntity {
   }
 }
 
-export const selectCoursesList = (state: RootState) =>
-  Object.values(state.entities.courses ?? {});
+export const selectCoursesList = createSelector(
+  (state: RootState) => state.entities.courses ?? {},
+  (courses) => Object.values(courses) as any[]
+);

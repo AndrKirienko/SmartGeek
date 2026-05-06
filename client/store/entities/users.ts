@@ -1,3 +1,4 @@
+import { createSelector } from "@reduxjs/toolkit";
 import BaseEntity from "@/client/di/BaseEntity";
 import { RootState } from "@/client/store/index";
 import { action } from "@/client/decorators/action";
@@ -20,9 +21,11 @@ export class User extends BaseEntity {
 
   @action()
   public *delete(id: number | string) {
-  	yield* this.xDelete(`/api/users/${id}`);
+    yield* this.xDelete(`/api/users/${id}`);
   }
 }
 
-export const selectUsersList = (state: RootState) =>
-  Object.values(state.entities.users ?? {});
+export const selectUsersList = createSelector(
+  (state: RootState) => state.entities.users ?? {},
+  (users) => Object.values(users)
+);
