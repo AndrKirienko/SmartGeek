@@ -1,6 +1,4 @@
-import { createSelector } from "@reduxjs/toolkit";
 import { schema } from "normalizr";
-import { RootState } from "@/client/store/index";
 import BaseEntity from "@/client/di/BaseEntity";
 import { action } from "@/client/decorators/action";
 
@@ -19,8 +17,3 @@ export class Course extends BaseEntity {
     yield* this.xRead("/api/courses");
   }
 }
-
-export const selectCoursesList = createSelector(
-  (state: RootState) => state.entities.courses ?? {},
-  (courses) => Object.values(courses) as any[]
-);

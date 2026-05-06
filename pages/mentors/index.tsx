@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { container } from "@server/di/container";
 import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
-import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
-import { selectUsersList } from "@/client/store/entities/users";
+import { useAppDispatch } from "@/client/store/reduxHooks";
 import { useContainer } from "@/client/di/ClientContainer";
-import { selectCoursesList } from "@/client/store/entities/courses";
 import CourseCard from "@/client/components/CourseCard";
 import { useActions } from "@/client/store/useEntity";
+import { useSelector } from "react-redux";
+import { RootState } from "@/client/store";
 
 // export const getServerSideProps: GetServerSideProps =
 //   container.cradle.composeServerSideProps([
@@ -32,8 +32,8 @@ export default function MentorsPage() {
   } = useActions("User");
   const { read: readCourses } = useActions("Course");
 
-  const mentors = useAppSelector(selectUsersList);
-  const courses = useAppSelector(selectCoursesList);
+  const mentors = useSelector((state: RootState) => state.entities.users);
+  const courses = useSelector((state: RootState) => state.entities.courses);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -135,7 +135,7 @@ export default function MentorsPage() {
         </p>
         <div className="flex gap-4">
           <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-            {mentors.map((m: any) => (
+            {Object.values(mentors).map((m: any) => (
               <UserCard
                 key={m.id}
                 user={m}
@@ -145,7 +145,7 @@ export default function MentorsPage() {
             ))}
           </div>
           <div className="mt-10 grid max-w-[280px] gap-6">
-            {courses.map((c: any) => (
+            {Object.values(courses).map((c: any) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>
