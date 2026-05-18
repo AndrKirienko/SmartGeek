@@ -44,6 +44,10 @@ export default class BaseEntity extends BaseClientContext {
     this._schema = new schema.Entity(key as string, definition, options);
   }
 
+  public normalizeEntities(raw: unknown) {
+    return normalize(raw, [this._schema]).entities;
+  }
+
   private normalizedAction(
     responseData: any,
     type: ActionType,
@@ -64,11 +68,9 @@ export default class BaseEntity extends BaseClientContext {
       };
     }
 
-    const normalized = normalize(responseData, [this._schema]);
-
     return {
       type: ADD_ENTITIES,
-      payload: normalized.entities,
+      payload: this.normalizeEntities(responseData),
     };
   }
 
