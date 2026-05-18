@@ -1,35 +1,27 @@
 import { GetServerSideProps } from "next";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { container } from "@server/di/container";
+import { wrapper } from "@/client/store";
 import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
 import CourseCard from "@/client/components/CourseCard";
 import { useActions } from "@/client/store/useEntity";
 import { RootState } from "@/client/store";
 
-// export const getServerSideProps: GetServerSideProps =
-//   container.cradle.composeServerSideProps([
-//     "UserController",
-//     "CourseController",
-//   ]);
+export const getServerSideProps: GetServerSideProps = wrapper.getServerSideProps(
+  container.cradle.composeServerSideProps([
+    "UserController",
+    "CourseController",
+  ])
+);
 
-// export default function MentorsPage({
-//   UserController: data,
-//   CourseController: coursesData,
-// }) {
 export default function MentorsPage() {
   const {
     read: readUsers,
     save: saveUser,
     delete: deleteUser,
   } = useActions("User");
-  const { read: readCourses } = useActions("Course");
-
-  useEffect(() => {
-    readUsers();
-    readCourses();
-  }, []);
 
   const mentors = useSelector((state: RootState) => state.entities.users);
   const courses = useSelector((state: RootState) => state.entities.courses);
