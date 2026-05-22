@@ -12,13 +12,14 @@ const links = [
   { name: "Home", href: "/" },
   { name: "Courses", href: "/courses" },
   { name: "Mentors", href: "/mentors" },
+  { name: "Modules", href: "/modules" },
 ];
 
 export function NavLinks() {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-	const { Auth } = useContainer().cradle;
+  const { Auth } = useContainer().cradle;
 
   const user = useAppSelector(selectAuthUser);
 
