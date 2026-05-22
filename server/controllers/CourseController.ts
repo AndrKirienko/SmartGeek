@@ -8,7 +8,6 @@ import { QUERY } from "@server/decorators/request";
 export class CourseController extends BaseController {
   @GET("/api/courses")
   @GET("/courses")
-  @GET("/mentors")
   public getAll() {
     return this.di.CourseService.getAll();
   }
