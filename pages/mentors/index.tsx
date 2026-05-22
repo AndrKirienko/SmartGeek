@@ -9,12 +9,10 @@ import CourseCard from "@/client/components/CourseCard";
 import { useActions } from "@/client/store/useEntity";
 import { RootState } from "@/client/store";
 
-export const getServerSideProps: GetServerSideProps = wrapper.getServerSideProps(
-  container.cradle.composeServerSideProps([
-    "UserController",
-    "CourseController",
-  ])
-);
+export const getServerSideProps: GetServerSideProps =
+  wrapper.getServerSideProps(
+    container.cradle.composeServerSideProps(["UserController"])
+  );
 
 export default function MentorsPage() {
   const {
@@ -24,7 +22,6 @@ export default function MentorsPage() {
   } = useActions("User");
 
   const mentors = useSelector((state: RootState) => state.entities.users);
-  const courses = useSelector((state: RootState) => state.entities.courses);
 
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -118,22 +115,16 @@ export default function MentorsPage() {
           Meet the experts at SmartGeek. Get personalized guidance and
           professional insights from our experienced mentors.
         </p>
-        <div className="flex gap-4">
-          <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-            {Object.values(mentors).map((m: any) => (
-              <UserCard
-                key={m.id}
-                user={m}
-                onDelete={deleteMentor}
-                onEdit={handleEdit}
-              />
-            ))}
-          </div>
-          <div className="mt-10 grid max-w-[280px] gap-6">
-            {Object.values(courses).map((c: any) => (
-              <CourseCard key={c.id} course={c} />
-            ))}
-          </div>
+
+        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
+          {Object.values(mentors).map((m: any) => (
+            <UserCard
+              key={m.id}
+              user={m}
+              onDelete={deleteMentor}
+              onEdit={handleEdit}
+            />
+          ))}
         </div>
       </div>
     </>
