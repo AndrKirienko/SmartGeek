@@ -1,4 +1,4 @@
-export default function ModuleCard({ module }) {
+export default function ModuleCard({ module, onEdit }) {
   return (
     <div className="group flex flex-col overflow-hidden border border-gray-200 bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
       <div className="relative w-full h-48 overflow-hidden bg-gray-100 border-b border-gray-100">
@@ -23,6 +23,14 @@ export default function ModuleCard({ module }) {
           </p>
         </div>
       </div>
+      {onEdit && (
+        <button
+          onClick={() => onEdit(module)}
+          className="w-full py-2 px-4 bg-yellow-400 text-white font-semibold rounded-lg hover:bg-yellow-500 transition-colors shadow-sm"
+        >
+          Edit
+        </button>
+      )}
     </div>
   );
 }

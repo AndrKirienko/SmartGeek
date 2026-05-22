@@ -15,4 +15,9 @@ export class Module extends BaseEntity {
   public *read(_payload: void) {
     yield* this.xRead("/api/modules");
   }
+
+  @action()
+  public *save(payload: any) {
+    yield* this.xSave(`/api/modules/${payload.id}`, payload);
+  }
 }
