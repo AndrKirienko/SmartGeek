@@ -4,33 +4,25 @@ import { container } from "@server/di/container";
 import Meta from "@/client/components/Meta";
 import CourseCard from "@/client/components/CourseCard";
 import CategoryCard from "@/client/components/CategoryCard";
-import { useAppDispatch, useAppSelector } from "@/client/store/reduxHooks";
-import { selectCoursesList } from "@/client/store/entities/courses";
-import { selectCategoriesList } from "@/client/store/entities/categories";
-import { useContainer } from "@/client/di/ClientContainer";
+import { RootState, wrapper } from "@/client/store";
+import { useSelector } from "react-redux";
+import { useActions } from "@/client/store/useEntity";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps([
-    "CourseController",
-    "CategoryController",
-  ]);
+  wrapper.getServerSideProps(
+    container.cradle.composeServerSideProps([
+      "CourseController",
+      "CategoryController",
+    ])
+  );
 
-export default function CoursesPage({
-  CourseController: coursesData,
-  CategoryController: categoriesData,
-}) {
-  const dispatch = useAppDispatch();
+export default function CoursesPage() {
+  const { read: readCourse } = useActions("Course");
 
-  const { Course, Category } = useContainer().cradle;
-
-  const courses = useAppSelector(selectCoursesList);
-
-  const categories = useAppSelector(selectCategoriesList);
-
-  useEffect(() => {
-		dispatch({ type: "READ_COURSE", payload: coursesData});
-		dispatch({ type: "READ_CATEGORY", payload: categoriesData});
-  }, []);
+  const courses = useSelector((state: RootState) => state.entities.courses);
+  const categories = useSelector(
+    (state: RootState) => state.entities.categories
+  );
 
   // const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   // const [coursesState, setCoursesState] = useState(data);
@@ -46,7 +38,7 @@ export default function CoursesPage({
   // }, [coursesState]);
 
   async function refreshCourses() {
-    dispatch({ type: "READ_COURSE" });
+    readCourse();
   }
 
   // const toggleCategory = (id: number) => {
@@ -91,19 +83,18 @@ export default function CoursesPage({
               />
             </div> */}
 
-            {categories &&
-              categories.map((cat: any) => (
-                <div
-                  key={cat.id}
-                  // onClick={() => toggleCategory(cat.id)}
-                >
-                  <CategoryCard
-                    category={cat}
-                    //  isActive={selectedCategoryIds.includes(cat.id)}
-                    isActive={false}
-                  />
-                </div>
-              ))}
+            {Object.values(categories).map((cat: any) => (
+              <div
+                key={cat.id}
+                // onClick={() => toggleCategory(cat.id)}
+              >
+                <CategoryCard
+                  category={cat}
+                  //  isActive={selectedCategoryIds.includes(cat.id)}
+                  isActive={false}
+                />
+              </div>
+            ))}
           </div>
         </section>
 
@@ -115,7 +106,7 @@ export default function CoursesPage({
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
-            {courses.map((c: any) => (
+            {Object.values(courses).map((c: any) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>
