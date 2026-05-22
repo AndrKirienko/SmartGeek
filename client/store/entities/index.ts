@@ -3,12 +3,14 @@ import { User } from "@/client/store/entities/users";
 import { Auth } from "@/client/store/entities/auth";
 import { Category } from "@/client/store/entities/categories";
 import { Course } from "@/client/store/entities/courses";
+import { Module } from "./modules";
 
 export interface IEntityContainer {
   User: User;
   Auth: Auth;
   Category: Category;
   Course: Course;
+  Module: Module;
 }
 
 const entityClasses = {
@@ -16,6 +18,7 @@ const entityClasses = {
   Auth,
   Category,
   Course,
+  Module,
 } as const;
 
 export const entities: {
