@@ -5,7 +5,6 @@ import { container } from "@server/di/container";
 import { wrapper } from "@/client/store";
 import Meta from "@/client/components/Meta";
 import UserCard from "@/client/components/UserCard";
-import CourseCard from "@/client/components/CourseCard";
 import { useActions } from "@/client/store/useEntity";
 import { RootState } from "@/client/store";
 
