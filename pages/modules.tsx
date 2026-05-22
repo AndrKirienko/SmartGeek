@@ -33,7 +33,7 @@ export default function ModulesPage() {
       <h2 className="text-2xl font-bold mb-4">Modules</h2>
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {Object.values(modules).map((m: any) => (
-          <ModuleCard module={m} />
+          <ModuleCard key={m.id} module={m} />
         ))}
       </div>
     </div>

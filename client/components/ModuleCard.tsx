@@ -1,9 +1,6 @@
 export default function ModuleCard({ module }) {
   return (
-    <div
-      key={module.id}
-      className="group flex flex-col overflow-hidden border border-gray-200 bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300"
-    >
+    <div className="group flex flex-col overflow-hidden border border-gray-200 bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
       <div className="relative w-full h-48 overflow-hidden bg-gray-100 border-b border-gray-100">
         <img
           src={module.cover_image}
