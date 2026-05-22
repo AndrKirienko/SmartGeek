@@ -3,7 +3,7 @@ import { container } from "@server/di/container";
 import { RootState, wrapper } from "@/client/store";
 import { useSelector } from "react-redux";
 import Link from "next/link";
-import ModuleCard from "@/client/components/ModuleCard";
+import ModuleCard from "@/client/components/module/ModuleCard";
 import ModuleForm from "@/client/components/module/ModuleForm";
 import { useActions } from "@/client/store/useEntity";
 import { useState } from "react";
