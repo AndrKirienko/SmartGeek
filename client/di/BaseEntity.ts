@@ -45,7 +45,11 @@ export default class BaseEntity extends BaseClientContext {
   }
 
   public normalizeEntities(raw: unknown) {
-    return normalize(raw, [this._schema]).entities;
+		// return normalize(raw, [this._schema]).entities;
+    if (!raw) return {};
+    const data = Array.isArray(raw) ? raw : [raw];
+    const normalized = normalize(data, [this._schema]).entities;
+    return JSON.parse(JSON.stringify(normalized));
   }
 
   private normalizedAction(

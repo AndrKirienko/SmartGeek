@@ -23,7 +23,7 @@ export class UserController extends BaseController {
   @GET("/mentors/[id]")
   @QUERY(idQuerySchema)
   public getMentorById({ query: { id } }) {
-    return this.di.UserService.getMentorWithCourses(id).then((mentor) => {
+    return this.di.UserService.getMentorById(id).then((mentor) => {
       this.message("Mentor fetched: " + mentor.first_name);
       return mentor;
     });

@@ -1,12 +1,26 @@
 import { GetServerSideProps } from "next";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import Meta from "@/client/components/Meta";
 import { container } from "@server/di/container";
+import { useAppSelector } from "@/client/store/reduxHooks";
+import { wrapper } from "@/client/store";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps(["UserController"]);
+  wrapper.getServerSideProps(
+    container.cradle.composeServerSideProps(["UserController"])
+  );
 
-export default function MentorPage({ UserController: { data } }: any) {
+export default function MentorPage() {
+  const router = useRouter();
+  const { id } = router.query;
+
+  const data = useAppSelector((state) => state.entities.users[id as string]);
+
+  if (!data) {
+    return null;
+  }
+
   return (
     <>
       <Meta
@@ -63,48 +77,6 @@ export default function MentorPage({ UserController: { data } }: any) {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="container py-14">
-        <h2 className="text-2xl font-semibold mb-8">Courses by this mentor</h2>
-
-        {data.Courses.length === 0 ? (
-          <p className="text-gray-500">
-            This mentor has no published courses yet.
-          </p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.Courses.map((course) => (
-              <Link
-                key={course.id}
-                href={`/courses/${course.id}`}
-                className="group rounded-xl border border-gray-200 p-6 transition
-                           hover:border-indigo-500 hover:shadow-lg"
-              >
-                <h3 className="text-lg font-semibold group-hover:text-indigo-600 transition">
-                  {course.title}
-                </h3>
-
-                <p className="mt-2 text-sm text-gray-500">
-                  View course details, lessons, and program structure.
-                </p>
-
-                <span className="inline-block flex gap-2 items-center mt-4 text-sm font-medium text-indigo-600">
-                  <span>Learn more</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 36 24"
-                    className="h-4 w-4 fill-current rotate-180 transition-transform duration-200 ease-out
-      group-hover:translate-x-1"
-                    aria-hidden="true"
-                  >
-                    <path d="M36 10H7.66l7.17-7.17L12 0 0 12l12 12 2.83-2.83L7.66 14H36v-4Z" />
-                  </svg>
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
       </section>
     </>
   );

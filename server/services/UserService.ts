@@ -30,8 +30,8 @@ export class UserService extends BaseContext {
     });
   }
 
-  public getMentorWithCourses(id: number): Promise<any> {
-    const { UserModel, CourseModel } = this.di;
+  public getMentorById(id: number): Promise<any> {
+    const { UserModel } = this.di;
 
     return UserModel.findOne({
       where: {
@@ -39,13 +39,6 @@ export class UserService extends BaseContext {
         role: "mentor",
       },
       attributes: ["id", "first_name", "last_name", "email", "avatar"],
-      include: [
-        {
-          model: CourseModel,
-          attributes: ["id", "title"],
-          required: false,
-        },
-      ],
     }).then((data) => data?.get({ plain: true }));
   }
 
