@@ -9,6 +9,7 @@ export class Course extends BaseEntity {
     this.initSchema("courses", {
       User: new schema.Entity("users"),
       Category: new schema.Entity("categories"),
+      Modules: [new schema.Entity("modules")],
     });
   }
 
