@@ -6,9 +6,15 @@ export class Module extends BaseEntity {
   constructor(opts: any) {
     super(opts);
 
-    this.initSchema("modules", {
+    const lessonEntity = new schema.Entity("lessons");
+    const moduleEntity = new schema.Entity("modules");
+
+    moduleEntity.define({
       Courses: new schema.Entity("courses"),
+      Lessons: [lessonEntity],
     });
+
+    this.initSchema("modules", moduleEntity);
   }
 
   @action()

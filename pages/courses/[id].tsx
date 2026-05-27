@@ -23,6 +23,7 @@ export default function CoursePage() {
 	const modules = useSelector((state: RootState) =>
 		(data?.Modules || []).map((moduleId: any) => state.entities.modules[moduleId]).filter(Boolean)
 	);
+	const lessons = useSelector((state: RootState) => state.entities.lessons || {});
 
 	if (!data) {
 		return null;
@@ -98,10 +99,20 @@ export default function CoursePage() {
           </div>
         </div>
 
-        <div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white">
-          {modules.map((module: any) => (
-            <ModuleAccordion key={module.id} module={module} />
-          ))}
+				<div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white shadow-sm">
+          {modules.map((module: any) => {
+            const moduleLessons = (module.Lessons || [])
+              .map((lessonId: any) => lessons[lessonId])
+              .filter(Boolean);
+
+            return (
+              <ModuleAccordion 
+                key={module.id} 
+                module={module} 
+                lessons={moduleLessons} 
+              />
+            );
+          })}
         </div>
       </div>
     </>

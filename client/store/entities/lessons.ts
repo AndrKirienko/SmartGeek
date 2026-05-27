@@ -6,7 +6,9 @@ export class Lesson extends BaseEntity{
 	constructor(opts: any) {
 		super(opts);
 
-		this.initSchema("lessons");
+		this.initSchema("lessons", {
+			Modules: new schema.Entity("modules"),
+		});
 	}
 
 	@action()
