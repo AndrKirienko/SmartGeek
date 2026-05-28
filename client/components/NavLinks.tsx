@@ -15,6 +15,7 @@ const links = [
   { name: "Modules", href: "/modules" },
   { name: "Lessons", href: "/lessons" },
   { name: "Categories", href: "/categories" },
+  { name: "Messages", href: "/messages" },
 ];
 
 export function NavLinks() {

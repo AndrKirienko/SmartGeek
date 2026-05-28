@@ -3,7 +3,8 @@ export const ENTITY_SLICES = {
   courses: "Course",
   categories: "Category",
   modules: "Module",
-	lessons: "Lesson",
+  lessons: "Lesson",
+  messages: "Message",
 } as const;
 
 export type EntitySlice = keyof typeof ENTITY_SLICES;
