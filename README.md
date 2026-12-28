@@ -52,3 +52,10 @@ I implemented SmartGeek from scratch:
 pages/api/*  ->  Controller.API()  ->  Service  ->  Sequelize  ->  MySQL
 pages/*      ->  composeServerSideProps  ->  Controller  ->  normalize  ->  Redux
 UI actions   ->  entity saga  ->  API  ->  ADD_ENTITIES
+```
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
