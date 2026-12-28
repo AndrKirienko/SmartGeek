@@ -23,9 +23,10 @@ export class AuthController extends BaseController {
   @POST("/api/login")
   @USE(passportAuth)
   @BODY(loginSchema)
-  public async login({ user }) {
+  public async login({ user: { id } }) {
+    const data = this.di.UserService.getUserById(id);
     this.message("Successfully logged in");
-    return user;
+    return data;
   }
 
   @POST("/api/logout")

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import FAQSection from "@components/FAQSection";
-import FeatureSection from "@components/FeatureSection";
+import FAQSection from "@/client/components/FAQSection";
+import FeatureSection from "@/client/components/FeatureSection";
 
 export default function Home() {
   return (

@@ -14,11 +14,10 @@ export class CourseService extends BaseContext {
       include: [
         {
           model: CategoryModel,
-          attributes: ["id", "title", "cover_image"],
         },
         {
           model: UserModel,
-          attributes: ["id", "first_name", "last_name", "avatar"],
+					attributes: { exclude: ["password"] },
         },
         {
           model: ModuleModel,

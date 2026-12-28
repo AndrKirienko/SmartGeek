@@ -1,9 +1,11 @@
 import { GET, POST, PUT, DELETE } from "@server/decorators";
+import { REDUCER } from "@server/decorators/reducer";
 import BaseController from "@utils/BaseController";
 import { registerSchema } from "@/utils/validation/authSchema";
 import { idQuerySchema } from "@utils/validation/commonSchemas";
 import { QUERY, BODY } from "@server/decorators/request";
 
+@REDUCER("users")
 export class UserController extends BaseController {
   @GET("/api/users")
   public getAll() {
@@ -21,7 +23,7 @@ export class UserController extends BaseController {
   @GET("/mentors/[id]")
   @QUERY(idQuerySchema)
   public getMentorById({ query: { id } }) {
-    return this.di.UserService.getMentorWithCourses(id).then((mentor) => {
+    return this.di.UserService.getMentorById(id).then((mentor) => {
       this.message("Mentor fetched: " + mentor.first_name);
       return mentor;
     });

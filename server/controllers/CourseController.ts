@@ -1,8 +1,10 @@
 import { GET } from "@server/decorators";
+import { REDUCER } from "@server/decorators/reducer";
 import BaseController from "@utils/BaseController";
 import { idQuerySchema } from "@utils/validation/commonSchemas";
 import { QUERY } from "@server/decorators/request";
 
+@REDUCER("courses")
 export class CourseController extends BaseController {
   @GET("/api/courses")
   @GET("/courses")

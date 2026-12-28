@@ -1,57 +1,48 @@
 import { GetServerSideProps } from "next";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { container } from "@server/di/container";
-import Meta from "@components/Meta";
-import UserCard from "@components/UserCard";
-import { MentorsAPI } from "@utils/api/mentors.api";
+import { wrapper } from "@/client/store";
+import Meta from "@/client/components/Meta";
+import UserCard from "@/client/components/UserCard";
+import { useActions } from "@/client/store/useEntity";
+import { RootState } from "@/client/store";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps(["UserController"]);
+  wrapper.getServerSideProps(
+    container.cradle.composeServerSideProps(["UserController"])
+  );
 
-export default function MentorsPage({ UserController: { data } }) {
-  const [mentors, setMentors] = useState(data);
-  const [loading, setLoading] = useState(false);
+export default function MentorsPage() {
+  const {
+    read: readUsers,
+    save: saveUser,
+    delete: deleteUser,
+  } = useActions("User");
+
+  const mentors = useSelector((state: RootState) => state.entities.users);
+
   const [editingMentor, setEditingMentor] = useState<number | null>(null);
-
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
     email: "",
   });
 
-  async function refreshMentors() {
-    setLoading(true);
-    const { data } = await MentorsAPI.readAll();
-    setMentors(data as any[]);
-    setLoading(false);
+  function refreshMentors() {
+    readUsers();
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-
-    const error = await MentorsAPI.save({
-      id: editingMentor ?? undefined,
-      ...form,
-    });
-
-    if (error.code !== "success") {
-      alert("Failed to save mentor");
-      return;
-    }
-
+    if (editingMentor === null) return;
+    saveUser({ id: editingMentor, ...form });
     setForm({ first_name: "", last_name: "", email: "" });
     setEditingMentor(null);
-    // await refreshMentors();
   }
 
-  async function deleteMentor(id: number | string) {
-    const error = await MentorsAPI.delete(Number(id));
-    if (error.code !== "success") {
-      alert("Failed to delete mentor");
-      return;
-    }
-
-    // await refreshMentors();
+  function deleteMentor(id: number | string) {
+    deleteUser(id);
   }
 
   function handleEdit(mentor: any) {
@@ -70,15 +61,16 @@ export default function MentorsPage({ UserController: { data } }) {
         description="Meet the experts at SmartGeek. Get personalized guidance and professional insights from our experienced mentors."
       />
 
-      <div className="container py-10">
+      <div className="container py-12">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-3xl">Our Mentors</h2>
+          <h2 className="font-bold text-2xl">
+            <span>Our Mentors</span>
+          </h2>
           <button
             onClick={refreshMentors}
-            disabled={loading}
             className="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
           >
-            {loading ? "Refreshing..." : "Refresh mentors"}
+            Refresh mentors
           </button>
         </div>
 
@@ -114,7 +106,7 @@ export default function MentorsPage({ UserController: { data } }) {
             type="submit"
             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
           >
-            {editingMentor ? "Update Mentor" : "Create Mentor"}
+            Update Mentor
           </button>
         </form>
 
@@ -124,10 +116,10 @@ export default function MentorsPage({ UserController: { data } }) {
         </p>
 
         <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-          {mentors.map((u) => (
+          {Object.values(mentors).map((m: any) => (
             <UserCard
-              key={u.id}
-              user={u}
+              key={m.id}
+              user={m}
               onDelete={deleteMentor}
               onEdit={handleEdit}
             />

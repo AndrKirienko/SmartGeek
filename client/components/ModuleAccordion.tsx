@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function ModuleAccordion({ module }: any) {
+export default function ModuleAccordion({ module, lessons }: any) {
   const [open, setOpen] = useState(false);
   return (
     <div className="overflow-hidden">
@@ -47,7 +47,7 @@ export default function ModuleAccordion({ module }: any) {
       {open && (
         <div className="bg-gray-50  ">
           <div className="divide-y divide-gray-200">
-            {module.Lessons.map((lesson: any) => (
+            {lessons.map((lesson: any) => (
               <div
                 key={lesson.id}
                 className="flex items-start p-4 pl-9 sm:pl-24 gap-4"

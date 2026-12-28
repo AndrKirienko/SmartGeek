@@ -1,13 +1,34 @@
 import { GetServerSideProps } from "next";
 import { container } from "@server/di/container";
 import Link from "next/link";
-import ModuleAccordion from "@components/ModuleAccordion";
-import Meta from "@components/Meta";
+import ModuleAccordion from "@/client/components/ModuleAccordion";
+import Meta from "@/client/components/Meta";
+import { RootState, wrapper } from "@/client/store";
+import { useRouter } from "next/router";
+import { useSelector } from "react-redux";
 
 export const getServerSideProps: GetServerSideProps =
-  container.cradle.composeServerSideProps(["CourseController"]);
+	wrapper.getServerSideProps(
+		container.cradle.composeServerSideProps(["CourseController"])
+	);
 
-export default function CoursePage({ CourseController: { data } }: any) {
+export default function CoursePage() {
+	const router = useRouter();
+	const { id } = router.query;
+
+	const data = useSelector((state: RootState) => state.entities.courses[id as string]);
+
+	const category = useSelector((state: RootState) => state.entities.categories[data?.Category]);
+	const mentor = useSelector((state: RootState) => state.entities.users[data?.User]);
+	const modules = useSelector((state: RootState) =>
+		(data?.Modules || []).map((moduleId: any) => state.entities.modules[moduleId]).filter(Boolean)
+	);
+	const lessons = useSelector((state: RootState) => state.entities.lessons || {});
+
+	if (!data) {
+		return null;
+	}
+
   return (
     <>
       <Meta title={`${data.title}`} description={`${data.description}`} />
@@ -53,31 +74,45 @@ export default function CoursePage({ CourseController: { data } }: any) {
               </p>
 
               <div className="text-sm text-gray-300 space-y-1">
-                <div className="flex gap-2">
-                  <span className="text-white">Category:</span>
-                  {data.Category.title}
-                </div>
+                {category && (
+                  <div className="flex gap-2">
+                    <span className="text-white">Category:</span>
+                    {category.title}
+                  </div>
+                )}
 
-                <div className="flex gap-2">
-                  <span className="text-white">Mentor:</span>
-                  <Link
-                    href={`/mentors/${data.User.id}`}
-                    title={`View ${data.User.first_name} ${data.User.last_name}'s profile`}
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-1 font-black hover:underline"
-                  >
-                    {data.User.first_name} {data.User.last_name}
-                  </Link>
-                </div>
+                {mentor && (
+                  <div className="flex gap-2">
+                    <span className="text-white">Mentor:</span>
+                    <Link
+                      href={`/mentors/${mentor.id}`}
+                      title={`View ${mentor.first_name} ${mentor.last_name}'s profile`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-1 font-black hover:underline"
+                    >
+                      {mentor.first_name} {mentor.last_name}
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white">
-          {data.Modules.map((module: any) => (
-            <ModuleAccordion key={module.id} module={module} />
-          ))}
+				<div className="border rounded-xl overflow-hidden divide-y divide-gray-200 bg-white shadow-sm">
+          {modules.map((module: any) => {
+            const moduleLessons = (module.Lessons || [])
+              .map((lessonId: any) => lessons[lessonId])
+              .filter(Boolean);
+
+            return (
+              <ModuleAccordion 
+                key={module.id} 
+                module={module} 
+                lessons={moduleLessons} 
+              />
+            );
+          })}
         </div>
       </div>
     </>
